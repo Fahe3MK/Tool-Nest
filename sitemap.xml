@@ -21,9 +21,8 @@
 <url><loc>https://YOURDOMAIN.com/tools/jpg-to-png/</loc></url>
 <url><loc>https://YOURDOMAIN.com/tools/png-to-jpg/</loc></url>
 <url><loc>https://YOURDOMAIN.com/tools/unit-converter/</loc></url>
-<url><loc>https://YOURDOMAIN.com/about/</loc></url>
-<url><loc>https://YOURDOMAIN.com/contact/</loc></url>
-<url><loc>https://YOURDOMAIN.com/privacy/</loc></url>
-<url><loc>https://YOURDOMAIN.com/terms/</loc></url>
-<url><loc>https://YOURDOMAIN.com/techfixhub/</loc></url>
+<url><loc>https://YOURDOMAIN.com/pages/about.html</loc></url>
+<url><loc>https://YOURDOMAIN.com/pages/contact.html</loc></url>
+<url><loc>https://YOURDOMAIN.com/pages/privacy.html</loc></url>
+<url><loc>https://YOURDOMAIN.com/pages/terms.html</loc></url>
 </urlset>
