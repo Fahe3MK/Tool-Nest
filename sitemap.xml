@@ -1,28 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://YOURDOMAIN.com/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/pdf-merge/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/pdf-split/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/image-compressor/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/image-resizer/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/qr-code-generator/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/json-formatter/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/base64-encoder/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/url-encoder/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/percentage-calculator/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/subnet-calculator/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/word-counter/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/password-generator/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/age-calculator/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/discount-calculator/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/uuid-generator/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/duplicate-line-remover/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/image-to-pdf/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/jpg-to-png/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/png-to-jpg/</loc></url>
-<url><loc>https://YOURDOMAIN.com/tools/unit-converter/</loc></url>
-<url><loc>https://YOURDOMAIN.com/pages/about.html</loc></url>
-<url><loc>https://YOURDOMAIN.com/pages/contact.html</loc></url>
-<url><loc>https://YOURDOMAIN.com/pages/privacy.html</loc></url>
-<url><loc>https://YOURDOMAIN.com/pages/terms.html</loc></url>
+  <url><loc>https://www.toolnest.company/</loc></url>
+  <url><loc>https://www.toolnest.company/pages/about.html</loc></url>
+  <url><loc>https://www.toolnest.company/pages/contact.html</loc></url>
+  <url><loc>https://www.toolnest.company/pages/privacy.html</loc></url>
+  <url><loc>https://www.toolnest.company/pages/terms.html</loc></url>
+  <url><loc>https://www.toolnest.company/tools/pdf-merge/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/pdf-compressor/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/file-coverter/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/pdf-split/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/image-compressor/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/image-resizer/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/qr-code-generator/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/json-formatter/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/base64-encoder/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/url-encoder/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/percentage-calculator/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/subnet-calculator/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/word-counter/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/password-generator/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/age-calculator/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/discount-calculator/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/uuid-generator/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/duplicate-line-remover/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/image-to-pdf/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/jpg-to-png/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/png-to-jpg/</loc></url>
+  <url><loc>https://www.toolnest.company/tools/unit-converter/</loc></url>
 </urlset>
