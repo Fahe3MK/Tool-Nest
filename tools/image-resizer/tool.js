@@ -1,1 +1,96 @@
-(()=>{const a=document.getElementById("toolApp");if(!a)return;const $=s=>a.querySelector(s),o=$("#output"),show=(v,e=false)=>{o.textContent=v;o.className="output show "+(e?"error":"success")},on=(id,fn)=>$("#"+id)?.addEventListener("click",fn),f=()=>$("#file")?.files?.[0],dl=(blob,name)=>{let x=document.createElement("a"),u=URL.createObjectURL(blob);x.href=u;x.download=name;x.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};on("run",()=>{let f0=f(),w=+$("#width").value,h=+$("#height").value;if(!f0||!w||!h)return show("Choose image and valid dimensions.",true);let im=new Image(),u=URL.createObjectURL(f0);im.onload=()=>{let nw=w,nh=h;if($("#ratio").checked){let z=Math.min(w/im.naturalWidth,h/im.naturalHeight);nw=Math.round(im.naturalWidth*z);nh=Math.round(im.naturalHeight*z)}let c=document.createElement("canvas");c.width=nw;c.height=nh;c.getContext("2d").drawImage(im,0,0,nw,nh);c.toBlob(b=>{dl(b,"resized.png");show(`Resized to ${nw} × ${nh} px.`)},"image/png");URL.revokeObjectURL(u)};im.src=u});})();
+/* Image Resizer Logic — tools/image-resizer/tool.js */
+(function () {
+    "use strict";
+
+    var fileInput = document.getElementById("file");
+    var widthInput = document.getElementById("width");
+    var heightInput = document.getElementById("height");
+    var ratioCheck = document.getElementById("ratio");
+    var runBtn = document.getElementById("run");
+    var output = document.getElementById("output");
+
+    if (!fileInput || !widthInput || !heightInput || !runBtn || !output) return;
+
+    var img = null;
+    var loadedUrl = null;
+
+    fileInput.addEventListener("change", function () {
+        var file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+
+        if (loadedUrl) URL.revokeObjectURL(loadedUrl);
+        loadedUrl = URL.createObjectURL(file);
+
+        img = new Image();
+        img.onload = function () {
+            widthInput.value = img.naturalWidth;
+            heightInput.value = img.naturalHeight;
+            output.innerHTML = "<p>Image loaded: " + img.naturalWidth + " × " + img.naturalHeight + " px. Enter new dimensions and click Resize image.</p>";
+        };
+        img.onerror = function () {
+            output.innerHTML = '<p style="color:#c00;"><strong>Could not read this image file. Try another image.</strong></p>';
+            img = null;
+        };
+        img.src = loadedUrl;
+    });
+
+    widthInput.addEventListener("input", function () {
+        if (!img || !ratioCheck.checked) return;
+        var w = Number(widthInput.value);
+        if (!w || w <= 0) return;
+        heightInput.value = Math.round((w / img.naturalWidth) * img.naturalHeight);
+    });
+
+    heightInput.addEventListener("input", function () {
+        if (!img || !ratioCheck.checked) return;
+        var h = Number(heightInput.value);
+        if (!h || h <= 0) return;
+        widthInput.value = Math.round((h / img.naturalHeight) * img.naturalWidth);
+    });
+
+    runBtn.addEventListener("click", function () {
+        var file = fileInput.files && fileInput.files[0];
+        if (!file || !img) {
+            output.innerHTML = '<p style="color:#c00;"><strong>Please choose an image first.</strong></p>';
+            return;
+        }
+
+        var w = Math.round(Number(widthInput.value));
+        var h = Math.round(Number(heightInput.value));
+
+        if (!w || !h || w < 1 || h < 1) {
+            output.innerHTML = '<p style="color:#c00;"><strong>Please enter valid width and height values.</strong></p>';
+            return;
+        }
+
+        if (w > 12000 || h > 12000) {
+            output.innerHTML = '<p style="color:#c00;"><strong>Dimensions are too large. Use values below 12000 px.</strong></p>';
+            return;
+        }
+
+        var canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+
+        var mime = file.type === "image/png" ? "image/png" : (file.type === "image/webp" ? "image/webp" : "image/jpeg");
+        var ext = mime === "image/png" ? "png" : (mime === "image/webp" ? "webp" : "jpg");
+
+        canvas.toBlob(function (blob) {
+            if (!blob) {
+                output.innerHTML = '<p style="color:#c00;"><strong>Could not resize this image in your browser.</strong></p>';
+                return;
+            }
+            var base = file.name.replace(/\.[^.]+$/, "");
+            var outName = base + "-" + w + "x" + h + "." + ext;
+            var url = URL.createObjectURL(blob);
+
+            output.innerHTML =
+                "<p><strong>Resized successfully:</strong> " + w + " × " + h + " px</p>" +
+                '<p><a class="btn" download="' + outName + '" href="' + url + '">Download resized image</a></p>';
+
+            setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        }, mime, 0.92);
+    });
+})();
