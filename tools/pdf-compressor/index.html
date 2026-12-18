@@ -4,143 +4,283 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Compress PDF Online for Free | PDF Size Reducer - ToolNest</title>
+    <title>Compress PDF Online — Free PDF Size Reducer | ToolNest</title>
     <meta name="description"
-        content="Compress PDF files online for free. Reduce PDF file size with low, medium or high compression directly in your browser. No account or server upload required.">
+        content="Free online PDF Compressor by ToolNest. Reduce PDF file size with low, medium, or high compression directly in your browser. No upload, no sign-up, 100% private.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://toolnest.company/tools/pdf-compressor/">
-    <meta property="og:title" content="Compress PDF Online for Free | ToolNest">
+    <link rel="canonical" href="https://www.toolnest.company/tools/pdf-compressor/">
+
+    <meta property="og:title" content="Compress PDF Online — Free PDF Size Reducer | ToolNest">
     <meta property="og:description"
         content="Reduce PDF file size with adjustable compression. Files are processed locally in your browser.">
     <meta property="og:type" content="website">
-    <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDF Compressor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <meta property="og:url" content="https://www.toolnest.company/tools/pdf-compressor/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PDF Compressor",
+      "url": "https://www.toolnest.company/tools/pdf-compressor/",
+      "description": "Free browser-based tool to compress PDF files with adjustable compression levels.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "PDF Compressor", "item": "https://www.toolnest.company/tools/pdf-compressor/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this PDF compressor free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can use this PDF size reducer for free without creating an account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my PDF files uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. PDF pages are processed locally in your browser. The page uses browser-based PDF libraries loaded from a content delivery network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the text remain selectable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This compression method rebuilds pages as images, so text may no longer be selectable, searchable, or accessible to screen readers. Keep your original PDF if you need searchable text."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which compression level should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Low for better visual quality, Medium for a balance, or High for a smaller output file. Very small text and fine details may become less clear at higher compression."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my PDF become larger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some PDFs already contain highly optimized text and images. Rebuilding those pages as images can increase their size instead of reducing it."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg"
-                    alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a><a
-                    href="../../pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main class="shell">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / PDF
-            Compressor</div>
-        <section class="page-hero"><span class="eyebrow">PDF TOOL · FREE</span>
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / PDF Compressor
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">PDF TOOL · FREE</span>
             <h1>Compress PDF Online for Free</h1>
-            <p>Reduce PDF file size with simple compression settings. Your document is processed in your browser and is
-                not uploaded to a ToolNest server.</p>
+            <p>Reduce PDF file size with simple compression settings. Your document is processed in your browser and is not uploaded to a ToolNest server.</p>
         </section>
+
         <section class="tool-panel">
             <h2>🗜️ PDF Compressor</h2>
-            <p>Select a PDF, choose a compression level and download the smaller copy.</p>
+            <p>Select a PDF, choose a compression level, and download the smaller copy.</p>
+
             <div id="toolApp">
-                <div class="control-group"><label for="file">Choose a PDF file</label><input class="control" id="file"
-                        type="file" accept="application/pdf,.pdf"><small id="fileInfo"
-                        style="display:block;color:var(--muted);margin-top:6px">Maximum recommended file size: 50
-                        MB.</small></div>
-                <div class="control-group"><label for="level">Compression level</label><select class="control"
-                        id="level">
+                <div class="control-group">
+                    <label for="file">Choose a PDF file</label>
+                    <input class="control" id="file" type="file" accept="application/pdf,.pdf">
+                    <small id="fileInfo" style="display:block;color:var(--muted);margin-top:6px">
+                        Maximum recommended file size: 50 MB.
+                    </small>
+                </div>
+
+                <div class="control-group">
+                    <label for="level">Compression level</label>
+                    <select class="control" id="level">
                         <option value="low">Low compression — better quality</option>
                         <option value="medium" selected>Medium compression — balanced</option>
                         <option value="high">High compression — smaller file</option>
-                    </select></div>
-                <div class="control-group">
-                    <div style="font-size:12px;color:var(--muted)"><strong>Important:</strong> This browser-based method
-                        converts PDF pages into optimized images. Text may no longer be selectable or searchable. Best
-                        for scanned or image-heavy PDFs.</div>
+                    </select>
                 </div>
+
+                <div class="control-group">
+                    <div style="font-size:12px;color:var(--muted)">
+                        <strong>Important:</strong> This browser-based method converts PDF pages into optimized images. Text may no longer be selectable or searchable. Best for scanned or image-heavy PDFs.
+                    </div>
+                </div>
+
                 <button class="btn" id="run">Compress PDF</button>
+
                 <div id="progressWrap" style="display:none;margin-top:14px">
                     <div id="progressText" style="font-size:13px;color:var(--muted);margin-bottom:6px">Preparing…</div>
                     <div style="height:9px;background:var(--surface2);border-radius:20px;overflow:hidden">
-                        <div id="progressBar" style="height:100%;width:0;background:var(--brand);transition:width .2s">
-                        </div>
+                        <div id="progressBar" style="height:100%;width:0;background:var(--brand);transition:width .2s"></div>
                     </div>
                 </div>
+
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
+
+            <p>🔒 <strong>Privacy note:</strong> Your PDF is compressed locally in your browser. Files are never uploaded to or stored on any ToolNest server.</p>
         </section>
+
         <article class="article">
-            <h2>How to compress a PDF</h2>
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Compress a PDF</h2>
             <ol>
                 <li>Select a PDF file from your device.</li>
-                <li>Choose Low, Medium or High compression.</li>
-                <li>Press Compress PDF and wait for processing to finish.</li>
+                <li>Choose <strong>Low</strong>, <strong>Medium</strong>, or <strong>High</strong> compression.</li>
+                <li>Press <strong>Compress PDF</strong> and wait for processing to finish.</li>
                 <li>Review the original and compressed file sizes, then download your PDF.</li>
             </ol>
-            <h2>Free online PDF size reducer</h2>
-            <p>ToolNest PDF Compressor helps reduce the size of scanned and image-heavy PDF documents. It runs in your
-                browser, so your selected file is not sent to a ToolNest upload server. Compression results depend on
-                the original PDF: image-heavy documents usually have more room for size reduction than text-based
-                documents.</p>
-            <h2>Frequently asked questions</h2>
+
+            <h2>About This PDF Compressor</h2>
+            <p>ToolNest PDF Compressor helps reduce the size of scanned and image-heavy PDF documents. It runs entirely in your browser — your selected file is not sent to a ToolNest upload server. Compression results depend on the original PDF: image-heavy documents usually have more room for size reduction than text-based documents.</p>
+
+            <h2>How Compression Works</h2>
+            <p>This tool renders each PDF page to a canvas, re-encodes it as a JPEG at the selected quality level, and rebuilds the PDF using those images. This approach can dramatically reduce file size for scanned documents and photo-heavy PDFs. However, since pages become images, the original text and vector graphics are not preserved, and text is no longer selectable or searchable.</p>
+
+            <h2>Compression Level Guide</h2>
+            <ul>
+                <li><strong>Low compression:</strong> Higher JPEG quality (around 85%) — best for documents with photos or images where visual quality matters.</li>
+                <li><strong>Medium compression:</strong> Balanced JPEG quality (around 70%) — recommended for most scanned documents.</li>
+                <li><strong>High compression:</strong> Lower JPEG quality (around 50%) — smallest file size; fine text may lose clarity.</li>
+            </ul>
+
+            <h2>When to Use Each Level</h2>
+            <ul>
+                <li><strong>Email attachments:</strong> Medium or High compression works well when file size limits apply.</li>
+                <li><strong>Online form uploads:</strong> Medium compression usually balances size and readability.</li>
+                <li><strong>Archiving scanned documents:</strong> Low compression preserves detail while still saving space.</li>
+                <li><strong>Text-heavy PDFs:</strong> Avoid heavy compression — keep the original file if possible.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
             <div class="faq">
                 <h3>Is this PDF compressor free?</h3>
                 <p>Yes. You can use this PDF size reducer for free without creating an account.</p>
             </div>
+
             <div class="faq">
                 <h3>Are my PDF files uploaded?</h3>
-                <p>No. PDF pages are processed locally in your browser. The page uses browser-based PDF libraries loaded
-                    from a content delivery network.</p>
+                <p>No. PDF pages are processed locally in your browser. The page uses browser-based PDF libraries loaded from a content delivery network.</p>
             </div>
+
             <div class="faq">
                 <h3>Will the text remain selectable?</h3>
-                <p>This compression method rebuilds pages as images, so text may no longer be selectable, searchable or
-                    accessible to screen readers. Keep your original PDF if you need searchable text.</p>
+                <p>This compression method rebuilds pages as images, so text may no longer be selectable, searchable, or accessible to screen readers. Keep your original PDF if you need searchable text.</p>
             </div>
+
             <div class="faq">
                 <h3>Which compression level should I choose?</h3>
-                <p>Choose Low for better visual quality, Medium for a balance, or High for a smaller output file. Very
-                    small text and fine details may become less clear at higher compression.</p>
+                <p>Choose Low for better visual quality, Medium for a balance, or High for a smaller output file. Very small text and fine details may become less clear at higher compression.</p>
             </div>
+
             <div class="faq">
                 <h3>Why did my PDF become larger?</h3>
-                <p>Some PDFs already contain highly optimized text and images. Rebuilding those pages as images can
-                    increase their size instead of reducing it.</p>
+                <p>Some PDFs already contain highly optimized text and images. Rebuilding those pages as images can increase their size instead of reducing it.</p>
             </div>
-            <h2>Explore more PDF tools</h2>
-            <p><a href="../pdf-merge/index.html">Merge PDF</a> · <a href="../pdf-split/index.html">Split PDF</a> · <a
-                    href="../image-to-pdf/index.html">Image to PDF</a> · <a href="../../index.html#tools">Browse all
-                    free online tools on ToolNest →</a></p>
+
+            <h2>Disclaimer</h2>
+            <p>This tool is provided for general informational and convenience purposes. Compression results vary depending on the original PDF's content. Text may no longer be selectable or searchable after compression. Always keep a backup of your original PDF before using the compressed version for official, legal, or archival purposes.</p>
+
+            <h2>Explore More PDF Tools</h2>
+            <p>
+                <a href="../pdf-merge/index.html">Merge PDF</a> ·
+                <a href="../pdf-split/index.html">Split PDF</a> ·
+                <a href="../image-to-pdf/index.html">Image to PDF</a> ·
+                <a href="../../index.html#tools">Browse all free online tools on ToolNest →</a>
+            </p>
         </article>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
-                    device.</p>
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="../../index.html#tools">PDF tools</a><a
-                    href="../../index.html#tools">Image tools</a><a href="../../index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="../../pages/about.html">About</a><a
-                    href="../../pages/contact.html">Contact</a><a href="../../pages/privacy.html">Privacy</a><a
-                    href="../../pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
-    <script src="../../pages/page.js" defer></script>
     <script src="tool.js" defer></script>
 </body>
 
