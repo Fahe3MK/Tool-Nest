@@ -4,104 +4,250 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Free Online Word Counter | ToolNest</title>
+    <title>Free Online Word Counter — Words, Characters &amp; Paragraphs | ToolNest</title>
     <meta name="description"
-        content="Count words, characters, sentences and paragraphs in your text. Counts update instantly as you type.">
+        content="Free online Word Counter by ToolNest. Count words, characters, sentences, and paragraphs instantly as you type. 100% browser-based and private — no sign-up required.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://toolnest.company/tools/word-counter/">
-    <meta property="og:title" content="Free Online Word Counter | ToolNest">
+    <link rel="canonical" href="https://www.toolnest.company/tools/word-counter/">
+
+    <meta property="og:title" content="Free Online Word Counter — Words, Characters &amp; Paragraphs | ToolNest">
     <meta property="og:description"
         content="Count words, characters, sentences and paragraphs in your text. Counts update instantly as you type.">
-    <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Word Counter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/word-counter/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Word Counter",
+      "url": "https://www.toolnest.company/tools/word-counter/",
+      "description": "Free browser-based tool to count words, characters, sentences, and paragraphs in real time.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Word Counter", "item": "https://www.toolnest.company/tools/word-counter/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the Word Counter count words?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool splits your text by whitespace (spaces, tabs, and line breaks) and counts each group of characters as one word. Punctuation around words is ignored, and multiple consecutive spaces are treated as a single separator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between characters and characters without spaces?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Total characters include every letter, number, punctuation mark, and space in your text. Characters without spaces exclude spaces, tabs, and line breaks — this is the value often used in social media character limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the counter include spaces in the word count?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Spaces are not counted as words. A word is counted only when one or more non-whitespace characters are present between spaces or line breaks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my text uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All counting happens locally in your browser as you type. Your text is never uploaded to or stored on a ToolNest server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Word Counter free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest Word Counter is completely free, requires no account, and works on modern desktop and mobile browsers."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg"
-                    alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a><a
-                    href="../../pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main class="shell">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Word
-            Counter</div>
-        <section class="page-hero"><span class="eyebrow">TEXT TOOL · FREE</span>
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Word Counter
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">TEXT TOOL · FREE</span>
             <h1>Free Online Word Counter</h1>
-            <p>Count words, characters, sentences and paragraphs in your text. Counts update instantly as you type.</p>
+            <p>Count words, characters, sentences, and paragraphs in your text. Counts update instantly as you type — right in your browser.</p>
         </section>
+
         <section class="tool-panel">
             <h2>📝 Word Counter</h2>
-            <p>Paste or type text into the box. Word and character counts update as you type.</p>
+            <p>Paste or type text into the box below. Word and character counts update instantly as you type.</p>
+
             <div id="toolApp">
-                <div class="control-group"><label for="text">Your text</label><textarea class="control control-area"
-                        id="text" placeholder="Type or paste text..."></textarea></div>
+                <div class="control-group">
+                    <label for="text">Your text</label>
+                    <textarea class="control control-area" id="text" placeholder="Type or paste text..."></textarea>
+                </div>
                 <p id="stats" style="color:var(--muted);font-size:13px"></p>
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
+
+            <p>🔒 <strong>Privacy note:</strong> Your text is processed entirely on your device and is never uploaded or stored on any server.</p>
         </section>
+
         <article class="article">
-            <h2>How to use Word Counter</h2>
-            <p>Paste or type text into the box. Word and character counts update as you type.</p>
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Use the Word Counter</h2>
             <ol>
-                <li>Open this page on your phone, tablet or computer.</li>
-                <li>Enter the required text or select your file.</li>
-                <li>Choose the action button and review the result.</li>
-                <li>Download or copy the output where available.</li>
+                <li>Type or paste your text into the input box.</li>
+                <li>Watch the statistics update instantly — no button press needed.</li>
+                <li>Review the counts for words, characters, characters without spaces, sentences, and paragraphs.</li>
             </ol>
-            <h2>About this free online tool</h2>
-            <p>Count words, characters, sentences and paragraphs in your text. Counts update instantly as you type.
-                ToolNest aims to make common digital tasks simple with focused utilities and clear instructions.</p>
-            <h2>Frequently asked questions</h2>
+
+            <h2>What This Tool Counts</h2>
+            <ul>
+                <li><strong>Words:</strong> Each group of non-whitespace characters separated by spaces or line breaks.</li>
+                <li><strong>Characters:</strong> Total number of characters including spaces and punctuation.</li>
+                <li><strong>Characters (no spaces):</strong> Total characters with all whitespace removed.</li>
+                <li><strong>Sentences:</strong> Counted by sentence-ending punctuation (., !, ?) and line breaks.</li>
+                <li><strong>Paragraphs:</strong> Each block of text separated by one or more blank lines.</li>
+            </ul>
+
+            <h2>How Word Counting Works</h2>
+            <p>The tool treats any sequence of non-whitespace characters as a single word. Multiple spaces, tabs, and line breaks are treated as one separator. For example, "hello   world" is counted as <strong>2 words</strong>, not 3 — the extra spaces do not create extra words.</p>
+            <p>Character counts include every letter, digit, symbol, space, and punctuation mark. Punctuation is not counted separately as a word, but it is included in the character total.</p>
+
+            <h2>Common Uses</h2>
+            <ul>
+                <li>Checking word or character limits for essays, assignments, and applications</li>
+                <li>Fitting text into social media character limits (Twitter/X, Instagram, meta descriptions)</li>
+                <li>Checking blog post length for SEO targets</li>
+                <li>Writing cover letters, product descriptions, or ad copy with strict limits</li>
+                <li>Tracking writing progress for novels, scripts, or academic papers</li>
+                <li>Checking translation lengths against original text</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>How does the Word Counter count words?</h3>
+                <p>The tool splits your text by whitespace (spaces, tabs, and line breaks) and counts each group of characters as one word. Punctuation around words is ignored, and multiple consecutive spaces are treated as a single separator.</p>
+            </div>
+
+            <div class="faq">
+                <h3>What is the difference between characters and characters without spaces?</h3>
+                <p>Total characters include every letter, number, punctuation mark, and space in your text. Characters without spaces exclude spaces, tabs, and line breaks — this is the value often used in social media character limits.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Does the counter include spaces in the word count?</h3>
+                <p>No. Spaces are not counted as words. A word is counted only when one or more non-whitespace characters are present between spaces or line breaks.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Is my text uploaded to a server?</h3>
+                <p>No. All counting happens locally in your browser as you type. Your text is never uploaded to or stored on a ToolNest server.</p>
+            </div>
+
             <div class="faq">
                 <h3>Is Word Counter free to use?</h3>
-                <p>Yes. This ToolNest utility is free to use in your browser.</p>
+                <p>Yes. ToolNest Word Counter is completely free, requires no account, and works on modern desktop and mobile browsers.</p>
             </div>
-            <div class="faq">
-                <h3>Do I need to install software?</h3>
-                <p>No installation is required. A modern browser is recommended.</p>
-            </div>
-            <div class="faq">
-                <h3>Are my files uploaded?</h3>
-                <p>This tool is designed to process supported files in your browser where possible. Check the tool's
-                    behavior and privacy information before using sensitive files.</p>
-            </div>
-            <h2>Explore more tools</h2>
+
+            <h2>Disclaimer</h2>
+            <p>This tool is provided for general informational and convenience purposes. Word and character counts use standard whitespace-based rules and may differ slightly from the counting method used by specific platforms, publishers, or academic institutions. Always verify against the requirements of your specific context.</p>
+
+            <h2>Explore More Tools</h2>
             <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
         </article>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
-                    device.</p>
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="../../index.html#tools">PDF tools</a><a
-                    href="../../index.html#tools">Image tools</a><a href="../../index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="../../pages/about.html">About</a><a
-                    href="../../pages/contact.html">Contact</a><a href="../../pages/privacy.html">Privacy</a><a
-                    href="../../pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="tool.js" defer></script>
 </body>
 
