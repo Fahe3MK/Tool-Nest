@@ -4,108 +4,254 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Compress Images Online for Free | ToolNest</title>
+    <title>Compress Images Online — Reduce JPG, PNG & WebP Size | ToolNest</title>
     <meta name="description"
-        content="Reduce JPG, PNG and WebP image file size with adjustable quality. Image processing happens in your browser.">
+        content="Free online Image Compressor by ToolNest. Reduce JPG, PNG, and WebP file size with adjustable quality directly in your browser. No upload, no sign-up, 100% private.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://toolnest.company/tools/image-compressor/">
-    <meta property="og:title" content="Compress Images Online for Free | ToolNest">
+    <link rel="canonical" href="https://www.toolnest.company/tools/image-compressor/">
+
+    <meta property="og:title" content="Compress Images Online — Reduce JPG, PNG & WebP Size | ToolNest">
     <meta property="og:description"
-        content="Reduce JPG, PNG and WebP image file size with adjustable quality. Image processing happens in your browser.">
-    <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image Compressor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+        content="Reduce JPG, PNG and WebP image file size with adjustable quality. Image processing happens locally in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/image-compressor/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Image Compressor",
+      "url": "https://www.toolnest.company/tools/image-compressor/",
+      "description": "Free browser-based tool to compress JPG, PNG, and WebP images with adjustable quality.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Image Compressor", "item": "https://www.toolnest.company/tools/image-compressor/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the Image Compressor reduce file size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool re-encodes your image using your browser's canvas engine at the selected quality level. Lower quality values produce smaller files by reducing fine color and detail data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which image formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPG/JPEG, PNG, and WebP images are supported. Other formats that your browser can render may also work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my images uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All image compression happens locally in your browser. Your images are never uploaded to a ToolNest server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What quality setting should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For websites use around 80–85%, for email attachments around 60–70%, and for thumbnails around 40–50%. Always preview the result to check clarity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Image Compressor free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest Image Compressor is completely free, requires no account, and works on modern desktop and mobile browsers."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg"
-                    alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a><a
-                    href="../../pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main class="shell">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> /
-            Image Compressor</div>
-        <section class="page-hero"><span class="eyebrow">IMAGES TOOL · FREE</span>
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Image Compressor
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">IMAGES TOOL · FREE</span>
             <h1>Compress Images Online for Free</h1>
-            <p>Reduce JPG, PNG and WebP image file size with adjustable quality. Image processing happens in your
-                browser.</p>
+            <p>Reduce JPG, PNG and WebP image file size with adjustable quality. Image processing happens directly in your browser.</p>
         </section>
+
         <section class="tool-panel">
             <h2>🗜️ Image Compressor</h2>
-            <p>Choose an image and set output quality. Download the compressed copy.</p>
+            <p>Choose an image, adjust output quality, and download the compressed copy.</p>
+
             <div id="toolApp">
-                <div class="control-group"><label for="file">Choose image</label><input class="control" id="file"
-                        type="file" accept="image/*"></div>
-                <div class="control-group"><label for="quality">Quality <span id="qualityValue">75%</span></label><input
-                        class="control" id="quality" type="range" min="10" max="95" value="75"></div><button class="btn"
-                    id="run">Compress image</button>
+                <div class="control-group">
+                    <label for="file">Choose image</label>
+                    <input class="control" id="file" type="file" accept="image/*">
+                </div>
+
+                <div class="control-group">
+                    <label for="quality">Quality <span id="qualityValue">75%</span></label>
+                    <input class="control" id="quality" type="range" min="10" max="95" value="75">
+                </div>
+
+                <button class="btn" id="run">Compress image</button>
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
+
+            <p>🔒 <strong>Privacy note:</strong> Your selected image is compressed locally on your device and is never uploaded or stored on any server.</p>
         </section>
+
         <article class="article">
-            <h2>How to use Image Compressor</h2>
-            <p>Choose an image and set output quality. Download the compressed copy.</p>
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Compress an Image</h2>
             <ol>
-                <li>Open this page on your phone, tablet or computer.</li>
-                <li>Enter the required text or select your file.</li>
-                <li>Choose the action button and review the result.</li>
-                <li>Download or copy the output where available.</li>
+                <li>Click <strong>Choose image</strong> and select a JPG, PNG, or WebP file from your device.</li>
+                <li>Move the <strong>Quality</strong> slider to adjust compression level (lower = smaller file size).</li>
+                <li>Click <strong>Compress image</strong> to process the image in your browser.</li>
+                <li>Review the original size, compressed size, and download the result.</li>
             </ol>
-            <h2>About this free online tool</h2>
-            <p>Reduce JPG, PNG and WebP image file size with adjustable quality. Image processing happens in your
-                browser. ToolNest aims to make common digital tasks simple with focused utilities and clear
-                instructions.</p>
-            <h2>Frequently asked questions</h2>
+
+            <h2>How Image Compression Works</h2>
+            <p>This tool uses your browser's built-in Canvas API to redraw and re-encode the image at the quality level you select. For lossy formats like JPG and WebP, reducing quality discards less noticeable visual data, which significantly reduces file size. PNG images are re-encoded by the browser and may not always shrink as much as lossy formats.</p>
+
+            <h2>Recommended Quality Settings</h2>
+            <ul>
+                <li><strong>85–95%:</strong> Maximum visual quality — good for photography or print previews.</li>
+                <li><strong>75–85%:</strong> Balanced quality and size — recommended for websites and blogs.</li>
+                <li><strong>60–70%:</strong> Smaller files — suitable for email attachments and messaging apps.</li>
+                <li><strong>40–50%:</strong> Very small files — suitable for thumbnails or quick previews.</li>
+            </ul>
+
+            <h2>Why Compress Images?</h2>
+            <ul>
+                <li>Faster website and page loading speeds</li>
+                <li>Lower bandwidth and mobile data usage</li>
+                <li>Easier sharing via email, WhatsApp, and social media</li>
+                <li>Better SEO performance due to faster page load times</li>
+                <li>Saves device and cloud storage space</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>How does the Image Compressor reduce file size?</h3>
+                <p>The tool re-encodes your image using your browser's canvas engine at the selected quality level. Lower quality values produce smaller files by reducing fine color and detail data.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Which image formats are supported?</h3>
+                <p>JPG/JPEG, PNG, and WebP images are supported. Other formats that your browser can render may also work.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Are my images uploaded to a server?</h3>
+                <p>No. All image compression happens locally in your browser. Your images are never uploaded to a ToolNest server.</p>
+            </div>
+
+            <div class="faq">
+                <h3>What quality setting should I use?</h3>
+                <p>For websites use around 80–85%, for email attachments around 60–70%, and for thumbnails around 40–50%. Always preview the result to check clarity.</p>
+            </div>
+
             <div class="faq">
                 <h3>Is Image Compressor free to use?</h3>
-                <p>Yes. This ToolNest utility is free to use in your browser.</p>
+                <p>Yes. ToolNest Image Compressor is completely free, requires no account, and works on modern desktop and mobile browsers.</p>
             </div>
-            <div class="faq">
-                <h3>Do I need to install software?</h3>
-                <p>No installation is required. A modern browser is recommended.</p>
-            </div>
-            <div class="faq">
-                <h3>Are my files uploaded?</h3>
-                <p>This tool is designed to process supported files in your browser where possible. Check the tool's
-                    behavior and privacy information before using sensitive files.</p>
-            </div>
-            <h2>Explore more tools</h2>
+
+            <h2>Disclaimer</h2>
+            <p>Compression reduces image quality depending on the selected setting, and actual file size reduction varies by image. Always keep a backup of your original image before replacing or overwriting files.</p>
+
+            <h2>Explore More Tools</h2>
             <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
         </article>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
-                    device.</p>
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="../../index.html#tools">PDF tools</a><a
-                    href="../../index.html#tools">Image tools</a><a href="../../index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="../../pages/about.html">About</a><a
-                    href="../../pages/contact.html">Contact</a><a href="../../pages/privacy.html">Privacy</a><a
-                    href="../../pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="tool.js" defer></script>
 </body>
 
