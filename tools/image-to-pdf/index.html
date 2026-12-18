@@ -4,104 +4,247 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Convert Images to PDF Online | ToolNest</title>
+    <title>Convert Images to PDF Online — JPG & PNG to PDF | ToolNest</title>
     <meta name="description"
-        content="Convert JPG and PNG images into a downloadable PDF document directly in your browser.">
+        content="Free online Image to PDF Converter by ToolNest. Combine JPG and PNG images into a single downloadable PDF directly in your browser. No upload, no sign-up, 100% private.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://toolnest.company/tools/image-to-pdf/">
-    <meta property="og:title" content="Convert Images to PDF Online | ToolNest">
+    <link rel="canonical" href="https://www.toolnest.company/tools/image-to-pdf/">
+
+    <meta property="og:title" content="Convert Images to PDF Online — JPG & PNG to PDF | ToolNest">
     <meta property="og:description"
         content="Convert JPG and PNG images into a downloadable PDF document directly in your browser.">
-    <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image to PDF Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/image-to-pdf/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Image to PDF Converter",
+      "url": "https://www.toolnest.company/tools/image-to-pdf/",
+      "description": "Free browser-based tool to convert JPG and PNG images into a single downloadable PDF document.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Image to PDF Converter", "item": "https://www.toolnest.company/tools/image-to-pdf/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I combine multiple images into one PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click 'Choose images' and select two or more JPG or PNG files. Click 'Create PDF' and the tool will place each image on its own page in the PDF in the order you selected them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which image formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPG/JPEG and PNG images are supported. Other formats that your browser can display may also work depending on the browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my images uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The PDF is created locally in your browser using JavaScript. Your images are never uploaded to or stored on a ToolNest server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What page size does the PDF use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each image is placed on its own page sized to match the image dimensions, so the image is preserved without cropping or stretching."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Image to PDF Converter free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest Image to PDF Converter is completely free, requires no account, and works on modern desktop and mobile browsers."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg"
-                    alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a><a
-                    href="../../pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main class="shell">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> /
-            Image to PDF Converter</div>
-        <section class="page-hero"><span class="eyebrow">PDF TOOL · FREE</span>
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Image to PDF Converter
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">PDF TOOL · FREE</span>
             <h1>Convert Images to PDF Online</h1>
-            <p>Convert JPG and PNG images into a downloadable PDF document directly in your browser.</p>
+            <p>Convert JPG and PNG images into a downloadable PDF document directly in your browser. Combine multiple images into a single PDF in seconds.</p>
         </section>
+
         <section class="tool-panel">
             <h2>🖼️ Image to PDF Converter</h2>
-            <p>Select one or more JPG or PNG images. Each image is added to a page in the PDF.</p>
+            <p>Select one or more JPG or PNG images. Each image is added to its own page in the PDF in the order you choose.</p>
+
             <div id="toolApp">
-                <div class="control-group"><label for="file">Choose images</label><input class="control" id="file"
-                        type="file" accept="image/jpeg,image/png" multiple></div><button class="btn" id="run">Create
-                    PDF</button>
+                <div class="control-group">
+                    <label for="file">Choose images</label>
+                    <input class="control" id="file" type="file" accept="image/jpeg,image/png" multiple>
+                </div>
+                <button class="btn" id="run">Create PDF</button>
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
+
+            <p>🔒 <strong>Privacy note:</strong> Your selected images are converted to PDF locally on your device and are never uploaded or stored on any server.</p>
         </section>
+
         <article class="article">
-            <h2>How to use Image to PDF Converter</h2>
-            <p>Select one or more JPG or PNG images. Each image is added to a page in the PDF.</p>
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Convert Images to PDF</h2>
             <ol>
-                <li>Open this page on your phone, tablet or computer.</li>
-                <li>Enter the required text or select your file.</li>
-                <li>Choose the action button and review the result.</li>
-                <li>Download or copy the output where available.</li>
+                <li>Click <strong>Choose images</strong> and select one or more JPG or PNG files.</li>
+                <li>Review the selected files; each image will become a separate page in the PDF.</li>
+                <li>Click <strong>Create PDF</strong> to combine the images into a single PDF document.</li>
+                <li>Download the generated PDF from the output box and save it to your device.</li>
             </ol>
-            <h2>About this free online tool</h2>
-            <p>Convert JPG and PNG images into a downloadable PDF document directly in your browser. ToolNest aims to
-                make common digital tasks simple with focused utilities and clear instructions.</p>
-            <h2>Frequently asked questions</h2>
+
+            <h2>About This Image to PDF Converter</h2>
+            <p>This tool lets you combine one or many photos or scanned pages into a single PDF file without installing any software. Each image is placed on its own page in the PDF, sized to match the image dimensions, so your pictures are preserved without cropping or stretching. The conversion happens entirely inside your browser, which means your images stay on your device.</p>
+
+            <h2>Common Uses</h2>
+            <ul>
+                <li>Combining scanned documents and receipts into one PDF file</li>
+                <li>Creating a PDF from photos for applications, visa, or school submissions</li>
+                <li>Turning screenshots into a shareable PDF document</li>
+                <li>Sending multi-page image sets as a single attachment</li>
+                <li>Archiving photo collections as one organized file</li>
+            </ul>
+
+            <h2>Tips for Best Results</h2>
+            <ul>
+                <li>Use clear, high-resolution images for sharper PDF pages.</li>
+                <li>Convert very large images or many images together only on a device with enough free memory.</li>
+                <li>Keep a backup of your original image files before deleting them.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>How do I combine multiple images into one PDF?</h3>
+                <p>Click "Choose images" and select two or more JPG or PNG files. Click "Create PDF" and the tool will place each image on its own page in the PDF in the order you selected them.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Which image formats are supported?</h3>
+                <p>JPG/JPEG and PNG images are supported. Other formats that your browser can display may also work depending on the browser.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Are my images uploaded to a server?</h3>
+                <p>No. The PDF is created locally in your browser using JavaScript. Your images are never uploaded to or stored on a ToolNest server.</p>
+            </div>
+
+            <div class="faq">
+                <h3>What page size does the PDF use?</h3>
+                <p>Each image is placed on its own page sized to match the image dimensions, so the image is preserved without cropping or stretching.</p>
+            </div>
+
             <div class="faq">
                 <h3>Is Image to PDF Converter free to use?</h3>
-                <p>Yes. This ToolNest utility is free to use in your browser.</p>
+                <p>Yes. ToolNest Image to PDF Converter is completely free, requires no account, and works on modern desktop and mobile browsers.</p>
             </div>
-            <div class="faq">
-                <h3>Do I need to install software?</h3>
-                <p>No installation is required. A modern browser is recommended.</p>
-            </div>
-            <div class="faq">
-                <h3>Are my files uploaded?</h3>
-                <p>This tool is designed to process supported files in your browser where possible. Check the tool's
-                    behavior and privacy information before using sensitive files.</p>
-            </div>
-            <h2>Explore more tools</h2>
+
+            <h2>Disclaimer</h2>
+            <p>This tool is provided for general informational and convenience purposes. Output depends on the original image quality and browser capabilities. Always verify the generated PDF before using it for official, legal, or business purposes.</p>
+
+            <h2>Explore More Tools</h2>
             <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
         </article>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
-                    device.</p>
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="../../index.html#tools">PDF tools</a><a
-                    href="../../index.html#tools">Image tools</a><a href="../../index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="../../pages/about.html">About</a><a
-                    href="../../pages/contact.html">Contact</a><a href="../../pages/privacy.html">Privacy</a><a
-                    href="../../pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
     <script src="tool.js" defer></script>
 </body>
