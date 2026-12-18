@@ -4,110 +4,261 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Resize Images Online to Custom Dimensions | ToolNest</title>
+    <title>Resize Images Online — Change Image Dimensions in Pixels | ToolNest</title>
     <meta name="description"
-        content="Resize an image to custom pixel dimensions. Preserve its aspect ratio or set an exact width and height.">
+        content="Free online Image Resizer by ToolNest. Resize JPG, PNG, and WebP images to exact pixel width and height, with optional aspect ratio lock. Runs entirely in your browser — no upload, no sign-up.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://toolnest.company/tools/image-resizer/">
-    <meta property="og:title" content="Resize Images Online to Custom Dimensions | ToolNest">
+    <link rel="canonical" href="https://www.toolnest.company/tools/image-resizer/">
+
+    <meta property="og:title" content="Resize Images Online — Change Image Dimensions in Pixels | ToolNest">
     <meta property="og:description"
-        content="Resize an image to custom pixel dimensions. Preserve its aspect ratio or set an exact width and height.">
-    <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image Resizer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+        content="Resize an image to custom pixel dimensions. Preserve its aspect ratio or set an exact width and height directly in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/image-resizer/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Image Resizer",
+      "url": "https://www.toolnest.company/tools/image-resizer/",
+      "description": "Free browser-based tool to resize JPG, PNG, and WebP images to custom pixel dimensions with optional aspect ratio lock.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Image Resizer", "item": "https://www.toolnest.company/tools/image-resizer/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I resize an image without stretching it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the 'Maintain aspect ratio' checkbox enabled. When you enter a new width or height, the other dimension is adjusted automatically so the image keeps its original proportions and does not look stretched."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which image formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPG/JPEG, PNG, and WebP images are supported. Other formats that your browser can display may also work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my images uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The image is resized locally in your browser using the Canvas API. Your image is never uploaded to or stored on a ToolNest server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will resizing reduce image quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Making an image smaller usually keeps it sharp, while enlarging an image beyond its original dimensions can make it look blurry or pixelated. Always keep a backup of the original file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Image Resizer free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest Image Resizer is completely free, requires no account, and works on modern desktop and mobile browsers."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg"
-                    alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a><a
-                    href="../../pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main class="shell">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> /
-            Image Resizer</div>
-        <section class="page-hero"><span class="eyebrow">IMAGES TOOL · FREE</span>
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Image Resizer
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">IMAGES TOOL · FREE</span>
             <h1>Resize Images Online to Custom Dimensions</h1>
-            <p>Resize an image to custom pixel dimensions. Preserve its aspect ratio or set an exact width and height.
-            </p>
+            <p>Resize an image to custom pixel dimensions. Preserve its aspect ratio or set an exact width and height directly in your browser.</p>
         </section>
+
         <section class="tool-panel">
             <h2>📐 Image Resizer</h2>
-            <p>Upload an image, enter dimensions and choose whether to preserve aspect ratio.</p>
+            <p>Upload an image, enter the new dimensions, and choose whether to preserve the aspect ratio.</p>
+
             <div id="toolApp">
-                <div class="control-group"><label for="file">Choose image</label><input class="control" id="file"
-                        type="file" accept="image/*"></div>
-                <div class="control-group"><label for="width">Width (px)</label><input class="control" id="width"
-                        type="number" min="1"></div>
-                <div class="control-group"><label for="height">Height (px)</label><input class="control" id="height"
-                        type="number" min="1"></div><label><input id="ratio" type="checkbox" checked> Maintain aspect
-                    ratio</label>
-                <p><button class="btn" id="run">Resize image</button></p>
+                <div class="control-group">
+                    <label for="file">Choose image</label>
+                    <input class="control" id="file" type="file" accept="image/*">
+                </div>
+                <div class="control-group">
+                    <label for="width">Width (px)</label>
+                    <input class="control" id="width" type="number" min="1" placeholder="e.g., 800">
+                </div>
+                <div class="control-group">
+                    <label for="height">Height (px)</label>
+                    <input class="control" id="height" type="number" min="1" placeholder="e.g., 600">
+                </div>
+                <label>
+                    <input id="ratio" type="checkbox" checked> Maintain aspect ratio
+                </label>
+                <p>
+                    <button class="btn" id="run">Resize image</button>
+                </p>
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
+
+            <p>🔒 <strong>Privacy note:</strong> Your image is resized locally on your device and is never uploaded or stored on any server.</p>
         </section>
+
         <article class="article">
-            <h2>How to use Image Resizer</h2>
-            <p>Upload an image, enter dimensions and choose whether to preserve aspect ratio.</p>
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Resize an Image</h2>
             <ol>
-                <li>Open this page on your phone, tablet or computer.</li>
-                <li>Enter the required text or select your file.</li>
-                <li>Choose the action button and review the result.</li>
-                <li>Download or copy the output where available.</li>
+                <li>Click <strong>Choose image</strong> and select a JPG, PNG, or WebP file from your device.</li>
+                <li>Enter the desired <strong>Width</strong> or <strong>Height</strong> in pixels.</li>
+                <li>Keep <strong>Maintain aspect ratio</strong> checked to avoid stretching, or uncheck it to set an exact width and height.</li>
+                <li>Click <strong>Resize image</strong> and download the resized copy from the output box.</li>
             </ol>
-            <h2>About this free online tool</h2>
-            <p>Resize an image to custom pixel dimensions. Preserve its aspect ratio or set an exact width and height.
-                ToolNest aims to make common digital tasks simple with focused utilities and clear instructions.</p>
-            <h2>Frequently asked questions</h2>
+
+            <h2>How Image Resizing Works</h2>
+            <p>This tool redraws your image onto a browser canvas at the new pixel dimensions and re-encodes it. When the aspect ratio lock is enabled, changing one dimension automatically calculates the other using the image's original proportions. This prevents distortion when preparing images for websites, social media, documents, or online forms.</p>
+
+            <h2>Common Uses</h2>
+            <ul>
+                <li>Preparing images for website banners, thumbnails, and blog posts</li>
+                <li>Meeting exact pixel requirements for passport, visa, or exam application forms</li>
+                <li>Resizing photos for social media profile and post dimensions</li>
+                <li>Reducing image dimensions to lower file size before emailing</li>
+                <li>Creating consistent image sizes for product listings or catalogs</li>
+            </ul>
+
+            <h2>Tips for Best Results</h2>
+            <ul>
+                <li>For sharpest quality, avoid enlarging an image far beyond its original size.</li>
+                <li>For websites, widths around 1200–1600 px are usually enough for most layouts.</li>
+                <li>For thumbnails, widths of 200–400 px are typically sufficient.</li>
+                <li>Keep a backup of the original image before replacing files.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>How do I resize an image without stretching it?</h3>
+                <p>Keep the "Maintain aspect ratio" checkbox enabled. When you enter a new width or height, the other dimension is adjusted automatically so the image keeps its original proportions and does not look stretched.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Which image formats are supported?</h3>
+                <p>JPG/JPEG, PNG, and WebP images are supported. Other formats that your browser can display may also work.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Are my images uploaded to a server?</h3>
+                <p>No. The image is resized locally in your browser using the Canvas API. Your image is never uploaded to or stored on a ToolNest server.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Will resizing reduce image quality?</h3>
+                <p>Making an image smaller usually keeps it sharp, while enlarging an image beyond its original dimensions can make it look blurry or pixelated. Always keep a backup of the original file.</p>
+            </div>
+
             <div class="faq">
                 <h3>Is Image Resizer free to use?</h3>
-                <p>Yes. This ToolNest utility is free to use in your browser.</p>
+                <p>Yes. ToolNest Image Resizer is completely free, requires no account, and works on modern desktop and mobile browsers.</p>
             </div>
-            <div class="faq">
-                <h3>Do I need to install software?</h3>
-                <p>No installation is required. A modern browser is recommended.</p>
-            </div>
-            <div class="faq">
-                <h3>Are my files uploaded?</h3>
-                <p>This tool is designed to process supported files in your browser where possible. Check the tool's
-                    behavior and privacy information before using sensitive files.</p>
-            </div>
-            <h2>Explore more tools</h2>
+
+            <h2>Disclaimer</h2>
+            <p>This tool is provided for general informational and convenience purposes. Resized output depends on the original image quality and selected dimensions. Always verify resized images before using them for official, print, or legal purposes.</p>
+
+            <h2>Explore More Tools</h2>
             <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
         </article>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
-                    device.</p>
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="../../index.html#tools">PDF tools</a><a
-                    href="../../index.html#tools">Image tools</a><a href="../../index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="../../pages/about.html">About</a><a
-                    href="../../pages/contact.html">Contact</a><a href="../../pages/privacy.html">Privacy</a><a
-                    href="../../pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="tool.js" defer></script>
 </body>
 
