@@ -4,142 +4,429 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>ToolNest — Free Online Tools for Everyday Tasks</title>
+    <title>ToolNest — 25+ Free Online Tools: PDF, Image, Calculator &amp; More</title>
     <meta name="description"
-        content="Explore free online PDF, image, text, developer, network and calculator tools. Simple browser-based utilities.">
+        content="Free online tools by ToolNest — 25+ browser-based utilities for PDF, image, text, developer, network, and calculator tasks. No sign-up, 100% private, works on any device.">
+    <meta name="keywords"
+        content="free online tools, PDF tools, image tools, developer tools, calculator, BMI calculator, loan calculator, EMI calculator, PDF to Word, QR code generator, word counter, password generator">
     <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#0b1220">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
     <link rel="stylesheet" href="assets/home.css">
-    <link rel="canonical" href="https://toolnest.company/">
-    <meta property="og:title" content="ToolNest — Free Online Tools">
-    <meta property="og:description" content="Free, simple online tools for everyday digital tasks.">
+    <link rel="canonical" href="https://www.toolnest.company/">
+
+    <meta property="og:title" content="ToolNest — 25+ Free Online Tools for Everyday Tasks">
+    <meta property="og:description"
+        content="Free browser-based tools for PDF, images, text, developers, and more. 100% private, no sign-up needed.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/">
+    <meta property="og:site_name" content="ToolNest">
+    <meta property="og:image" content="https://www.toolnest.company/assets/logo.svg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ToolNest — 25+ Free Online Tools">
+    <meta name="twitter:description"
+        content="Free browser-based tools for PDF, images, text, developer tasks and more.">
+
+    <!-- WebSite Schema with Search Action -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ToolNest",
+      "alternateName": "ToolNest Online Tools",
+      "url": "https://www.toolnest.company/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.toolnest.company/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ToolNest",
+      "url": "https://www.toolnest.company/",
+      "logo": "https://www.toolnest.company/assets/logo.svg",
+      "description": "Free browser-based tools for PDF, image, text, developer, network, and calculator tasks.",
+      "founder": {
+        "@type": "Person",
+        "name": "Muhammad Faheem"
+      },
+      "foundingDate": "2026",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "toolnest.mail@gmail.com",
+        "contactType": "customer support"
+      }
+    }
+    </script>
+
+    <!-- ItemList Schema for Tools -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Free Online Tools on ToolNest",
+      "url": "https://www.toolnest.company/#tools",
+      "numberOfItems": 25,
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "PDF Merger", "url": "https://www.toolnest.company/tools/pdf-merge/"},
+        {"@type": "ListItem", "position": 2, "name": "PDF Compressor", "url": "https://www.toolnest.company/tools/pdf-compressor/"},
+        {"@type": "ListItem", "position": 3, "name": "PDF Splitter", "url": "https://www.toolnest.company/tools/pdf-split/"},
+        {"@type": "ListItem", "position": 4, "name": "PDF to Word Converter", "url": "https://www.toolnest.company/tools/pdf-to-word/"},
+        {"@type": "ListItem", "position": 5, "name": "Image to PDF Converter", "url": "https://www.toolnest.company/tools/image-to-pdf/"},
+        {"@type": "ListItem", "position": 6, "name": "File Converter", "url": "https://www.toolnest.company/tools/file-coverter/"},
+        {"@type": "ListItem", "position": 7, "name": "Image Compressor", "url": "https://www.toolnest.company/tools/image-compressor/"},
+        {"@type": "ListItem", "position": 8, "name": "Image Resizer", "url": "https://www.toolnest.company/tools/image-resizer/"},
+        {"@type": "ListItem", "position": 9, "name": "JPG to PNG Converter", "url": "https://www.toolnest.company/tools/jpg-to-png/"},
+        {"@type": "ListItem", "position": 10, "name": "PNG to JPG Converter", "url": "https://www.toolnest.company/tools/png-to-jpg/"},
+        {"@type": "ListItem", "position": 11, "name": "QR Code Generator", "url": "https://www.toolnest.company/tools/qr-code-generator/"},
+        {"@type": "ListItem", "position": 12, "name": "JSON Formatter", "url": "https://www.toolnest.company/tools/json-formatter/"},
+        {"@type": "ListItem", "position": 13, "name": "Base64 Encoder and Decoder", "url": "https://www.toolnest.company/tools/base64-encoder/"},
+        {"@type": "ListItem", "position": 14, "name": "URL Encoder and Decoder", "url": "https://www.toolnest.company/tools/url-encoder/"},
+        {"@type": "ListItem", "position": 15, "name": "UUID Generator", "url": "https://www.toolnest.company/tools/uuid-generator/"},
+        {"@type": "ListItem", "position": 16, "name": "Percentage Calculator", "url": "https://www.toolnest.company/tools/percentage-calculator/"},
+        {"@type": "ListItem", "position": 17, "name": "Age Calculator", "url": "https://www.toolnest.company/tools/age-calculator/"},
+        {"@type": "ListItem", "position": 18, "name": "Discount Calculator", "url": "https://www.toolnest.company/tools/discount-calculator/"},
+        {"@type": "ListItem", "position": 19, "name": "Unit Converter", "url": "https://www.toolnest.company/tools/unit-converter/"},
+        {"@type": "ListItem", "position": 20, "name": "BMI Calculator", "url": "https://www.toolnest.company/tools/bmi-calculator/"},
+        {"@type": "ListItem", "position": 21, "name": "Loan Calculator", "url": "https://www.toolnest.company/tools/loan-calculator/"},
+        {"@type": "ListItem", "position": 22, "name": "Subnet Calculator", "url": "https://www.toolnest.company/tools/subnet-calculator/"},
+        {"@type": "ListItem", "position": 23, "name": "Word Counter", "url": "https://www.toolnest.company/tools/word-counter/"},
+        {"@type": "ListItem", "position": 24, "name": "Remove Duplicate Lines", "url": "https://www.toolnest.company/tools/duplicate-line-remover/"},
+        {"@type": "ListItem", "position": 25, "name": "Password Generator", "url": "https://www.toolnest.company/tools/password-generator/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are ToolNest tools really free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All 25+ tools on ToolNest are completely free with no account, no subscription, and no hidden charges. The website is supported by advertising."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my files and text uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most tools, no. Files and text are processed directly in your browser using JavaScript. This means your data stays on your device and is never uploaded to a ToolNest server. Check each tool's page for specific details."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install any software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No installation is required. All ToolNest tools run in any modern web browser on desktop, tablet, or mobile devices — just open the page and use the tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What types of tools does ToolNest offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ToolNest offers PDF tools (merge, split, compress, convert), image tools (compress, resize, convert formats), text utilities, developer tools (JSON, Base64, URL encoding), calculators (percentage, age, BMI, loan, discount, unit conversion), security tools, network utilities, and generators — 25 tools in total and growing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use ToolNest tools for professional or commercial work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you can use ToolNest tools for personal or commercial work. However, all tools are provided as-is for general convenience. Always verify critical results — especially for medical, financial, legal, or official purposes — against authoritative sources or qualified professionals."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="index.html#tools">All tools</a><a
-                    href="index.html#categories">Categories</a><a href="index.html#techfix">TechFixHub</a><a
-                    href="pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="index.html">
+                <img src="assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html#tools">All tools</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="index.html#techfix">TechFixHub</a>
+                <a href="pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main>
-        <section class="hero shell"><span class="eyebrow">FREE ONLINE TOOLS · NO ACCOUNT REQUIRED</span>
+        <section class="hero shell">
+            <span class="eyebrow">25+ FREE TOOLS · NO SIGN-UP · 100% PRIVATE</span>
             <h1>Small tools.<br><span class="gradient">Big time savings.</span></h1>
-            <p>Get everyday digital tasks done with a growing collection of simple, free online utilities for PDFs,
-                images, text, developers and more.</p>
-            <div class="search-box"><input id="toolSearch" type="search"
-                    placeholder="Search tools — PDF merger, word counter, QR code..."><span>⌕</span></div>
-            <div class="quick-links"><button data-q="PDF">PDF tools</button><button data-q="Image">Image
-                    tools</button><button data-q="Calculator">Calculators</button><button data-q="Network">Network
-                    tools</button></div>
+            <p>Get everyday digital tasks done with 25+ free online utilities for PDFs, images, text, developers,
+                calculators, and more. Everything runs directly in your browser.</p>
+            <div class="search-box">
+                <input id="toolSearch" type="search"
+                    placeholder="Search 25+ tools — PDF merger, BMI calculator, loan EMI, QR code...">
+                <span>⌕</span>
+            </div>
+            <div class="quick-links">
+                <button data-q="PDF">PDF tools</button>
+                <button data-q="Image">Image tools</button>
+                <button data-q="Calculator">Calculators</button>
+                <button data-q="Developer">Developer</button>
+                <button data-q="Network">Network tools</button>
+            </div>
         </section>
+
         <section class="section shell" id="categories">
             <div class="section-head">
                 <div>
                     <h2>Browse by category</h2>
-                    <p>Jump straight to the kind of tool you need.</p>
+                    <p>Jump straight to the kind of tool you need — 25 tools across 9 categories.</p>
                 </div>
             </div>
-            <div class="category-grid"><button class="category-card" data-cat="pdf"><span>📄</span><strong>PDF
-                        Tools</strong><small>Merge, split and convert PDFs</small></button><button class="category-card"
-                    data-cat="images"><span>🖼️</span><strong>Image Tools</strong><small>Compress, resize and
-                        convert</small></button><button class="category-card"
-                    data-cat="developer"><span>⌘</span><strong>Developer Tools</strong><small>Format, encode and
-                        generate</small></button><button class="category-card"
-                    data-cat="text"><span>📝</span><strong>Text Tools</strong><small>Count and clean
-                        text</small></button><button class="category-card"
-                    data-cat="calculators"><span>🧮</span><strong>Calculators</strong><small>Quick everyday
-                        calculations</small></button><button class="category-card"
-                    data-cat="security"><span>🔐</span><strong>Security Tools</strong><small>Generate strong
-                        passwords</small></button><button class="category-card"
-                    data-cat="network"><span>🌐</span><strong>Network Tools</strong><small>IPv4 and subnet
-                        utilities</small></button><button class="category-card"
-                    data-cat="generators"><span>✳️</span><strong>Generators</strong><small>QR codes and
-                        identifiers</small></button></div>
+            <div class="category-grid">
+                <button class="category-card" data-cat="pdf">
+                    <span>📄</span><strong>PDF Tools</strong><small>Merge, split, compress, and convert PDFs</small>
+                </button>
+                <button class="category-card" data-cat="images">
+                    <span>🖼️</span><strong>Image Tools</strong><small>Compress, resize, and convert images</small>
+                </button>
+                <button class="category-card" data-cat="developer">
+                    <span>⌘</span><strong>Developer Tools</strong><small>Format, encode, and generate</small>
+                </button>
+                <button class="category-card" data-cat="text">
+                    <span>📝</span><strong>Text Tools</strong><small>Count, clean, and format text</small>
+                </button>
+                <button class="category-card" data-cat="calculators">
+                    <span>🧮</span><strong>Calculators</strong><small>Percentage, BMI, loan EMI, age, and more</small>
+                </button>
+                <button class="category-card" data-cat="security">
+                    <span>🔐</span><strong>Security Tools</strong><small>Generate strong passwords</small>
+                </button>
+                <button class="category-card" data-cat="network">
+                    <span>🌐</span><strong>Network Tools</strong><small>IPv4 and subnet utilities</small>
+                </button>
+                <button class="category-card" data-cat="generators">
+                    <span>✳️</span><strong>Generators</strong><small>QR codes and identifiers</small>
+                </button>
+            </div>
         </section>
+
         <section class="section shell" id="tools">
             <div class="section-head">
                 <div>
-                    <h2 id="toolsTitle">Explore all tools</h2>
-                    <p id="toolsSubtitle">Useful utilities, organized in one place.</p>
-                </div><button class="clear-filter" id="clearFilter">Show all tools ↗</button>
+                    <h2 id="toolsTitle">Explore all 25 tools</h2>
+                    <p id="toolsSubtitle">Free utilities for everyday work — organized in one place.</p>
+                </div>
+                <button class="clear-filter" id="clearFilter">Show all tools ↗</button>
             </div>
-            <div class="tool-grid" id="toolGrid"><a class="tool-card" href="tools/pdf-merge/index.html"
-                    data-category="pdf"><span class="tool-icon">📑</span><strong>PDF Merger</strong><small>Combine PDF
-                        documents</small><span class="tag">PDF</span></a> <a class="tool-card"
-                    href="tools/pdf-compressor/index.html" data-category="pdf">
+
+            <div class="tool-grid" id="toolGrid">
+
+                <!-- ========== PDF Tools ========== -->
+                <a class="tool-card" href="tools/pdf-merge/index.html" data-category="pdf">
+                    <span class="tool-icon">📑</span>
+                    <strong>PDF Merger</strong>
+                    <small>Combine multiple PDFs into one</small>
+                    <span class="tag">PDF</span>
+                </a>
+
+                <a class="tool-card" href="tools/pdf-split/index.html" data-category="pdf">
+                    <span class="tool-icon">✂️</span>
+                    <strong>PDF Splitter</strong>
+                    <small>Extract selected pages from PDF</small>
+                    <span class="tag">PDF</span>
+                </a>
+
+                <a class="tool-card" href="tools/pdf-compressor/index.html" data-category="pdf">
                     <span class="tool-icon">🗜️</span>
                     <strong>PDF Compressor</strong>
                     <small>Reduce PDF file size</small>
                     <span class="tag">PDF</span>
                 </a>
 
-                <a class="tool-card" href="tools/file-coverter/index.html" data-category="office"><span
-                        class="tool-icon">📂</span><strong>File Converter</strong><small>Convert PDF, JPG, Word, Excel &
-                        PPT</small><span class="tag">Office</span></a>
+                <a class="tool-card" href="tools/pdf-to-word/index.html" data-category="pdf">
+                    <span class="tool-icon">📄</span>
+                    <strong>PDF to Word Converter</strong>
+                    <small>Convert PDF to editable DOCX</small>
+                    <span class="tag">PDF</span>
+                </a>
 
-                <a class="tool-card" href="tools/pdf-split/index.html" data-category="pdf"><span
-                        class="tool-icon">✂️</span><strong>PDF Splitter</strong><small>Extract pages from
-                        PDF</small><span class="tag">PDF</span></a><a class="tool-card"
-                    href="tools/image-compressor/index.html" data-category="images"><span
-                        class="tool-icon">🗜️</span><strong>Image Compressor</strong><small>Reduce image file
-                        size</small><span class="tag">Images</span></a><a class="tool-card"
-                    href="tools/image-resizer/index.html" data-category="images"><span
-                        class="tool-icon">📐</span><strong>Image Resizer</strong><small>Change image
-                        dimensions</small><span class="tag">Images</span></a><a class="tool-card"
-                    href="tools/qr-code-generator/index.html" data-category="generators"><span
-                        class="tool-icon">▦</span><strong>QR Code Generator</strong><small>Create QR codes</small><span
-                        class="tag">Generators</span></a><a class="tool-card" href="tools/json-formatter/index.html"
-                    data-category="developer"><span class="tool-icon">{ }</span><strong>JSON
-                        Formatter</strong><small>Format and validate JSON</small><span
-                        class="tag">Developer</span></a><a class="tool-card" href="tools/base64-encoder/index.html"
-                    data-category="developer"><span class="tool-icon">🔐</span><strong>Base64
-                        Encoder</strong><small>Encode or decode Base64</small><span class="tag">Developer</span></a><a
-                    class="tool-card" href="tools/url-encoder/index.html" data-category="developer"><span
-                        class="tool-icon">🔗</span><strong>URL Encoder</strong><small>Encode URL components</small><span
-                        class="tag">Developer</span></a><a class="tool-card"
-                    href="tools/percentage-calculator/index.html" data-category="calculators"><span
-                        class="tool-icon">％</span><strong>Percentage Calculator</strong><small>Calculate
-                        percentages</small><span class="tag">Calculators</span></a><a class="tool-card"
-                    href="tools/subnet-calculator/index.html" data-category="network"><span
-                        class="tool-icon">🌐</span><strong>Subnet Calculator</strong><small>Calculate IPv4
-                        subnets</small><span class="tag">Network</span></a><a class="tool-card"
-                    href="tools/word-counter/index.html" data-category="text"><span
-                        class="tool-icon">📝</span><strong>Word Counter</strong><small>Count words and
-                        characters</small><span class="tag">Text</span></a><a class="tool-card"
-                    href="tools/password-generator/index.html" data-category="security"><span
-                        class="tool-icon">🔑</span><strong>Password Generator</strong><small>Generate random
-                        passwords</small><span class="tag">Security</span></a><a class="tool-card"
-                    href="tools/age-calculator/index.html" data-category="calculators"><span
-                        class="tool-icon">🎂</span><strong>Age Calculator</strong><small>Calculate your age</small><span
-                        class="tag">Calculators</span></a><a class="tool-card"
-                    href="tools/discount-calculator/index.html" data-category="calculators"><span
-                        class="tool-icon">🏷️</span><strong>Discount Calculator</strong><small>Calculate sale price and
-                        savings</small><span class="tag">Calculators</span></a><a class="tool-card"
-                    href="tools/uuid-generator/index.html" data-category="developer"><span
-                        class="tool-icon">🧩</span><strong>UUID Generator</strong><small>Generate UUID v4
-                        identifiers</small><span class="tag">Developer</span></a><a class="tool-card"
-                    href="tools/duplicate-line-remover/index.html" data-category="text"><span
-                        class="tool-icon">🧹</span><strong>Remove Duplicate Lines</strong><small>Clean lists and remove
-                        repeated lines</small><span class="tag">Text</span></a><a class="tool-card"
-                    href="tools/image-to-pdf/index.html" data-category="pdf"><span
-                        class="tool-icon">🖼️</span><strong>Image to PDF Converter</strong><small>Convert images into
-                        PDF</small><span class="tag">PDF</span></a><a class="tool-card"
-                    href="tools/jpg-to-png/index.html" data-category="images"><span
-                        class="tool-icon">🔄</span><strong>JPG to PNG Converter</strong><small>Convert JPG to
-                        PNG</small><span class="tag">Images</span></a><a class="tool-card"
-                    href="tools/png-to-jpg/index.html" data-category="images"><span
-                        class="tool-icon">🔄</span><strong>PNG to JPG Converter</strong><small>Convert PNG to
-                        JPG</small><span class="tag">Images</span></a><a class="tool-card"
-                    href="tools/unit-converter/index.html" data-category="calculators"><span
-                        class="tool-icon">📏</span><strong>Unit Converter</strong><small>Convert common
-                        units</small><span class="tag">Calculators</span></a>
+                <a class="tool-card" href="tools/image-to-pdf/index.html" data-category="pdf">
+                    <span class="tool-icon">🖼️</span>
+                    <strong>Image to PDF Converter</strong>
+                    <small>Combine images into a PDF</small>
+                    <span class="tag">PDF</span>
+                </a>
+
+                <a class="tool-card" href="tools/file-coverter/index.html" data-category="pdf">
+                    <span class="tool-icon">📂</span>
+                    <strong>File Converter</strong>
+                    <small>Convert PDF, JPG, Word, Excel &amp; PPT</small>
+                    <span class="tag">Office</span>
+                </a>
+
+                <!-- ========== Image Tools ========== -->
+                <a class="tool-card" href="tools/image-compressor/index.html" data-category="images">
+                    <span class="tool-icon">🗜️</span>
+                    <strong>Image Compressor</strong>
+                    <small>Reduce image file size</small>
+                    <span class="tag">Images</span>
+                </a>
+
+                <a class="tool-card" href="tools/image-resizer/index.html" data-category="images">
+                    <span class="tool-icon">📐</span>
+                    <strong>Image Resizer</strong>
+                    <small>Change image dimensions</small>
+                    <span class="tag">Images</span>
+                </a>
+
+                <a class="tool-card" href="tools/jpg-to-png/index.html" data-category="images">
+                    <span class="tool-icon">🔄</span>
+                    <strong>JPG to PNG Converter</strong>
+                    <small>Convert JPG to PNG</small>
+                    <span class="tag">Images</span>
+                </a>
+
+                <a class="tool-card" href="tools/png-to-jpg/index.html" data-category="images">
+                    <span class="tool-icon">🔄</span>
+                    <strong>PNG to JPG Converter</strong>
+                    <small>Convert PNG to JPG</small>
+                    <span class="tag">Images</span>
+                </a>
+
+                <!-- ========== Developer Tools ========== -->
+                <a class="tool-card" href="tools/json-formatter/index.html" data-category="developer">
+                    <span class="tool-icon">{ }</span>
+                    <strong>JSON Formatter</strong>
+                    <small>Format and validate JSON</small>
+                    <span class="tag">Developer</span>
+                </a>
+
+                <a class="tool-card" href="tools/base64-encoder/index.html" data-category="developer">
+                    <span class="tool-icon">🔐</span>
+                    <strong>Base64 Encoder</strong>
+                    <small>Encode or decode Base64</small>
+                    <span class="tag">Developer</span>
+                </a>
+
+                <a class="tool-card" href="tools/url-encoder/index.html" data-category="developer">
+                    <span class="tool-icon">🔗</span>
+                    <strong>URL Encoder</strong>
+                    <small>Encode URL components</small>
+                    <span class="tag">Developer</span>
+                </a>
+
+                <a class="tool-card" href="tools/uuid-generator/index.html" data-category="developer">
+                    <span class="tool-icon">🧩</span>
+                    <strong>UUID Generator</strong>
+                    <small>Generate UUID v4 identifiers</small>
+                    <span class="tag">Developer</span>
+                </a>
+
+                <!-- ========== Text Tools ========== -->
+                <a class="tool-card" href="tools/word-counter/index.html" data-category="text">
+                    <span class="tool-icon">📝</span>
+                    <strong>Word Counter</strong>
+                    <small>Count words and characters</small>
+                    <span class="tag">Text</span>
+                </a>
+
+                <a class="tool-card" href="tools/duplicate-line-remover/index.html" data-category="text">
+                    <span class="tool-icon">🧹</span>
+                    <strong>Remove Duplicate Lines</strong>
+                    <small>Clean lists and repeated lines</small>
+                    <span class="tag">Text</span>
+                </a>
+
+                <!-- ========== Calculators ========== -->
+                <a class="tool-card" href="tools/percentage-calculator/index.html" data-category="calculators">
+                    <span class="tool-icon">％</span>
+                    <strong>Percentage Calculator</strong>
+                    <small>Calculate percentages and changes</small>
+                    <span class="tag">Calculators</span>
+                </a>
+
+                <a class="tool-card" href="tools/age-calculator/index.html" data-category="calculators">
+                    <span class="tool-icon">🎂</span>
+                    <strong>Age Calculator</strong>
+                    <small>Calculate exact age in years &amp; days</small>
+                    <span class="tag">Calculators</span>
+                </a>
+
+                <a class="tool-card" href="tools/discount-calculator/index.html" data-category="calculators">
+                    <span class="tool-icon">🏷️</span>
+                    <strong>Discount Calculator</strong>
+                    <small>Calculate sale price and savings</small>
+                    <span class="tag">Calculators</span>
+                </a>
+
+                <a class="tool-card" href="tools/unit-converter/index.html" data-category="calculators">
+                    <span class="tool-icon">📏</span>
+                    <strong>Unit Converter</strong>
+                    <small>Convert length, weight, temperature</small>
+                    <span class="tag">Calculators</span>
+                </a>
+
+                <a class="tool-card" href="tools/bmi-calculator/index.html" data-category="calculators">
+                    <span class="tool-icon">⚖️</span>
+                    <strong>BMI Calculator</strong>
+                    <small>Calculate Body Mass Index (metric &amp; imperial)</small>
+                    <span class="tag">Health</span>
+                </a>
+
+                <a class="tool-card" href="tools/loan-calculator/index.html" data-category="calculators">
+                    <span class="tool-icon">🏦</span>
+                    <strong>Loan Calculator</strong>
+                    <small>Calculate EMI, interest &amp; amortization</small>
+                    <span class="tag">Finance</span>
+                </a>
+
+                <!-- ========== Security Tools ========== -->
+                <a class="tool-card" href="tools/password-generator/index.html" data-category="security">
+                    <span class="tool-icon">🔑</span>
+                    <strong>Password Generator</strong>
+                    <small>Generate strong random passwords</small>
+                    <span class="tag">Security</span>
+                </a>
+
+                <!-- ========== Network Tools ========== -->
+                <a class="tool-card" href="tools/subnet-calculator/index.html" data-category="network">
+                    <span class="tool-icon">🌐</span>
+                    <strong>Subnet Calculator</strong>
+                    <small>Calculate IPv4 subnets and CIDR</small>
+                    <span class="tag">Network</span>
+                </a>
+
+                <!-- ========== Generators ========== -->
+                <a class="tool-card" href="tools/qr-code-generator/index.html" data-category="generators">
+                    <span class="tool-icon">▦</span>
+                    <strong>QR Code Generator</strong>
+                    <small>Create scannable QR codes</small>
+                    <span class="tag">Generators</span>
+                </a>
+
             </div>
         </section>
+
         <section class="section shell">
             <div class="section-head">
                 <div>
@@ -151,54 +438,112 @@
                 <div class="feature">
                     <div>⚡</div>
                     <h3>Quick and straightforward</h3>
-                    <p>Simple interfaces for common tasks.</p>
+                    <p>Simple, focused interfaces for common tasks — no learning curve.</p>
                 </div>
                 <div class="feature">
                     <div>🔒</div>
                     <h3>Browser-first processing</h3>
-                    <p>Many tools process files on your device. Check each tool's details.</p>
+                    <p>Most tools process files on your device. Check each tool's details for specifics.</p>
                 </div>
                 <div class="feature">
                     <div>📱</div>
                     <h3>Works across devices</h3>
-                    <p>Responsive on phones, tablets and desktop.</p>
+                    <p>Fully responsive on phones, tablets, and desktop — no app needed.</p>
                 </div>
             </div>
         </section>
+
+        <!-- FAQ Section (matches FAQPage Schema above) -->
+        <section class="section shell" id="faq">
+            <div class="section-head">
+                <div>
+                    <h2>Frequently asked questions</h2>
+                    <p>Common questions about ToolNest tools and privacy.</p>
+                </div>
+            </div>
+            <div class="faq-grid">
+                <div class="faq">
+                    <h3>Are ToolNest tools really free to use?</h3>
+                    <p>Yes. All 25+ tools on ToolNest are completely free with no account, no subscription, and no
+                        hidden charges. The website is supported by advertising.</p>
+                </div>
+                <div class="faq">
+                    <h3>Are my files and text uploaded to a server?</h3>
+                    <p>For most tools, no. Files and text are processed directly in your browser using JavaScript. This
+                        means your data stays on your device and is never uploaded to a ToolNest server. Check each
+                        tool's page for specific details.</p>
+                </div>
+                <div class="faq">
+                    <h3>Do I need to install any software?</h3>
+                    <p>No installation is required. All ToolNest tools run in any modern web browser on desktop,
+                        tablet, or mobile devices — just open the page and use the tool.</p>
+                </div>
+                <div class="faq">
+                    <h3>What types of tools does ToolNest offer?</h3>
+                    <p>ToolNest offers PDF tools (merge, split, compress, convert), image tools (compress, resize,
+                        convert formats), text utilities, developer tools (JSON, Base64, URL encoding), calculators
+                        (percentage, age, BMI, loan, discount, unit conversion), security tools, network utilities,
+                        and generators — 25 tools in total and growing.</p>
+                </div>
+                <div class="faq">
+                    <h3>Can I use ToolNest tools for professional or commercial work?</h3>
+                    <p>Yes, you can use ToolNest tools for personal or commercial work. However, all tools are provided
+                        as-is for general convenience. Always verify critical results — especially for medical,
+                        financial, legal, or official purposes — against authoritative sources or qualified
+                        professionals.</p>
+                </div>
+            </div>
+        </section>
+
         <section class="section shell" id="techfix">
             <div class="promo">
                 <div style="font-size:27px">🛠️</div>
                 <div>
                     <h3>TechFixHub is on the way</h3>
                     <p>Practical networking, IT support, CCTV and troubleshooting guides.</p>
-                </div><a href="pages/contact.html">Stay in touch ↗</a>
+                </div>
+                <a href="pages/contact.html">Stay in touch ↗</a>
             </div>
         </section>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="assets/logo.svg" alt="ToolNest">
+            <div class="footer-brand">
+                <img src="assets/logo.svg" alt="ToolNest">
                 <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
                     device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="index.html#tools">All tools</a><a href="index.html#categories">Categories</a><a
-                    href="index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="index.html#tools">All tools</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="index.html#techfix">TechFixHub</a>
+                <a href="index.html#faq">FAQ</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="index.html#tools">PDF tools</a><a href="index.html#tools">Image
-                    tools</a><a href="index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="index.html#tools">PDF tools</a>
+                <a href="index.html#tools">Image tools</a>
+                <a href="index.html#tools">Developer tools</a>
+                <a href="index.html#tools">Calculators</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="pages/about.html">About</a><a href="pages/contact.html">Contact</a><a
-                    href="pages/privacy.html">Privacy</a><a href="pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="pages/about.html">About</a>
+                <a href="pages/contact.html">Contact</a>
+                <a href="pages/privacy.html">Privacy</a>
+                <a href="pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="assets/home.js" defer></script>
 </body>
 
