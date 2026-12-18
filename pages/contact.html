@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Contact ToolNest | ToolNest</title>
     <meta name="description"
-        content="Get in touch with ToolNest. Report bugs, suggest new tools, or send business inquiries. We typically respond within 24–48 hours.">
+        content="Get in touch with ToolNest via WhatsApp or email. Report bugs, suggest new tools, or send business inquiries. We typically respond within 24–48 hours.">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://www.toolnest.company/pages/contact.html">
     <link rel="stylesheet" href="page.css">
@@ -35,34 +35,45 @@
         <article class="article" style="margin-top:40px; max-width:820px; margin-left:auto; margin-right:auto; line-height:1.75;">
 
             <h1>Contact ToolNest</h1>
-            <p>Have a question, feedback, or a suggestion for a new tool? We'd love to hear from you. Reach out using the contact form below or email us directly. We typically respond within <strong>24–48 hours</strong>.</p>
+            <p>Have a question, feedback, or a suggestion for a new tool? We'd love to hear from you. Fill out the form below and it will open WhatsApp with your message ready to send. We typically respond within <strong>24–48 hours</strong>.</p>
 
             <h2>Contact Information</h2>
             <p><strong>Operator:</strong> ToolNest Team</p>
-            <p><strong>Email:</strong> <a href="mailto:toolnest.mail@gmail.com">toolnest.mail@gmail.com</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/923XXXXXXXXX" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p>
+            <p><strong>Email:</strong> <a href="mailto:hello@toolnest.company">hello@toolnest.company</a></p>
             <p><strong>Response Time:</strong> Usually within 24–48 hours (Monday–Friday)</p>
 
-            <h2>Send Us a Message</h2>
-            <form action="#" method="post" style="display:grid; gap:14px; max-width:600px; margin-top:16px;">
+            <h2>Send Us a Message on WhatsApp</h2>
+            <form id="waContactForm" style="display:grid; gap:14px; max-width:600px; margin-top:16px;">
                 <div>
                     <label for="contact-name">Your Name <span style="color:#c00;">*</span></label><br>
-                    <input type="text" id="contact-name" name="name" required placeholder="Enter your name" style="width:100%; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:6px;">
+                    <input type="text" id="contact-name" name="name" required placeholder="Enter your name"
+                           style="width:100%; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:6px;">
                 </div>
                 <div>
-                    <label for="contact-email">Your Email <span style="color:#c00;">*</span></label><br>
-                    <input type="email" id="contact-email" name="email" required placeholder="toolnest.mail@gmail.com" style="width:100%; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:6px;">
+                    <label for="contact-email">Your Email (optional)</label><br>
+                    <input type="email" id="contact-email" name="email" placeholder="you@example.com"
+                           style="width:100%; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:6px;">
                 </div>
                 <div>
                     <label for="contact-subject">Subject</label><br>
-                    <input type="text" id="contact-subject" name="subject" placeholder="e.g., Bug report, Tool suggestion, Business inquiry" style="width:100%; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:6px;">
+                    <input type="text" id="contact-subject" name="subject"
+                           placeholder="e.g., Bug report, Tool suggestion, Business inquiry"
+                           style="width:100%; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:6px;">
                 </div>
                 <div>
                     <label for="contact-message">Message <span style="color:#c00;">*</span></label><br>
-                    <textarea id="contact-message" name="message" rows="6" required placeholder="Tell us how we can help..." style="width:100%; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:6px;"></textarea>
+                    <textarea id="contact-message" name="message" rows="6" required
+                              placeholder="Tell us how we can help..."
+                              style="width:100%; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:6px;"></textarea>
                 </div>
-                <a href="mailto:toolnest.mail@gmail.com">
-                <button type="submit" style="padding:12px 24px; background:#2563eb; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:1rem;">Send Message</button>
-                    </a>
+                <button type="submit"
+                        style="padding:12px 24px; background:#25D366; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:1rem; font-weight:600;">
+                    💬 Send on WhatsApp
+                </button>
+                <p style="font-size:0.85rem; color:#666; margin-top:4px;">
+                    Clicking the button will open WhatsApp with your message pre-filled. You just need to press Send.
+                </p>
             </form>
 
             <h2>What Can You Contact Us About?</h2>
@@ -115,6 +126,48 @@
     </footer>
 
     <script src="page.js" defer></script>
+
+    <!-- WhatsApp Contact Form Script -->
+    <script>
+    (function () {
+        // ⚠️ APNA WHATSAPP NUMBER YAHAN DALEIN (country code ke saath, bina + ya space ke)
+        // Misal: Pakistan = 923001234567,
+        var WHATSAPP_NUMBER = "03166563864";
+
+        var form = document.getElementById("waContactForm");
+        if (!form) return;
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            var name = (document.getElementById("contact-name").value || "").trim();
+            var email = (document.getElementById("contact-email").value || "").trim();
+            var subject = (document.getElementById("contact-subject").value || "").trim();
+            var message = (document.getElementById("contact-message").value || "").trim();
+
+            if (!name || !message) {
+                alert("Please fill in your name and message.");
+                return;
+            }
+
+            // WhatsApp message build karein
+            var text = "*New Contact Message from ToolNest*\n\n";
+            text += "*Name:* " + name + "\n";
+            if (email) text += "*Email:* " + email + "\n";
+            if (subject) text += "*Subject:* " + subject + "\n";
+            text += "\n*Message:*\n" + message;
+
+            // URL encode
+            var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+
+            // Naye tab mein WhatsApp kholein
+            window.open(url, "_blank");
+
+            // Optional: form reset kar dein
+            // form.reset();
+        });
+    })();
+    </script>
 </body>
 
 </html>
