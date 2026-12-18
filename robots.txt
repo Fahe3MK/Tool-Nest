@@ -1,4 +1,15 @@
+# ToolNest robots.txt
+# Allow all search engines and AdSense crawlers to index the site
+
 User-agent: *
 Allow: /
 
+# Google AdSense crawlers (explicitly allowed)
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+# Sitemap location
 Sitemap: https://www.toolnest.company/sitemap.xml
