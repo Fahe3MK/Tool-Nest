@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Loan Calculator — Monthly Payment (EMI), Interest &amp; Amortization | ToolNest</title>
+    <meta name="description"
+        content="Free online Loan Calculator by ToolNest. Calculate monthly payment (EMI), total interest, total payment, and yearly amortization schedule for home, car, personal, or business loans instantly in your browser.">
+    <meta name="robots" content="index,follow">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="stylesheet" href="tool.css">
+    <link rel="canonical" href="https://www.toolnest.company/tools/loan-calculator/">
+
+    <meta property="og:title" content="Loan Calculator — Monthly Payment (EMI) &amp; Interest | ToolNest">
+    <meta property="og:description"
+        content="Calculate monthly loan payments (EMI), total interest, total payment, and yearly amortization schedule instantly in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/loan-calculator/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Loan Calculator",
+      "url": "https://www.toolnest.company/tools/loan-calculator/",
+      "description": "Free browser-based loan calculator for monthly payment (EMI), total interest, total payment, and yearly amortization schedule.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Loan Calculator", "item": "https://www.toolnest.company/tools/loan-calculator/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a loan calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A loan calculator estimates your monthly payment (EMI), total interest, and total repayment based on the loan amount, annual interest rate, and loan term. It also shows a yearly amortization schedule so you can see how much goes toward principal vs. interest each year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the monthly loan payment (EMI) calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The standard EMI formula is: EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan principal, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the number of monthly payments. If the interest rate is 0%, EMI = P ÷ n."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an amortization schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An amortization schedule breaks down each payment into two parts: principal and interest. Early payments are mostly interest; later payments are mostly principal. The yearly summary in this tool shows how much principal and interest you pay each year and how your remaining balance reduces over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator include taxes, insurance, or fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This calculator only estimates principal and interest (P&I). Real loan payments may also include property taxes, home or car insurance, PMI, processing fees, or other lender charges. Ask your lender for the complete cost breakdown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Loan Calculator free and private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest Loan Calculator is completely free, requires no account, and runs entirely in your browser. Your loan amounts and rates are never uploaded to or stored on any server."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="shell">
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Loan Calculator
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">FINANCE &amp; CALCULATORS TOOL · FREE</span>
+            <h1>Free Online Loan Calculator (EMI)</h1>
+            <p>Calculate monthly payment (EMI), total interest, total repayment, and a yearly amortization schedule for home, car, personal, or business loans — instantly in your browser.</p>
+        </section>
+
+        <section class="tool-panel">
+            <h2>🏦 Loan Calculator</h2>
+            <p>Enter your loan amount, annual interest rate, and loan term to see your monthly payment and full repayment breakdown.</p>
+
+            <div id="toolApp">
+                <div class="control-group">
+                    <label for="amount">Loan amount</label>
+                    <input class="control" id="amount" type="number" min="1" step="0.01" placeholder="e.g. 250000">
+                </div>
+
+                <div class="control-group">
+                    <label for="rate">Annual interest rate (%)</label>
+                    <input class="control" id="rate" type="number" min="0" max="100" step="0.01" placeholder="e.g. 8.5">
+                </div>
+
+                <div class="control-group">
+                    <label>Loan term</label>
+                    <div class="inline-fields">
+                        <input class="control" id="years" type="number" min="0" max="50" step="1" placeholder="Years">
+                        <input class="control" id="months" type="number" min="0" max="11" step="1" placeholder="Months">
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn" id="run">Calculate payment</button>
+                    <button class="btn secondary" id="reset">Reset</button>
+                </div>
+
+                <div id="output" class="output" aria-live="polite"></div>
+            </div>
+
+            <p>🔒 <strong>Privacy note:</strong> Your loan inputs are processed entirely on your device and are never uploaded or stored on any server.</p>
+        </section>
+
+        <article class="article">
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Use the Loan Calculator</h2>
+            <ol>
+                <li>Enter the <strong>Loan amount</strong> (the total amount you plan to borrow).</li>
+                <li>Enter the <strong>Annual interest rate (%)</strong> offered by your lender.</li>
+                <li>Enter the <strong>Loan term</strong> in years and months.</li>
+                <li>Click <strong>Calculate payment</strong> to see your monthly EMI, total interest, total payment, and yearly amortization schedule.</li>
+            </ol>
+
+            <h2>What is a Loan Calculator?</h2>
+            <p>A <strong>loan calculator</strong> is a financial tool that estimates the monthly payment on a loan — commonly called <strong>EMI (Equated Monthly Installment)</strong> — based on three inputs: loan amount (principal), annual interest rate, and loan term. It is widely used before taking home loans, car loans, personal loans, or business loans to compare offers and plan affordability.</p>
+
+            <h2>EMI Formula</h2>
+            <p>The standard EMI formula used by banks and lenders is:</p>
+            <p><code>EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1)</code></p>
+            <ul>
+                <li><strong>P</strong> = Loan principal (amount borrowed)</li>
+                <li><strong>r</strong> = Monthly interest rate = Annual rate ÷ 12 ÷ 100</li>
+                <li><strong>n</strong> = Total number of monthly payments = Term in years × 12</li>
+            </ul>
+            <p><strong>Example:</strong> A loan of 500,000 at 9% annual interest for 5 years (60 months) gives a monthly EMI of approximately <strong>10,379</strong>, with total interest of about <strong>122,730</strong> and total payment of about <strong>622,730</strong>.</p>
+            <p>If the interest rate is <strong>0%</strong>, the formula simplifies to: <code>EMI = P ÷ n</code>.</p>
+
+            <h2>Understanding Amortization</h2>
+            <p>Every monthly payment is split into two parts — <strong>principal</strong> and <strong>interest</strong>. In the early months, most of your payment goes toward interest because interest is calculated on the remaining balance. As the balance decreases, a larger share of each payment goes toward the principal.</p>
+            <p>The yearly amortization table shown by this tool summarizes how much you pay toward principal and interest each year, and how your remaining balance shrinks over time. This helps you understand the real cost of a loan and see the benefit of making extra payments.</p>
+
+            <h2>Factors That Affect Your Monthly Payment</h2>
+            <ul>
+                <li><strong>Loan amount:</strong> Larger loans mean higher monthly payments.</li>
+                <li><strong>Interest rate:</strong> Even a small difference in rate changes total interest significantly over long terms.</li>
+                <li><strong>Loan term:</strong> Longer terms reduce the monthly payment but increase total interest paid.</li>
+                <li><strong>Down payment:</strong> A larger down payment lowers the loan amount and monthly payment.</li>
+                <li><strong>Additional fees:</strong> Processing fees, insurance, or taxes may be added to the total cost separately.</li>
+            </ul>
+
+            <h2>Tips Before Taking a Loan</h2>
+            <ul>
+                <li>Compare offers from multiple lenders — a 0.5% difference in rate can save a significant amount over years.</li>
+                <li>Keep your EMI within a comfortable range of your monthly income (many advisors suggest 30–40% of net income).</li>
+                <li>Check whether your lender allows prepayment or early repayment — extra payments reduce total interest.</li>
+                <li>Read the loan agreement carefully for hidden fees, penalties, and variable-rate conditions.</li>
+                <li>Use the amortization schedule to understand how much interest you will actually pay over the loan term.</li>
+            </ul>
+
+            <h2>Common Uses</h2>
+            <ul>
+                <li>Home loan / mortgage EMI estimation</li>
+                <li>Car or auto loan payment planning</li>
+                <li>Personal loan affordability check</li>
+                <li>Business loan repayment estimation</li>
+                <li>Comparing loan offers from different banks or lenders</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>What is a loan calculator?</h3>
+                <p>A loan calculator estimates your monthly payment (EMI), total interest, and total repayment based on the loan amount, annual interest rate, and loan term. It also shows a yearly amortization schedule so you can see how much goes toward principal vs. interest each year.</p>
+            </div>
+
+            <div class="faq">
+                <h3>How is the monthly loan payment (EMI) calculated?</h3>
+                <p>The standard EMI formula is: EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan principal, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the number of monthly payments. If the interest rate is 0%, EMI = P ÷ n.</p>
+            </div>
+
+            <div class="faq">
+                <h3>What is an amortization schedule?</h3>
+                <p>An amortization schedule breaks down each payment into two parts: principal and interest. Early payments are mostly interest; later payments are mostly principal. The yearly summary in this tool shows how much principal and interest you pay each year and how your remaining balance reduces over time.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Does this calculator include taxes, insurance, or fees?</h3>
+                <p>No. This calculator only estimates principal and interest (P&amp;I). Real loan payments may also include property taxes, home or car insurance, PMI, processing fees, or other lender charges. Ask your lender for the complete cost breakdown.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Is the Loan Calculator free and private?</h3>
+                <p>Yes. ToolNest Loan Calculator is completely free, requires no account, and runs entirely in your browser. Your loan amounts and rates are never uploaded to or stored on any server.</p>
+            </div>
+
+            <h2>Financial Disclaimer</h2>
+            <p><strong>This Loan Calculator is for general informational and educational purposes only and does not constitute financial advice, a loan offer, or a guarantee of terms.</strong> All figures are estimates based on the inputs provided and the standard EMI formula. Actual loan terms, interest rates, fees, taxes, insurance, and monthly payments depend on your lender and your specific agreement. Always consult a qualified financial advisor or your lender before making borrowing decisions. ToolNest is not responsible for any financial decisions made based on these calculations.</p>
+
+            <h2>Explore More Tools</h2>
+            <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-main">
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+            </div>
+            <div class="footer-col">
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="tool.js" defer></script>
+</body>
+
+</html>
