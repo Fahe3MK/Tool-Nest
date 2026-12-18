@@ -1,0 +1,604 @@
+/* ============================================================
+   ToolNest — PDF to Word Converter Script
+   File: tools/pdf-to-word/tool.js
+   ============================================================ */
+
+(function () {
+    "use strict";
+
+    /* ---------- 1. Footer Year ---------- */
+    document.querySelectorAll(".year").forEach(function (el) {
+        el.textContent = new Date().getFullYear();
+    });
+
+    /* ---------- 2. Theme Toggle ---------- */
+    (function initTheme() {
+        var root = document.documentElement;
+        var btn = document.getElementById("themeToggle");
+        var saved = null;
+        try { saved = localStorage.getItem("toolnest-theme"); } catch (e) {}
+
+        if (saved === "light") root.setAttribute("data-theme", "light");
+        else if (saved === "dark") root.removeAttribute("data-theme");
+
+        if (!btn) return;
+
+        function syncIcon() {
+            btn.textContent = root.getAttribute("data-theme") === "light" ? "☾" : "☀";
+        }
+        syncIcon();
+
+        btn.addEventListener("click", function () {
+            var isLight = root.getAttribute("data-theme") === "light";
+            if (isLight) root.removeAttribute("data-theme");
+            else root.setAttribute("data-theme", "light");
+            try {
+                localStorage.setItem("toolnest-theme", isLight ? "dark" : "light");
+            } catch (e) {}
+            syncIcon();
+        });
+    })();
+
+    /* ---------- 3. Mobile Menu Toggle ---------- */
+    (function initMenu() {
+        var btn = document.getElementById("menuToggle");
+        var nav = document.getElementById("navLinks");
+        if (!btn || !nav) return;
+
+        btn.addEventListener("click", function () {
+            nav.classList.toggle("open");
+            btn.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false");
+        });
+    })();
+
+    /* ---------- 4. PDF to Word Logic ---------- */
+    (function initPdfToWord() {
+        var fileInput = document.getElementById("file");
+        var fileInfo = document.getElementById("fileInfo");
+        var useOcrEl = document.getElementById("useOcr");
+        var runBtn = document.getElementById("run");
+        var resetBtn = document.getElementById("reset");
+        var progressWrap = document.getElementById("progressWrap");
+        var progressBar = document.getElementById("progressBar");
+        var progressLabel = document.getElementById("progressLabel");
+        var output = document.getElementById("output");
+
+        if (!fileInput || !runBtn || !output) return;
+
+        var MAX_FILE_MB = 50;
+        var MAX_PAGES = 300;
+        var MAX_OCR_PAGES = 50;
+        var MIN_TEXT_CHARS = 20;
+
+        var lastBlob = null;
+        var lastFileName = null;
+        var busy = false;
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
+        /* -------- UI helpers -------- */
+
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + " B";
+            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+            return (bytes / 1048576).toFixed(2) + " MB";
+        }
+
+        function escapeHtml(s) {
+            return String(s)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function showError(msg) {
+            output.innerHTML = "<strong>" + escapeHtml(msg) + "</strong>";
+            output.className = "output show error";
+        }
+
+        function clearOutput() {
+            output.textContent = "";
+            output.className = "output";
+        }
+
+        function setProgress(pct, label) {
+            progressWrap.style.display = "block";
+            var value = Math.max(0, Math.min(100, pct));
+            progressBar.style.width = value + "%";
+            progressLabel.textContent = label || ("Working… " + Math.round(value) + "%");
+        }
+
+        function downloadBlob(blob, name) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        }
+
+        /* -------- Text extraction helpers -------- */
+
+        function extractItems(textContent) {
+            var items = [];
+            var list = textContent.items || [];
+            for (var i = 0; i < list.length; i++) {
+                var item = list[i];
+                if (!item || !item.str || !item.str.trim()) continue;
+                var tx = item.transform || [12, 0, 0, 12, 0, 0];
+                var fontSize = Math.hypot(tx[0], tx[1]) || 12;
+                var width = item.width || (item.str.length * fontSize * 0.5);
+                var x = tx[4] || 0;
+                var y = tx[5] || 0;
+                items.push({
+                    text: item.str,
+                    x: x,
+                    y: y,
+                    right: x + width,
+                    fontSize: fontSize
+                });
+            }
+            return items;
+        }
+
+        function groupRows(items, tolerance) {
+            tolerance = tolerance || 2.5;
+            var sorted = items.slice().sort(function (a, b) {
+                return b.y - a.y || a.x - b.x;
+            });
+            var rows = [];
+            for (var i = 0; i < sorted.length; i++) {
+                var it = sorted[i];
+                var row = null;
+                for (var j = 0; j < rows.length; j++) {
+                    if (Math.abs(rows[j].y - it.y) <= tolerance) {
+                        row = rows[j];
+                        break;
+                    }
+                }
+                if (!row) {
+                    row = { y: it.y, items: [] };
+                    rows.push(row);
+                }
+                row.items.push(it);
+            }
+            return rows
+                .sort(function (a, b) { return b.y - a.y; })
+                .map(function (r) {
+                    r.items.sort(function (a, b) { return a.x - b.x; });
+                    return r;
+                });
+        }
+
+        function rowToLine(row) {
+            var items = row.items;
+            var text = "";
+            var prevRight = null;
+            var fontSize = 0;
+            for (var i = 0; i < items.length; i++) {
+                var it = items[i];
+                var fs = it.fontSize || 12;
+                fontSize = Math.max(fontSize, fs);
+
+                if (prevRight !== null) {
+                    var gap = it.x - prevRight;
+                    if (gap > fs * 0.18 && !/\s$/.test(text) && !/^\s/.test(it.text)) {
+                        text += " ";
+                    }
+                }
+                text += it.text;
+                prevRight = it.right;
+            }
+            return {
+                text: text.replace(/\s+/g, " ").trim(),
+                fontSize: fontSize,
+                y: row.y
+            };
+        }
+
+        function median(arr) {
+            if (!arr.length) return 0;
+            var sorted = arr.slice().sort(function (a, b) { return a - b; });
+            var mid = Math.floor(sorted.length / 2);
+            return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        }
+
+        function buildParagraphs(lines) {
+            var nonEmpty = lines.filter(function (l) { return l.text; });
+            if (!nonEmpty.length) return [];
+
+            var fontSizes = nonEmpty.map(function (l) { return l.fontSize; });
+            var medianFont = median(fontSizes) || 12;
+
+            var gaps = [];
+            for (var i = 1; i < nonEmpty.length; i++) {
+                var gap = nonEmpty[i - 1].y - nonEmpty[i].y;
+                if (gap > 0) gaps.push(gap);
+            }
+            var medianGap = median(gaps);
+
+            var paragraphs = [];
+            var current = "";
+            var currentType = "body";
+
+            function flush() {
+                if (current.trim()) {
+                    paragraphs.push({ text: current.trim(), type: currentType });
+                }
+                current = "";
+                currentType = "body";
+            }
+
+            for (var i = 0; i < nonEmpty.length; i++) {
+                var line = nonEmpty[i];
+                var text = line.text;
+                var prev = i > 0 ? nonEmpty[i - 1] : null;
+
+                var isHeading =
+                    line.fontSize >= medianFont * 1.2 && text.length < 120;
+
+                var isListItem = /^([-•*●▪◦]|\d+[.)])\s/.test(text);
+
+                var gap = prev ? prev.y - line.y : 0;
+
+                var breakBefore = false;
+                if (!prev) breakBefore = true;
+                else if (isHeading) breakBefore = true;
+                else if (isListItem) breakBefore = true;
+                else if (medianGap > 0 && gap > medianGap * 1.6) breakBefore = true;
+
+                if (breakBefore) flush();
+
+                if (isHeading) {
+                    paragraphs.push({ text: text, type: "heading" });
+                    continue;
+                }
+
+                if (isListItem) {
+                    paragraphs.push({ text: text, type: "list" });
+                    continue;
+                }
+
+                if (current && /-$/.test(current) && /^[a-z]/.test(text)) {
+                    current = current.slice(0, -1) + text;
+                } else {
+                    current = current ? current + " " + text : text;
+                }
+            }
+
+            flush();
+            return paragraphs;
+        }
+
+        function reconstructParagraphs(textContent) {
+            var items = extractItems(textContent);
+            if (!items.length) return [];
+            var rows = groupRows(items, 2.5);
+            var lines = rows.map(rowToLine).filter(function (l) { return l.text; });
+            return buildParagraphs(lines);
+        }
+
+        function countNonSpace(s) {
+            return (s || "").replace(/\s+/g, "").length;
+        }
+
+        function ocrTextToParagraphs(text) {
+            var blocks = String(text || "")
+                .split(/\n{2,}/)
+                .map(function (b) { return b.replace(/\s+/g, " ").trim(); })
+                .filter(Boolean);
+
+            if (blocks.length) {
+                return blocks.map(function (t) { return { text: t, type: "body" }; });
+            }
+
+            return String(text || "")
+                .split(/\n/)
+                .map(function (l) { return l.trim(); })
+                .filter(Boolean)
+                .map(function (t) { return { text: t, type: "body" }; });
+        }
+
+        /* -------- OCR -------- */
+
+        async function runOcrOnPage(page, pageNumber, totalPages) {
+            if (!window.Tesseract) {
+                throw new Error("OCR library failed to load. Check your internet connection and try again.");
+            }
+
+            var scale = 2;
+            var viewport = page.getViewport({ scale: scale });
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.ceil(viewport.width);
+            canvas.height = Math.ceil(viewport.height);
+
+            var ctx = canvas.getContext("2d");
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+            var basePct = 5 + ((pageNumber - 1) / totalPages) * 80;
+
+            var result = await Tesseract.recognize(canvas, "eng", {
+                logger: function (m) {
+                    if (m && m.status === "recognizing text" && typeof m.progress === "number") {
+                        var pct = basePct + (m.progress * (80 / totalPages));
+                        setProgress(pct, "Running OCR on page " + pageNumber + "… " + Math.round(m.progress * 100) + "%");
+                    }
+                }
+            });
+
+            return (result.data && result.data.text) ? result.data.text : "";
+        }
+
+        /* -------- Build DOCX -------- */
+
+        async function buildDocx(paragraphs) {
+            if (!window.docx) {
+                throw new Error("Word library failed to load. Refresh the page and try again.");
+            }
+
+            var docx = window.docx;
+            var children = [];
+
+            for (var i = 0; i < paragraphs.length; i++) {
+                var p = paragraphs[i];
+
+                if (p.type === "pagebreak") {
+                    children.push(new docx.Paragraph({ children: [new docx.PageBreak()] }));
+                    continue;
+                }
+
+                if (p.type === "heading") {
+                    children.push(new docx.Paragraph({
+                        text: p.text,
+                        heading: docx.HeadingLevel.HEADING_2
+                    }));
+                } else {
+                    children.push(new docx.Paragraph({
+                        text: p.text,
+                        spacing: { after: 160 }
+                    }));
+                }
+            }
+
+            var doc = new docx.Document({
+                sections: [{ children: children }]
+            });
+
+            return await docx.Packer.toBlob(doc);
+        }
+
+        /* -------- Main conversion -------- */
+
+        async function convert() {
+            if (busy) return;
+
+            var file = fileInput.files && fileInput.files[0];
+            if (!file) {
+                showError("Please choose a PDF file first.");
+                return;
+            }
+
+            if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
+                showError("Please select a valid PDF file.");
+                return;
+            }
+
+            if (file.size > MAX_FILE_MB * 1024 * 1024) {
+                showError("File is too large. Maximum recommended size is " + MAX_FILE_MB + " MB.");
+                return;
+            }
+
+            if (!window.pdfjsLib) {
+                showError("PDF library failed to load. Refresh the page and try again.");
+                return;
+            }
+
+            var ocrEnabled = !!(useOcrEl && useOcrEl.checked);
+            if (ocrEnabled && !window.Tesseract) {
+                showError("OCR library failed to load. Refresh the page or disable OCR.");
+                return;
+            }
+
+            busy = true;
+            runBtn.disabled = true;
+            resetBtn.disabled = true;
+            clearOutput();
+            progressWrap.style.display = "block";
+            setProgress(0, "Reading PDF…");
+
+            var pdf = null;
+
+            try {
+                var arrayBuffer = await file.arrayBuffer();
+
+                try {
+                    pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                } catch (err) {
+                    if (err && (err.name === "PasswordException" || /password/i.test(err.message || ""))) {
+                        throw new Error("This PDF is password-protected. Please remove the password and try again.");
+                    }
+                    if (err && (err.name === "InvalidPDFException" || /invalid/i.test(err.message || ""))) {
+                        throw new Error("This file could not be read as a valid PDF.");
+                    }
+                    throw new Error("Could not open the PDF. It may be damaged or unsupported.");
+                }
+
+                var totalPages = pdf.numPages;
+
+                if (totalPages > MAX_PAGES) {
+                    throw new Error("This PDF has " + totalPages + " pages. The maximum supported is " + MAX_PAGES + " pages.");
+                }
+
+                if (ocrEnabled && totalPages > MAX_OCR_PAGES) {
+                    throw new Error("OCR is limited to " + MAX_OCR_PAGES + " pages per conversion. Disable OCR or split the PDF.");
+                }
+
+                var paragraphs = [];
+                var ocrPages = [];
+                var skippedPages = [];
+                var totalChars = 0;
+
+                for (var p = 1; p <= totalPages; p++) {
+                    setProgress(
+                        5 + ((p - 1) / totalPages) * 80,
+                        "Extracting text from page " + p + " of " + totalPages + "…"
+                    );
+
+                    var page = await pdf.getPage(p);
+                    var textContent = await page.getTextContent({ includeMarkedContent: false });
+                    var pageParagraphs = reconstructParagraphs(textContent);
+                    var pageText = pageParagraphs.map(function (x) { return x.text; }).join(" ");
+
+                    if (countNonSpace(pageText) < MIN_TEXT_CHARS) {
+                        if (ocrEnabled) {
+                            setProgress(
+                                5 + ((p - 1) / totalPages) * 80,
+                                "Running OCR on page " + p + " of " + totalPages + "…"
+                            );
+
+                            var ocrText = await runOcrOnPage(page, p, totalPages);
+
+                            if (countNonSpace(ocrText) > 0) {
+                                pageParagraphs = ocrTextToParagraphs(ocrText);
+                                pageText = pageParagraphs.map(function (x) { return x.text; }).join(" ");
+                                ocrPages.push(p);
+                            } else {
+                                skippedPages.push(p);
+                                pageParagraphs = [{
+                                    text: "Page " + p + ": No readable text found, even with OCR.",
+                                    type: "body"
+                                }];
+                            }
+                        } else {
+                            skippedPages.push(p);
+                            pageParagraphs = [{
+                                text: "Page " + p + ": No selectable text found. This looks like a scanned or image-only page. Enable OCR and convert again to include it.",
+                                type: "body"
+                            }];
+                        }
+                    }
+
+                    for (var k = 0; k < pageParagraphs.length; k++) {
+                        paragraphs.push(pageParagraphs[k]);
+                        totalChars += pageParagraphs[k].text.length;
+                    }
+
+                    if (p < totalPages) {
+                        paragraphs.push({ text: "", type: "pagebreak" });
+                    }
+                }
+
+                var realParagraphs = paragraphs.filter(function (x) {
+                    return x.type !== "pagebreak";
+                });
+
+                if (!realParagraphs.length) {
+                    throw new Error("No selectable text was found in this PDF. It may be a scanned document — enable OCR and try again.");
+                }
+
+                setProgress(90, "Building Word document (.docx)…");
+                var blob = await buildDocx(paragraphs);
+
+                var baseName = file.name.replace(/\.pdf$/i, "");
+                var outName = baseName + ".docx";
+
+                lastBlob = blob;
+                lastFileName = outName;
+
+                downloadBlob(blob, outName);
+
+                setProgress(100, "Done");
+
+                /* -------- Render result -------- */
+                var previewText = realParagraphs
+                    .map(function (x) { return x.text; })
+                    .join("\n\n")
+                    .slice(0, 1800);
+
+                var warningHtml = "";
+                if (skippedPages.length) {
+                    warningHtml =
+                        '<div class="warning-box"><strong>Skipped pages:</strong> ' +
+                        skippedPages.join(", ") +
+                        ". These pages had no selectable text" +
+                        (ocrEnabled ? " and OCR returned nothing." : ". Enable OCR to include scanned pages.") +
+                        "</div>";
+                }
+
+                output.className = "output show success";
+                output.innerHTML =
+                    '<div class="summary-grid">' +
+                        '<div class="summary-item"><span>Pages processed</span><strong>' + totalPages + '</strong></div>' +
+                        '<div class="summary-item"><span>Paragraphs</span><strong>' + realParagraphs.length + '</strong></div>' +
+                        '<div class="summary-item"><span>Characters</span><strong>' + totalChars.toLocaleString() + '</strong></div>' +
+                        '<div class="summary-item"><span>OCR pages</span><strong>' + ocrPages.length + '</strong></div>' +
+                    '</div>' +
+                    warningHtml +
+                    '<div class="preview-label">Preview of extracted text</div>' +
+                    '<pre class="preview-box">' + escapeHtml(previewText) + '</pre>' +
+                    '<div class="download-row">' +
+                        '<button class="btn" id="downloadBtn">Download .docx</button>' +
+                    '</div>' +
+                    '<p class="note-box">Layout, images, tables, and complex formatting are not preserved. This is a text-based conversion.</p>';
+
+                var downloadBtn = document.getElementById("downloadBtn");
+                if (downloadBtn) {
+                    downloadBtn.addEventListener("click", function () {
+                        if (lastBlob && lastFileName) {
+                            downloadBlob(lastBlob, lastFileName);
+                        }
+                    });
+                }
+
+            } catch (err) {
+                console.error(err);
+                showError(err.message || "Conversion failed. Please try again.");
+                progressWrap.style.display = "none";
+            } finally {
+                busy = false;
+                runBtn.disabled = false;
+                resetBtn.disabled = false;
+                if (pdf && typeof pdf.destroy === "function") {
+                    try { pdf.destroy(); } catch (e) {}
+                }
+            }
+        }
+
+        /* -------- Events -------- */
+
+        fileInput.addEventListener("change", function () {
+            var file = fileInput.files && fileInput.files[0];
+            clearOutput();
+            progressWrap.style.display = "none";
+            progressBar.style.width = "0%";
+
+            if (file) {
+                fileInfo.textContent = file.name + " · " + formatSize(file.size);
+            } else {
+                fileInfo.textContent = "Maximum recommended file size: 50 MB · Maximum 300 pages.";
+            }
+        });
+
+        runBtn.addEventListener("click", convert);
+
+        resetBtn.addEventListener("click", function () {
+            if (busy) return;
+            fileInput.value = "";
+            fileInfo.textContent = "Maximum recommended file size: 50 MB · Maximum 300 pages.";
+            clearOutput();
+            progressWrap.style.display = "none";
+            progressBar.style.width = "0%";
+            if (useOcrEl) useOcrEl.checked = false;
+            lastBlob = null;
+            lastFileName = null;
+        });
+
+    })();
+
+})();
