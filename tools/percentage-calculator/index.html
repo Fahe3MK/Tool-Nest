@@ -4,109 +4,269 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Free Percentage Calculator | ToolNest</title>
-    <meta name="description" content="Calculate a percentage of a number or percentage change between two values.">
+    <title>Percentage Calculator — Calculate % &amp; Percentage Change | ToolNest</title>
+    <meta name="description"
+        content="Free online Percentage Calculator by ToolNest. Find X% of a number or calculate percentage increase/decrease between two values instantly in your browser. No sign-up, 100% private.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://toolnest.compant/tools/percentage-calculator/">
-    <meta property="og:title" content="Free Percentage Calculator | ToolNest">
+    <link rel="canonical" href="https://www.toolnest.company/tools/percentage-calculator/">
+
+    <meta property="og:title" content="Percentage Calculator — Calculate % &amp; Percentage Change | ToolNest">
     <meta property="og:description"
-        content="Calculate a percentage of a number or percentage change between two values.">
-    <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Percentage Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+        content="Calculate a percentage of a number or percentage change between two values instantly in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/percentage-calculator/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Percentage Calculator",
+      "url": "https://www.toolnest.company/tools/percentage-calculator/",
+      "description": "Free browser-based tool to calculate a percentage of a number and percentage change between two values.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Percentage Calculator", "item": "https://www.toolnest.company/tools/percentage-calculator/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate a percentage of a number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter the percentage in the first field and the number in the second field, then click 'Calculate percentage'. The tool multiplies the number by the percentage divided by 100. For example, 15% of 200 = 30."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate percentage change between two values?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter the original value and the new value, then click 'Percentage change'. The formula is ((New − Original) ÷ Original) × 100. A positive result means an increase, a negative result means a decrease."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this calculator show both increases and decreases?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If the new value is greater than the original value, the result is shown as a positive percentage increase. If the new value is smaller, the result is shown as a negative percentage decrease."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support decimal values?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can enter decimals such as 12.5 for the percentage and 0.75 for the number or values. The results are calculated accurately using JavaScript's floating-point arithmetic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Percentage Calculator free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest Percentage Calculator is completely free, requires no account, and works on modern desktop and mobile browsers."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg"
-                    alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a><a
-                    href="../../pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main class="shell">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> /
-            Percentage Calculator</div>
-        <section class="page-hero"><span class="eyebrow">CALCULATORS TOOL · FREE</span>
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Percentage Calculator
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">CALCULATORS TOOL · FREE</span>
             <h1>Free Percentage Calculator</h1>
-            <p>Calculate a percentage of a number or percentage change between two values.</p>
+            <p>Calculate a percentage of a number or the percentage change between two values directly in your browser.</p>
         </section>
+
         <section class="tool-panel">
             <h2>％ Percentage Calculator</h2>
-            <p>Enter a percentage and number, or compare original and new values.</p>
+            <p>Enter a percentage and number to find the percentage, or compare original and new values to find the percentage change.</p>
+
             <div id="toolApp">
-                <div class="control-group"><label for="percent">Percentage (%)</label><input class="control"
-                        id="percent" type="number"></div>
-                <div class="control-group"><label for="number">Number</label><input class="control" id="number"
-                        type="number"></div><button class="btn" id="run">Calculate percentage</button>
+                <div class="control-group">
+                    <label for="percent">Percentage (%)</label>
+                    <input class="control" id="percent" type="number" placeholder="e.g. 15">
+                </div>
+                <div class="control-group">
+                    <label for="number">Number</label>
+                    <input class="control" id="number" type="number" placeholder="e.g. 200">
+                </div>
+                <button class="btn" id="run">Calculate percentage</button>
+
                 <hr>
-                <div class="control-group"><label for="from">Original value</label><input class="control" id="from"
-                        type="number"></div>
-                <div class="control-group"><label for="to">New value</label><input class="control" id="to"
-                        type="number"></div><button class="btn secondary" id="change">Percentage change</button>
+
+                <div class="control-group">
+                    <label for="from">Original value</label>
+                    <input class="control" id="from" type="number" placeholder="e.g. 100">
+                </div>
+                <div class="control-group">
+                    <label for="to">New value</label>
+                    <input class="control" id="to" type="number" placeholder="e.g. 125">
+                </div>
+                <button class="btn secondary" id="change">Percentage change</button>
+
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
+
+            <p>🔒 <strong>Privacy note:</strong> All calculations run entirely on your device in your browser. Your numbers are never uploaded or stored on any server.</p>
         </section>
+
         <article class="article">
-            <h2>How to use Percentage Calculator</h2>
-            <p>Enter a percentage and number, or compare original and new values.</p>
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Use the Percentage Calculator</h2>
+
+            <h3>1. Calculate X% of a number</h3>
             <ol>
-                <li>Open this page on your phone, tablet or computer.</li>
-                <li>Enter the required text or select your file.</li>
-                <li>Choose the action button and review the result.</li>
-                <li>Download or copy the output where available.</li>
+                <li>Enter the percentage value in the <strong>Percentage (%)</strong> field (for example, 15).</li>
+                <li>Enter the number in the <strong>Number</strong> field (for example, 200).</li>
+                <li>Click <strong>Calculate percentage</strong> to see the result (15% of 200 = 30).</li>
             </ol>
-            <h2>About this free online tool</h2>
-            <p>Calculate a percentage of a number or percentage change between two values. ToolNest aims to make common
-                digital tasks simple with focused utilities and clear instructions.</p>
-            <h2>Frequently asked questions</h2>
+
+            <h3>2. Calculate percentage change</h3>
+            <ol>
+                <li>Enter the starting value in <strong>Original value</strong>.</li>
+                <li>Enter the ending value in <strong>New value</strong>.</li>
+                <li>Click <strong>Percentage change</strong> to see the increase or decrease as a percentage.</li>
+            </ol>
+
+            <h2>Percentage Formulas Used</h2>
+            <ul>
+                <li><strong>Percentage of a number:</strong> Result = (Percentage ÷ 100) × Number</li>
+                <li><strong>Percentage change:</strong> ((New Value − Original Value) ÷ Original Value) × 100</li>
+            </ul>
+            <p>A positive result from the percentage change formula means an increase, while a negative result means a decrease.</p>
+
+            <h2>Common Uses</h2>
+            <ul>
+                <li>Calculating discounts, taxes, and tips while shopping</li>
+                <li>Tracking price increases or decreases over time</li>
+                <li>Checking exam scores, grades, and progress percentages</li>
+                <li>Analyzing business growth, revenue change, or performance metrics</li>
+                <li>Comparing data values in reports, spreadsheets, or research</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>How do I calculate a percentage of a number?</h3>
+                <p>Enter the percentage in the first field and the number in the second field, then click "Calculate percentage". The tool multiplies the number by the percentage divided by 100. For example, 15% of 200 = 30.</p>
+            </div>
+
+            <div class="faq">
+                <h3>How do I calculate percentage change between two values?</h3>
+                <p>Enter the original value and the new value, then click "Percentage change". The formula is ((New − Original) ÷ Original) × 100. A positive result means an increase, a negative result means a decrease.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Can this calculator show both increases and decreases?</h3>
+                <p>Yes. If the new value is greater than the original value, the result is shown as a positive percentage increase. If the new value is smaller, the result is shown as a negative percentage decrease.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Does it support decimal values?</h3>
+                <p>Yes. You can enter decimals such as 12.5 for the percentage and 0.75 for the number or values. The results are calculated accurately using JavaScript's floating-point arithmetic.</p>
+            </div>
+
             <div class="faq">
                 <h3>Is Percentage Calculator free to use?</h3>
-                <p>Yes. This ToolNest utility is free to use in your browser.</p>
+                <p>Yes. ToolNest Percentage Calculator is completely free, requires no account, and works on modern desktop and mobile browsers.</p>
             </div>
-            <div class="faq">
-                <h3>Do I need to install software?</h3>
-                <p>No installation is required. A modern browser is recommended.</p>
-            </div>
-            <div class="faq">
-                <h3>Are my files uploaded?</h3>
-                <p>This tool is designed to process supported files in your browser where possible. Check the tool's
-                    behavior and privacy information before using sensitive files.</p>
-            </div>
-            <h2>Explore more tools</h2>
+
+            <h2>Disclaimer</h2>
+            <p>This tool is provided for general informational and convenience purposes. Percentage calculations use standard arithmetic formulas, but results should be verified before use in financial, legal, or official decision-making.</p>
+
+            <h2>Explore More Tools</h2>
             <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
         </article>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
-                    device.</p>
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="../../index.html#tools">PDF tools</a><a
-                    href="../../index.html#tools">Image tools</a><a href="../../index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="../../pages/about.html">About</a><a
-                    href="../../pages/contact.html">Contact</a><a href="../../pages/privacy.html">Privacy</a><a
-                    href="../../pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="tool.js" defer></script>
 </body>
 
