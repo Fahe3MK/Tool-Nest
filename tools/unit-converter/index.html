@@ -4,112 +4,267 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Free Online Unit Converter | ToolNest</title>
+    <title>Free Online Unit Converter — Length, Weight &amp; Temperature | ToolNest</title>
     <meta name="description"
-        content="Convert common length, weight and temperature units with this free online unit converter.">
+        content="Free online Unit Converter by ToolNest. Convert length, weight, and temperature units instantly in your browser. No upload, no sign-up, 100% private.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://toolnest.company/tools/unit-converter/">
-    <meta property="og:title" content="Free Online Unit Converter | ToolNest">
+    <link rel="canonical" href="https://www.toolnest.company/tools/unit-converter/">
+
+    <meta property="og:title" content="Free Online Unit Converter — Length, Weight &amp; Temperature | ToolNest">
     <meta property="og:description"
         content="Convert common length, weight and temperature units with this free online unit converter.">
-    <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Unit Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/unit-converter/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Unit Converter",
+      "url": "https://www.toolnest.company/tools/unit-converter/",
+      "description": "Free browser-based tool to convert length, weight, and temperature units instantly.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Unit Converter", "item": "https://www.toolnest.company/tools/unit-converter/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What units can I convert with this tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This unit converter currently supports length units (millimeters, centimeters, meters, kilometers, inches, feet, yards, miles), weight units (milligrams, grams, kilograms, ounces, pounds), and temperature units (Celsius, Fahrenheit, Kelvin)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert between units?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose a category (Length, Weight, or Temperature), enter the value, select the 'From' unit and the 'To' unit, then click 'Convert' to see the result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are temperature conversions calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Temperature uses different formulas than length and weight. Celsius and Fahrenheit use a linear scale with an offset, and Kelvin uses Celsius + 273.15. The tool applies the correct formula for each pair of units."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my inputs uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All conversions happen locally in your browser using JavaScript. Your numbers are never uploaded to or stored on a ToolNest server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Unit Converter free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest Unit Converter is completely free, requires no account, and works on modern desktop and mobile browsers."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg"
-                    alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a><a
-                    href="../../pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main class="shell">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Unit
-            Converter</div>
-        <section class="page-hero"><span class="eyebrow">CALCULATORS TOOL · FREE</span>
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Unit Converter
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">CALCULATORS TOOL · FREE</span>
             <h1>Free Online Unit Converter</h1>
-            <p>Convert common length, weight and temperature units with this free online unit converter.</p>
+            <p>Convert common length, weight, and temperature units instantly in your browser — no sign-up required.</p>
         </section>
+
         <section class="tool-panel">
             <h2>📏 Unit Converter</h2>
-            <p>Choose a conversion category, enter a value and select units.</p>
+            <p>Choose a conversion category, enter a value, and select the units to convert from and to.</p>
+
             <div id="toolApp">
-                <div class="control-group"><label for="type">Category</label><select class="control" id="type">
+                <div class="control-group">
+                    <label for="type">Category</label>
+                    <select class="control" id="type">
                         <option value="length">Length</option>
                         <option value="weight">Weight</option>
                         <option value="temperature">Temperature</option>
-                    </select></div>
-                <div class="control-group"><label for="value">Value</label><input class="control" id="value"
-                        type="number"></div>
-                <div class="control-group"><label for="from">From</label><select class="control" id="from"></select>
+                    </select>
                 </div>
-                <div class="control-group"><label for="to">To</label><select class="control" id="to"></select></div>
+                <div class="control-group">
+                    <label for="value">Value</label>
+                    <input class="control" id="value" type="number" placeholder="e.g. 100">
+                </div>
+                <div class="control-group">
+                    <label for="from">From</label>
+                    <select class="control" id="from"></select>
+                </div>
+                <div class="control-group">
+                    <label for="to">To</label>
+                    <select class="control" id="to"></select>
+                </div>
                 <button class="btn" id="run">Convert</button>
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
+
+            <p>🔒 <strong>Privacy note:</strong> All conversions run entirely on your device in your browser. Your values are never uploaded or stored on any server.</p>
         </section>
+
         <article class="article">
-            <h2>How to use Unit Converter</h2>
-            <p>Choose a conversion category, enter a value and select units.</p>
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Use the Unit Converter</h2>
             <ol>
-                <li>Open this page on your phone, tablet or computer.</li>
-                <li>Enter the required text or select your file.</li>
-                <li>Choose the action button and review the result.</li>
-                <li>Download or copy the output where available.</li>
+                <li>Select a <strong>Category</strong> — Length, Weight, or Temperature.</li>
+                <li>Enter the numeric value you want to convert.</li>
+                <li>Pick the <strong>From</strong> unit and the <strong>To</strong> unit.</li>
+                <li>Click <strong>Convert</strong> to see the result instantly.</li>
             </ol>
-            <h2>About this free online tool</h2>
-            <p>Convert common length, weight and temperature units with this free online unit converter. ToolNest aims
-                to make common digital tasks simple with focused utilities and clear instructions.</p>
-            <h2>Frequently asked questions</h2>
+
+            <h2>What This Tool Converts</h2>
+            <ul>
+                <li><strong>Length:</strong> millimeters, centimeters, meters, kilometers, inches, feet, yards, and miles.</li>
+                <li><strong>Weight:</strong> milligrams, grams, kilograms, ounces, and pounds.</li>
+                <li><strong>Temperature:</strong> Celsius, Fahrenheit, and Kelvin.</li>
+            </ul>
+
+            <h2>Common Conversion Formulas</h2>
+            <ul>
+                <li><strong>Length:</strong> 1 inch = 2.54 cm, 1 foot = 30.48 cm, 1 mile ≈ 1.609 km, 1 meter = 100 cm.</li>
+                <li><strong>Weight:</strong> 1 kilogram = 1000 grams, 1 pound ≈ 0.4536 kg, 1 ounce ≈ 28.35 grams.</li>
+                <li><strong>Temperature:</strong> °F = (°C × 9/5) + 32, °C = (°F − 32) × 5/9, K = °C + 273.15.</li>
+            </ul>
+
+            <h2>Common Uses</h2>
+            <ul>
+                <li>Converting measurements in recipes, DIY projects, or construction</li>
+                <li>Checking weight limits for shipping, luggage, or health tracking</li>
+                <li>Converting temperatures when traveling or reading international recipes</li>
+                <li>Quick math for school assignments and exam preparation</li>
+                <li>Comparing product specs across different measurement systems</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>What units can I convert with this tool?</h3>
+                <p>This unit converter currently supports length units (millimeters, centimeters, meters, kilometers, inches, feet, yards, miles), weight units (milligrams, grams, kilograms, ounces, pounds), and temperature units (Celsius, Fahrenheit, Kelvin).</p>
+            </div>
+
+            <div class="faq">
+                <h3>How do I convert between units?</h3>
+                <p>Choose a category (Length, Weight, or Temperature), enter the value, select the "From" unit and the "To" unit, then click "Convert" to see the result.</p>
+            </div>
+
+            <div class="faq">
+                <h3>How are temperature conversions calculated?</h3>
+                <p>Temperature uses different formulas than length and weight. Celsius and Fahrenheit use a linear scale with an offset, and Kelvin uses Celsius + 273.15. The tool applies the correct formula for each pair of units.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Are my inputs uploaded to a server?</h3>
+                <p>No. All conversions happen locally in your browser using JavaScript. Your numbers are never uploaded to or stored on a ToolNest server.</p>
+            </div>
+
             <div class="faq">
                 <h3>Is Unit Converter free to use?</h3>
-                <p>Yes. This ToolNest utility is free to use in your browser.</p>
+                <p>Yes. ToolNest Unit Converter is completely free, requires no account, and works on modern desktop and mobile browsers.</p>
             </div>
-            <div class="faq">
-                <h3>Do I need to install software?</h3>
-                <p>No installation is required. A modern browser is recommended.</p>
-            </div>
-            <div class="faq">
-                <h3>Are my files uploaded?</h3>
-                <p>This tool is designed to process supported files in your browser where possible. Check the tool's
-                    behavior and privacy information before using sensitive files.</p>
-            </div>
-            <h2>Explore more tools</h2>
+
+            <h2>Disclaimer</h2>
+            <p>This tool is provided for general informational and educational purposes. Conversion results are calculated using standard formulas, but rounding and floating-point precision may affect extreme values. Always verify critical conversions for medical, engineering, or official use against a trusted reference.</p>
+
+            <h2>Explore More Tools</h2>
             <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
         </article>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
-                    device.</p>
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="../../index.html#tools">PDF tools</a><a
-                    href="../../index.html#tools">Image tools</a><a href="../../index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="../../pages/about.html">About</a><a
-                    href="../../pages/contact.html">Contact</a><a href="../../pages/privacy.html">Privacy</a><a
-                    href="../../pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="tool.js" defer></script>
 </body>
 
