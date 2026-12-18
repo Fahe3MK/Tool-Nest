@@ -4,105 +4,231 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Discount Calculator — Sale Price and Savings | ToolNest</title>
-    <meta name="description" content="Calculate the final sale price and money saved after a percentage discount.">
+    <title>Discount Calculator — Calculate Sale Price & Savings | ToolNest</title>
+    <meta name="description"
+        content="Free online Discount Calculator. Enter the original price and discount percentage to instantly find the final sale price and money saved. 100% browser-based and private.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://toolnest.company/tools/discount-calculator/">
-    <meta property="og:title" content="Discount Calculator — Sale Price and Savings | ToolNest">
+    <link rel="canonical" href="https://www.toolnest.company/tools/discount-calculator/">
+
+    <meta property="og:title" content="Discount Calculator — Calculate Sale Price & Savings | ToolNest">
     <meta property="og:description"
-        content="Calculate the final sale price and money saved after a percentage discount.">
+        content="Calculate the final sale price and money saved after a percentage discount instantly in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/discount-calculator/">
+
     <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Discount Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+        type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Discount Calculator","url":"https://www.toolnest.company/tools/discount-calculator/","description":"Free online tool to calculate final sale price and savings from a percentage discount.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Discount Calculator", "item": "https://www.toolnest.company/tools/discount-calculator/"}
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate a discount percentage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the original price by the discount percentage divided by 100 to get the savings. Subtract the savings from the original price to get the final sale price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate final sale price after discount?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Final Price = Original Price - (Original Price × Discount % / 100). For example, a 20% discount on 100 gives a sale price of 80."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use decimal prices and percentages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can enter decimal values for both the original price and the discount percentage to get accurate savings and final price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my price data uploaded or stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All calculations run locally inside your web browser. Your entered prices and discounts are never sent to or stored on any server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Discount Calculator free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest's Discount Calculator is completely free, requires no login or installation, and works on mobile, tablet, and desktop."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header class="site-header">
-        <div class="shell nav"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg"
-                    alt="ToolNest logo"></a>
-            <nav class="nav-links" id="navLinks"><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a><a
-                    href="../../pages/about.html">About</a></nav>
-            <div class="nav-right"><button class="theme-btn" id="themeToggle"
-                    aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuToggle"
-                    aria-label="Open menu">☰</button></div>
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
         </div>
     </header>
+
     <main class="shell">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> /
-            Discount Calculator</div>
-        <section class="page-hero"><span class="eyebrow">CALCULATORS TOOL · FREE</span>
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Discount Calculator
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">CALCULATORS TOOL · FREE</span>
             <h1>Discount Calculator — Sale Price and Savings</h1>
-            <p>Calculate the final sale price and money saved after a percentage discount.</p>
+            <p>Calculate the final sale price and money saved after a percentage discount instantly in your browser.</p>
         </section>
+
         <section class="tool-panel">
             <h2>🏷️ Discount Calculator</h2>
-            <p>Enter the original price and discount percentage.</p>
+            <p>Enter the original price and discount percentage to find your final price and savings.</p>
+
             <div id="toolApp">
-                <div class="control-group"><label for="price">Original price</label><input class="control" id="price"
-                        type="number" min="0"></div>
-                <div class="control-group"><label for="discount">Discount (%)</label><input class="control"
-                        id="discount" type="number" min="0" max="100"></div><button class="btn" id="run">Calculate
-                    discount</button>
+                <div class="control-group">
+                    <label for="price">Original price</label>
+                    <input class="control" id="price" type="number" min="0" placeholder="e.g., 1500">
+                </div>
+                <div class="control-group">
+                    <label for="discount">Discount (%)</label>
+                    <input class="control" id="discount" type="number" min="0" max="100" placeholder="e.g., 20">
+                </div>
+                <button class="btn" id="run">Calculate discount</button>
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
+
+            <p>🔒 <strong>Privacy note:</strong> Your entered values are calculated entirely on your device and are never uploaded or saved.</p>
         </section>
+
         <article class="article">
-            <h2>How to use Discount Calculator</h2>
-            <p>Enter the original price and discount percentage.</p>
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Use the Discount Calculator</h2>
             <ol>
-                <li>Open this page on your phone, tablet or computer.</li>
-                <li>Enter the required text or select your file.</li>
-                <li>Choose the action button and review the result.</li>
-                <li>Download or copy the output where available.</li>
+                <li>Enter the <strong>Original price</strong> of the item (before discount).</li>
+                <li>Enter the <strong>Discount (%)</strong> offered (for example, 15 for 15% off).</li>
+                <li>Click the <strong>Calculate discount</strong> button.</li>
+                <li>Review the final sale price and the total amount you save.</li>
             </ol>
-            <h2>About this free online tool</h2>
-            <p>Calculate the final sale price and money saved after a percentage discount. ToolNest aims to make common
-                digital tasks simple with focused utilities and clear instructions.</p>
-            <h2>Frequently asked questions</h2>
+
+            <h2>Discount Formula</h2>
+            <p>This tool uses the standard retail discount formula:</p>
+            <ul>
+                <li><strong>Savings = Original Price × (Discount % ÷ 100)</strong></li>
+                <li><strong>Final Sale Price = Original Price − Savings</strong></li>
+            </ul>
+            <p>For example, if an item costs 2,000 and has a 25% discount: Savings = 500, and the final sale price = 1,500.</p>
+
+            <h2>Common Uses</h2>
+            <ul>
+                <li>Checking discounts during shopping, sales, or promotional offers</li>
+                <li>Comparing two discounts or offers quickly</li>
+                <li>Calculating wholesale, retail, or service price reductions</li>
+                <li>Verifying invoice or checkout discounts</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>How do I calculate a discount percentage?</h3>
+                <p>Multiply the original price by the discount percentage divided by 100 to get the savings, then subtract savings from the original price.</p>
+            </div>
+
+            <div class="faq">
+                <h3>How do I calculate final sale price after discount?</h3>
+                <p>Final Price = Original Price − (Original Price × Discount % / 100). For example, 20% off a 100 item equals a final price of 80.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Can I use decimal prices and percentages?</h3>
+                <p>Yes. Decimal values work for both original price and discount percentage to give accurate results.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Is my price data uploaded or stored?</h3>
+                <p>No. All calculations run locally in your browser. Your numbers are never sent to a server or saved.</p>
+            </div>
+
             <div class="faq">
                 <h3>Is Discount Calculator free to use?</h3>
-                <p>Yes. This ToolNest utility is free to use in your browser.</p>
+                <p>Yes. It is completely free, requires no account or installation, and works on any modern device.</p>
             </div>
-            <div class="faq">
-                <h3>Do I need to install software?</h3>
-                <p>No installation is required. A modern browser is recommended.</p>
-            </div>
-            <div class="faq">
-                <h3>Are my files uploaded?</h3>
-                <p>This tool is designed to process supported files in your browser where possible. Check the tool's
-                    behavior and privacy information before using sensitive files.</p>
-            </div>
-            <h2>Explore more tools</h2>
+
+            <h2>Disclaimer</h2>
+            <p>This calculator is provided for general informational and personal estimation purposes. Always confirm final prices, taxes, and charges at checkout or with the seller.</p>
+
+            <h2>Explore More Tools</h2>
             <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
         </article>
     </main>
+
     <footer class="site-footer">
         <div class="shell footer-main">
-            <div class="footer-brand"><img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any
-                    device.</p>
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4><a href="../../index.html#tools">All tools</a><a
-                    href="../../index.html#categories">Categories</a><a href="../../index.html#techfix">TechFixHub</a>
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
             </div>
             <div class="footer-col">
-                <h4>Tool categories</h4><a href="../../index.html#tools">PDF tools</a><a
-                    href="../../index.html#tools">Image tools</a><a href="../../index.html#tools">Developer tools</a>
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
             </div>
             <div class="footer-col">
-                <h4>Company</h4><a href="../../pages/about.html">About</a><a
-                    href="../../pages/contact.html">Contact</a><a href="../../pages/privacy.html">Privacy</a><a
-                    href="../../pages/terms.html">Terms</a>
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="shell"><span>© <span class="year"></span> ToolNest. All rights reserved.</span><span>Made to
-                    make digital tasks simpler.</span></div>
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
         </div>
     </footer>
+
     <script src="tool.js" defer></script>
 </body>
 
