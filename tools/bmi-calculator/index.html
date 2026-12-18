@@ -1,1 +1,328 @@
+<!doctype html>
+<html lang="en">
 
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BMI Calculator — Free Body Mass Index Calculator (Metric &amp; Imperial) | ToolNest</title>
+    <meta name="description"
+        content="Free online BMI Calculator by ToolNest. Calculate your Body Mass Index using metric (kg, cm) or imperial (lbs, ft/in) units. Find your BMI category and healthy weight range instantly in your browser.">
+    <meta name="robots" content="index,follow">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="stylesheet" href="tool.css">
+    <link rel="canonical" href="https://www.toolnest.company/tools/bmi-calculator/">
+
+    <meta property="og:title" content="BMI Calculator — Free Body Mass Index Calculator | ToolNest">
+    <meta property="og:description"
+        content="Calculate your Body Mass Index (BMI) in metric or imperial units. Check your BMI category and healthy weight range instantly in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolnest.company/tools/bmi-calculator/">
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "BMI Calculator",
+      "url": "https://www.toolnest.company/tools/bmi-calculator/",
+      "description": "Free browser-based Body Mass Index (BMI) calculator supporting metric and imperial units, with WHO categories and healthy weight range.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "BMI Calculator", "item": "https://www.toolnest.company/tools/bmi-calculator/"}
+      ]
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is BMI (Body Mass Index)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Body Mass Index (BMI) is a simple numerical measure calculated from a person's weight and height. It is commonly used as a screening tool to categorize body weight as underweight, normal weight, overweight, or obese."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is BMI calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In metric units, BMI = weight (kg) ÷ height (m)². In imperial units, BMI = 703 × weight (lbs) ÷ height (in)². This calculator supports both metric (cm/kg) and imperial (ft/in, lbs) inputs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the healthy BMI ranges for adults?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to the World Health Organization (WHO): Underweight is below 18.5, Normal weight is 18.5 to 24.9, Overweight is 25.0 to 29.9, and Obese is 30.0 or higher."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BMI accurate for athletes and muscular people?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. BMI does not distinguish between muscle and fat. Athletes and very muscular individuals may have a high BMI despite having low body fat. Similarly, older adults or people with low muscle mass may have a normal BMI despite excess fat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this BMI Calculator free and private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolNest BMI Calculator is completely free, requires no sign-up, and runs entirely in your browser. Your height and weight values are never uploaded to or stored on any server."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="shell nav">
+            <a class="brand" href="../../index.html">
+                <img src="../../assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+                <a href="../../pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="shell">
+        <div class="breadcrumbs">
+            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / BMI Calculator
+        </div>
+
+        <section class="page-hero">
+            <span class="eyebrow">HEALTH &amp; CALCULATORS TOOL · FREE</span>
+            <h1>Free Online BMI Calculator</h1>
+            <p>Calculate your Body Mass Index (BMI) using metric or imperial units. Check your BMI category, healthy weight range, and health context instantly in your browser.</p>
+        </section>
+
+        <section class="tool-panel">
+            <h2>⚖️ BMI Calculator (Body Mass Index)</h2>
+            <p>Select your preferred unit system, enter your height and weight, and click Calculate BMI.</p>
+
+            <div id="toolApp">
+                <div class="control-group">
+                    <label for="unit">Unit system</label>
+                    <select class="control" id="unit">
+                        <option value="metric" selected>Metric (cm, kg)</option>
+                        <option value="imperial">Imperial (feet/inches, lbs)</option>
+                    </select>
+                </div>
+
+                <!-- Metric Inputs -->
+                <div id="metricFields">
+                    <div class="control-group">
+                        <label for="heightCm">Height (cm)</label>
+                        <input class="control" id="heightCm" type="number" min="50" max="250" step="0.1" placeholder="e.g. 170">
+                    </div>
+                    <div class="control-group">
+                        <label for="weightKg">Weight (kg)</label>
+                        <input class="control" id="weightKg" type="number" min="10" max="300" step="0.1" placeholder="e.g. 65">
+                    </div>
+                </div>
+
+                <!-- Imperial Inputs -->
+                <div id="imperialFields" hidden>
+                    <div class="control-group">
+                        <label>Height</label>
+                        <div class="inline-fields">
+                            <input class="control" id="heightFt" type="number" min="2" max="8" step="1" placeholder="Feet (ft)">
+                            <input class="control" id="heightIn" type="number" min="0" max="11" step="1" placeholder="Inches (in)">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="weightLbs">Weight (lbs)</label>
+                        <input class="control" id="weightLbs" type="number" min="20" max="700" step="0.1" placeholder="e.g. 145">
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn" id="run">Calculate BMI</button>
+                    <button class="btn secondary" id="reset">Reset</button>
+                </div>
+
+                <div id="output" class="output" aria-live="polite"></div>
+            </div>
+
+            <p>🔒 <strong>Privacy note:</strong> Your height and weight inputs are processed entirely on your device and are never uploaded or stored on any server.</p>
+        </section>
+
+        <article class="article">
+            <p><strong>Last updated:</strong> 18 December 2026</p>
+
+            <h2>How to Use the BMI Calculator</h2>
+            <ol>
+                <li>Select <strong>Metric (cm, kg)</strong> or <strong>Imperial (ft/in, lbs)</strong> from the unit dropdown.</li>
+                <li>Enter your height and weight in the provided fields.</li>
+                <li>Click <strong>Calculate BMI</strong> to see your BMI value, category, and healthy weight range for your height.</li>
+                <li>Use the <strong>Reset</strong> button to clear the fields and calculate again.</li>
+            </ol>
+
+            <h2>What is BMI (Body Mass Index)?</h2>
+            <p><strong>Body Mass Index (BMI)</strong> is a widely used screening measure that estimates whether a person's weight is appropriate for their height. It was developed in the 19th century and is recommended by the <strong>World Health Organization (WHO)</strong> as a quick indicator of underweight, normal weight, overweight, and obesity in adult populations.</p>
+            <p>BMI does not measure body fat directly, but it correlates reasonably well with more direct measures of body fat in most adults.</p>
+
+            <h2>BMI Formulas</h2>
+            <ul>
+                <li><strong>Metric formula:</strong> <code>BMI = Weight (kg) ÷ (Height (m) × Height (m))</code></li>
+                <li><strong>Imperial formula:</strong> <code>BMI = 703 × Weight (lbs) ÷ (Height (in) × Height (in))</code></li>
+                <li><strong>Example (Metric):</strong> A person weighing 65 kg with a height of 170 cm (1.70 m) has a BMI of 65 ÷ (1.70²) ≈ <strong>22.5</strong> (Normal weight).</li>
+            </ul>
+
+            <h2>Adult BMI Categories (WHO Standard)</h2>
+            <div class="bmi-table-wrap">
+                <table class="bmi-table">
+                    <thead>
+                        <tr>
+                            <th>BMI Range</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Below 18.5</td>
+                            <td>Underweight</td>
+                        </tr>
+                        <tr>
+                            <td>18.5 – 24.9</td>
+                            <td>Normal weight</td>
+                        </tr>
+                        <tr>
+                            <td>25.0 – 29.9</td>
+                            <td>Overweight</td>
+                        </tr>
+                        <tr>
+                            <td>30.0 – 34.9</td>
+                            <td>Obesity Class I</td>
+                        </tr>
+                        <tr>
+                            <td>35.0 – 39.9</td>
+                            <td>Obesity Class II</td>
+                        </tr>
+                        <tr>
+                            <td>40.0 and above</td>
+                            <td>Obesity Class III (Severe)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Healthy Weight Range</h2>
+            <p>The calculator also shows the healthy weight range for your height, corresponding to a BMI between <strong>18.5 and 24.9</strong>. Maintaining weight within this range is generally associated with better health outcomes for most adults. However, individual health targets should always be discussed with a qualified healthcare professional.</p>
+
+            <h2>Limitations of BMI</h2>
+            <ul>
+                <li><strong>Muscle vs. fat:</strong> BMI cannot distinguish between muscle and fat. Muscular athletes may be classified as overweight or obese despite low body fat.</li>
+                <li><strong>Age and sex differences:</strong> BMI does not account for age-related changes in body composition or differences between men and women.</li>
+                <li><strong>Not for children or teens:</strong> Children and teenagers should be assessed using age- and sex-specific BMI percentile charts, not adult BMI categories.</li>
+                <li><strong>Pregnancy:</strong> BMI is not a valid measure during pregnancy.</li>
+                <li><strong>Fat distribution:</strong> BMI does not reflect where fat is stored (e.g., around the waist vs. elsewhere), which matters for metabolic health.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq">
+                <h3>What is BMI (Body Mass Index)?</h3>
+                <p>Body Mass Index (BMI) is a simple numerical measure calculated from a person's weight and height. It is commonly used as a screening tool to categorize body weight as underweight, normal weight, overweight, or obese.</p>
+            </div>
+
+            <div class="faq">
+                <h3>How is BMI calculated?</h3>
+                <p>In metric units, BMI = weight (kg) ÷ height (m)². In imperial units, BMI = 703 × weight (lbs) ÷ height (in)². This calculator supports both metric (cm/kg) and imperial (ft/in, lbs) inputs.</p>
+            </div>
+
+            <div class="faq">
+                <h3>What are the healthy BMI ranges for adults?</h3>
+                <p>According to the World Health Organization (WHO): Underweight is below 18.5, Normal weight is 18.5 to 24.9, Overweight is 25.0 to 29.9, and Obese is 30.0 or higher.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Is BMI accurate for athletes and muscular people?</h3>
+                <p>No. BMI does not distinguish between muscle and fat. Athletes and very muscular individuals may have a high BMI despite having low body fat. Similarly, older adults or people with low muscle mass may have a normal BMI despite excess fat.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Is this BMI Calculator free and private?</h3>
+                <p>Yes. ToolNest BMI Calculator is completely free, requires no sign-up, and runs entirely in your browser. Your height and weight values are never uploaded to or stored on any server.</p>
+            </div>
+
+            <h2>Medical Disclaimer</h2>
+            <p><strong>This BMI Calculator is for general informational and educational purposes only and does not constitute medical advice, diagnosis, or treatment.</strong> BMI is a screening tool, not a diagnostic tool. Always consult a qualified healthcare professional regarding your health, weight, and lifestyle decisions. Do not rely on this tool for medical, diet, or treatment decisions.</p>
+
+            <h2>Explore More Tools</h2>
+            <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-main">
+            <div class="footer-brand">
+                <img src="../../assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="../../index.html#tools">All tools</a>
+                <a href="../../index.html#categories">Categories</a>
+                <a href="../../index.html#techfix">TechFixHub</a>
+            </div>
+            <div class="footer-col">
+                <h4>Tool categories</h4>
+                <a href="../../index.html#tools">PDF tools</a>
+                <a href="../../index.html#tools">Image tools</a>
+                <a href="../../index.html#tools">Developer tools</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="../../pages/about.html">About</a>
+                <a href="../../pages/contact.html">Contact</a>
+                <a href="../../pages/privacy.html">Privacy</a>
+                <a href="../../pages/terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="tool.js" defer></script>
+</body>
+
+</html>
