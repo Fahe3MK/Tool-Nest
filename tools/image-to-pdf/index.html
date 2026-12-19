@@ -4,17 +4,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Convert Images to PDF Online — JPG & PNG to PDF | ToolNest</title>
+    <title>Image to PDF Converter — Combine JPG, PNG &amp; WebP | ToolNest</title>
     <meta name="description"
-        content="Free online Image to PDF Converter by ToolNest. Combine JPG and PNG images into a single downloadable PDF directly in your browser. No upload, no sign-up, 100% private.">
+        content="Free Image to PDF Converter by ToolNest. Combine JPG, PNG, or WebP images into one PDF directly in your browser. Choose original size or A4, reorder images, download instantly. 100% private.">
     <meta name="robots" content="index,follow">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="tool.css">
     <link rel="canonical" href="https://www.toolnest.company/tools/image-to-pdf/">
 
-    <meta property="og:title" content="Convert Images to PDF Online — JPG & PNG to PDF | ToolNest">
+    <meta property="og:title" content="Image to PDF Converter — Combine JPG, PNG &amp; WebP | ToolNest">
     <meta property="og:description"
-        content="Convert JPG and PNG images into a downloadable PDF document directly in your browser.">
+        content="Combine JPG, PNG, or WebP images into a single PDF directly in your browser. Choose original size or A4, reorder images, and download instantly.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.toolnest.company/tools/image-to-pdf/">
 
@@ -25,7 +25,7 @@
       "@type": "SoftwareApplication",
       "name": "Image to PDF Converter",
       "url": "https://www.toolnest.company/tools/image-to-pdf/",
-      "description": "Free browser-based tool to convert JPG and PNG images into a single downloadable PDF document.",
+      "description": "Free browser-based tool to combine JPG, PNG, and WebP images into a single PDF document with optional A4 page sizing and reordering.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
       "offers": {
@@ -36,7 +36,7 @@
     }
     </script>
 
-    <!-- Breadcrumb Schema -->
+    <!-- BreadcrumbList Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,7 +49,7 @@
     }
     </script>
 
-    <!-- FAQ Schema -->
+    <!-- FAQPage Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -57,10 +57,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I combine multiple images into one PDF?",
+          "name": "How do I convert images to PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Click 'Choose images' and select two or more JPG or PNG files. Click 'Create PDF' and the tool will place each image on its own page in the PDF in the order you selected them."
+            "text": "Add one or more JPG, PNG, or WebP images, optionally reorder them and choose a page size, then click 'Create PDF'. The tool combines all images into one PDF and downloads it automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I combine multiple images into one PDF and control the order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Select multiple images and use the up and down arrows next to each file to set the exact page order. Each image becomes one page in the PDF."
           }
         },
         {
@@ -68,7 +76,15 @@
           "name": "Which image formats are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "JPG/JPEG and PNG images are supported. Other formats that your browser can display may also work depending on the browser."
+            "text": "JPG/JPEG, PNG, and WebP images are supported. WebP images are converted in your browser before being added to the PDF, so no extra software is needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What page size options are available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can choose 'Match image dimensions' so each PDF page matches the image size, or 'A4' to place each image on a standard A4 page with automatic portrait or landscape orientation and optional margins."
           }
         },
         {
@@ -76,15 +92,7 @@
           "name": "Are my images uploaded to a server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The PDF is created locally in your browser using JavaScript. Your images are never uploaded to or stored on a ToolNest server."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What page size does the PDF use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Each image is placed on its own page sized to match the image dimensions, so the image is preserved without cropping or stretching."
+            "text": "No. All images are processed locally in your browser using JavaScript. Your files are never uploaded to or stored on any ToolNest server."
           }
         },
         {
@@ -126,43 +134,91 @@
 
         <section class="page-hero">
             <span class="eyebrow">PDF TOOL · FREE</span>
-            <h1>Convert Images to PDF Online</h1>
-            <p>Convert JPG and PNG images into a downloadable PDF document directly in your browser. Combine multiple images into a single PDF in seconds.</p>
+            <h1>Image to PDF Converter</h1>
+            <p>Combine JPG, PNG, and WebP images into a single downloadable PDF — right in your browser. Reorder pages, choose original size or A4, and download instantly.</p>
         </section>
 
         <section class="tool-panel">
             <h2>🖼️ Image to PDF Converter</h2>
-            <p>Select one or more JPG or PNG images. Each image is added to its own page in the PDF in the order you choose.</p>
+            <p>Add images, reorder them if needed, choose a page size, and click Create PDF.</p>
 
             <div id="toolApp">
-                <div class="control-group">
-                    <label for="file">Choose images</label>
-                    <input class="control" id="file" type="file" accept="image/jpeg,image/png" multiple>
+                <label class="drop-zone" id="dropZone" for="file">
+                    <div class="drop-icon">📁</div>
+                    <strong>Drop images here or click to choose</strong>
+                    <small>JPG, PNG, WebP · up to 50 images · max 25 MB each</small>
+                </label>
+                <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple class="visually-hidden">
+
+                <div id="fileList" class="file-list"></div>
+
+                <div class="options-grid">
+                    <div class="control-group">
+                        <label for="pageSize">Page size</label>
+                        <select class="control" id="pageSize">
+                            <option value="original" selected>Match image dimensions</option>
+                            <option value="a4">A4 (fit image, keep ratio)</option>
+                        </select>
+                    </div>
+                    <div class="control-group" id="marginGroup" hidden>
+                        <label for="margin">Margin</label>
+                        <select class="control" id="margin">
+                            <option value="0">None</option>
+                            <option value="18" selected>Small (6 mm)</option>
+                            <option value="36">Medium (12 mm)</option>
+                        </select>
+                    </div>
                 </div>
-                <button class="btn" id="run">Create PDF</button>
+
+                <div class="btn-row">
+                    <button class="btn" id="run" type="button">Create PDF</button>
+                    <button class="btn secondary" id="reset" type="button">Clear</button>
+                </div>
+
+                <div id="progressWrap" class="progress-wrap">
+                    <div class="progress">
+                        <div class="bar" id="progressBar"></div>
+                    </div>
+                    <div class="progress-label" id="progressLabel">Preparing…</div>
+                </div>
+
                 <div id="output" class="output" aria-live="polite"></div>
             </div>
 
-            <p>🔒 <strong>Privacy note:</strong> Your selected images are converted to PDF locally on your device and are never uploaded or stored on any server.</p>
+            <p>🔒 <strong>Privacy note:</strong> Your images are processed entirely on your device and are never uploaded or stored on any server.</p>
         </section>
 
         <article class="article">
-            <p><strong>Last updated:</strong> 18 December 2026</p>
+            <p><strong>Last updated:</strong> 19 December 2026</p>
 
             <h2>How to Convert Images to PDF</h2>
             <ol>
-                <li>Click <strong>Choose images</strong> and select one or more JPG or PNG files.</li>
-                <li>Review the selected files; each image will become a separate page in the PDF.</li>
-                <li>Click <strong>Create PDF</strong> to combine the images into a single PDF document.</li>
-                <li>Download the generated PDF from the output box and save it to your device.</li>
+                <li>Add images by clicking the upload box or dragging files into it (JPG, PNG, or WebP).</li>
+                <li>Use the <strong>↑</strong> and <strong>↓</strong> buttons to reorder images — each image becomes one page in that order.</li>
+                <li>Choose a <strong>Page size</strong>: match the image dimensions, or place the image on an A4 page with optional margins.</li>
+                <li>Click <strong>Create PDF</strong>. The PDF downloads automatically, and a download button also appears below.</li>
             </ol>
 
-            <h2>About This Image to PDF Converter</h2>
-            <p>This tool lets you combine one or many photos or scanned pages into a single PDF file without installing any software. Each image is placed on its own page in the PDF, sized to match the image dimensions, so your pictures are preserved without cropping or stretching. The conversion happens entirely inside your browser, which means your images stay on your device.</p>
+            <h2>What This Tool Does</h2>
+            <p>This tool combines multiple images into one PDF document. Each image is placed on its own page. You can keep the original image dimensions (so the page exactly matches the image size) or use a standard A4 page with automatic portrait/landscape orientation and a margin.</p>
+            <p>Everything runs locally in your browser — no upload, no account, no server-side processing.</p>
+
+            <h2>Page Size Options</h2>
+            <ul>
+                <li><strong>Match image dimensions:</strong> Each PDF page is the same size as the image. This preserves the exact layout and is ideal for screenshots, scans, and single-image PDFs.</li>
+                <li><strong>A4 (fit image, keep ratio):</strong> Each image is scaled to fit inside an A4 page while keeping its aspect ratio. Portrait images go on a portrait A4 page and landscape images on a landscape A4 page. You can also choose no margin, a small margin (6 mm), or a medium margin (12 mm).</li>
+            </ul>
+
+            <h2>Supported Formats</h2>
+            <ul>
+                <li><strong>JPG / JPEG:</strong> Embedded directly into the PDF.</li>
+                <li><strong>PNG:</strong> Embedded directly, including transparency support.</li>
+                <li><strong>WebP:</strong> Converted in your browser to PNG before being added, so no extra software is needed.</li>
+            </ul>
 
             <h2>Common Uses</h2>
             <ul>
-                <li>Combining scanned documents and receipts into one PDF file</li>
+                <li>Combining scanned documents or receipts into one PDF file</li>
                 <li>Creating a PDF from photos for applications, visa, or school submissions</li>
                 <li>Turning screenshots into a shareable PDF document</li>
                 <li>Sending multi-page image sets as a single attachment</li>
@@ -172,30 +228,36 @@
             <h2>Tips for Best Results</h2>
             <ul>
                 <li>Use clear, high-resolution images for sharper PDF pages.</li>
-                <li>Convert very large images or many images together only on a device with enough free memory.</li>
-                <li>Keep a backup of your original image files before deleting them.</li>
+                <li>For very large batches, convert in smaller groups (e.g., 10–20 images at a time) for smoother processing on mobile devices.</li>
+                <li>Keep a backup of your original images before deleting them.</li>
+                <li>If you need exact page sizes for printing, choose A4 and set an appropriate margin.</li>
             </ul>
 
             <h2>Frequently Asked Questions</h2>
 
             <div class="faq">
-                <h3>How do I combine multiple images into one PDF?</h3>
-                <p>Click "Choose images" and select two or more JPG or PNG files. Click "Create PDF" and the tool will place each image on its own page in the PDF in the order you selected them.</p>
+                <h3>How do I convert images to PDF?</h3>
+                <p>Add one or more JPG, PNG, or WebP images, optionally reorder them and choose a page size, then click "Create PDF". The tool combines all images into one PDF and downloads it automatically.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Can I combine multiple images into one PDF and control the order?</h3>
+                <p>Yes. Select multiple images and use the up and down arrows next to each file to set the exact page order. Each image becomes one page in the PDF.</p>
             </div>
 
             <div class="faq">
                 <h3>Which image formats are supported?</h3>
-                <p>JPG/JPEG and PNG images are supported. Other formats that your browser can display may also work depending on the browser.</p>
+                <p>JPG/JPEG, PNG, and WebP images are supported. WebP images are converted in your browser before being added to the PDF, so no extra software is needed.</p>
+            </div>
+
+            <div class="faq">
+                <h3>What page size options are available?</h3>
+                <p>You can choose "Match image dimensions" so each PDF page matches the image size, or "A4" to place each image on a standard A4 page with automatic portrait or landscape orientation and optional margins.</p>
             </div>
 
             <div class="faq">
                 <h3>Are my images uploaded to a server?</h3>
-                <p>No. The PDF is created locally in your browser using JavaScript. Your images are never uploaded to or stored on a ToolNest server.</p>
-            </div>
-
-            <div class="faq">
-                <h3>What page size does the PDF use?</h3>
-                <p>Each image is placed on its own page sized to match the image dimensions, so the image is preserved without cropping or stretching.</p>
+                <p>No. All images are processed locally in your browser using JavaScript. Your files are never uploaded to or stored on any ToolNest server.</p>
             </div>
 
             <div class="faq">
@@ -204,10 +266,16 @@
             </div>
 
             <h2>Disclaimer</h2>
-            <p>This tool is provided for general informational and convenience purposes. Output depends on the original image quality and browser capabilities. Always verify the generated PDF before using it for official, legal, or business purposes.</p>
+            <p>This tool is provided for general informational and convenience purposes. Output depends on the original image quality and browser capabilities. Always verify the generated PDF before using it for official, legal, or business purposes, and keep backups of your original image files.</p>
 
             <h2>Explore More Tools</h2>
-            <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
+            <p>
+                <a href="../pdf-merge/index.html">Merge PDF</a> ·
+                <a href="../pdf-split/index.html">Split PDF</a> ·
+                <a href="../pdf-compressor/index.html">Compress PDF</a> ·
+                <a href="../image-compressor/index.html">Image Compressor</a> ·
+                <a href="../../index.html#tools">Browse all free online tools on ToolNest →</a>
+            </p>
         </article>
     </main>
 
