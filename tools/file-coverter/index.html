@@ -1,284 +1,268 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#0b1220">
-    <title>File Converter — PDF, Image &amp; Office Converter | ToolNest</title>
-    <meta name="description"
-        content="Free online File Converter by ToolNest. Convert PDF to Excel, CSV, JPG, Word, and Text; convert images to PDF; extract OCR text; convert DOCX, XLSX, CSV, TXT, and PPTX files directly in your browser.">
-    <meta name="robots" content="index,follow">
-    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-    <link rel="manifest" href="../../manifest.json">
-    <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
-    <link rel="stylesheet" href="tool.css">
-    <link rel="canonical" href="https://www.toolnest.company/tools/file-coverter/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>File Converter Online — Free PDF, Image &amp; Office Converter | ToolNest</title>
+<meta name="description" content="Free online File Converter. Convert PDF to Excel, Word, CSV, JPG and text, images to PDF, OCR, DOCX, XLSX, CSV and PPTX in your browser. 100% private, no sign-up.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#0b1220">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+<link rel="canonical" href="https://www.toolnest.company/tools/file-coverter/">
 
-    <meta property="og:title" content="File Converter — PDF, Image &amp; Office Converter | ToolNest">
-    <meta property="og:description"
-        content="Convert PDF, images, Word, Excel, CSV, and PowerPoint files directly in your browser. Free, private, and no sign-up required.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.toolnest.company/tools/file-coverter/">
+<meta property="og:title" content="File Converter Online — Free PDF, Image &amp; Office Converter | ToolNest">
+<meta property="og:description" content="Convert PDF, images and Office files in your browser. PDF to Excel, Word, CSV and JPG, image to PDF, OCR and more. Files never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolnest.company/tools/file-coverter/">
+<meta property="og:image" content="https://www.toolnest.company/assets/logo.svg">
+<meta property="og:site_name" content="ToolNest">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "ToolNest File Converter",
-      "url": "https://www.toolnest.company/tools/file-coverter/",
-      "description": "Free browser-based file converter for PDF, images, Word, Excel, CSV, TXT, and PowerPoint files with OCR and table extraction support.",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnest.company/"},
-        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolnest.company/#tools"},
-        {"@type": "ListItem", "position": 3, "name": "File Converter", "item": "https://www.toolnest.company/tools/file-coverter/"}
-      ]
-    }
-    </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"File Converter","url":"https://www.toolnest.company/tools/file-coverter/","description":"Free online tool to convert PDF, images and Office documents in the browser: PDF to Excel, Word, CSV, JPG and text, images to PDF, OCR, DOCX, XLSX, CSV and PPTX.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#0b1220;--card:#121a2c;--line:#25314b;--tx:#e8edf7;--mut:#93a0ba;--ac:#4cc9a8;--bad:#ff7b7b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}
+.w{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+h1{font-size:2rem;margin:.2em 0 .1em;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 22px;max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:28px 14px;text-align:center;cursor:pointer;color:var(--mut)}
+#drop.on,#drop:focus-visible{border-color:var(--ac);color:var(--tx);outline:none}
+#drop b{color:var(--tx)}
+#files{list-style:none;margin:12px 0 0;padding:0;font-size:.92rem;color:var(--mut)}
+#files li{padding:4px 0;border-bottom:1px solid var(--line);word-break:break-all}
+label{display:block;font-size:.9rem;color:var(--mut);margin:14px 0 4px}
+select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit}
+details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.ck{display:flex;gap:8px;align-items:flex-start;color:var(--tx);margin:12px 0 0}
+.ck input{margin-top:5px}
+.btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:inherit;padding:11px 20px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#04120e;font-weight:600}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#bar{height:6px;background:var(--line);border-radius:3px;margin-top:16px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+#st{margin:8px 0 0;color:var(--mut);font-size:.92rem}
+#log{margin:8px 0 0;padding:0;list-style:none;font-size:.9rem}
+#log .e{color:var(--bad)}
+.note{font-size:.88rem;color:var(--mut)}
+@media(max-width:560px){.row{grid-template-columns:1fr}h1{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+</style>
 </head>
-
 <body>
-    <header class="site-header">
-        <div class="wrap head">
-            <a class="brand" href="../../index.html">
-                <img src="../../assets/logo.svg" alt="ToolNest logo">
-                Tool<span>Nest</span>
-            </a>
-            <nav class="nav-links" id="navLinks">
-                <a href="../../index.html#tools">All tools</a>
-                <a href="../../index.html#categories">Categories</a>
-                <a href="../../index.html#techfix">TechFixHub</a>
-                <a href="../../pages/about.html">About</a>
-            </nav>
-            <div class="nav-right">
-                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
-                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
-            </div>
-        </div>
-    </header>
+<div class="w">
+<header><a href="https://www.toolnest.company/index.html" style="color:var(--tx);text-decoration:none;font-weight:700">ToolNest</a><a href="https://www.toolnest.company/index.html">All tools</a></header>
+<h1>File Converter</h1>
+<p class="sub">Convert PDFs, images and Office files. Everything runs in your browser, so your files are never uploaded.</p>
 
-    <main class="wrap">
-        <div class="breadcrumbs">
-            <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / File Converter
-        </div>
+<div class="card">
+<div id="drop" tabindex="0" role="button" aria-label="Choose files"><b>Drop files here</b> or click to choose<input id="inp" type="file" multiple hidden></div>
+<ul id="files"></ul>
+<label for="conv">Convert to</label>
+<select id="conv"></select>
+<details><summary>Options</summary>
+<div class="row">
+<div><label for="qual">Image quality</label><select id="qual"><option>High</option><option selected>Balanced</option><option>Smaller</option></select></div>
+<div><label for="lang">OCR language</label><select id="lang"><option value="eng">English</option><option value="urd">Urdu</option><option value="ara">Arabic</option><option value="hin">Hindi</option><option value="eng+urd">English + Urdu</option></select></div>
+</div>
+<label for="sheets">PDF → Excel layout</label>
+<select id="sheets"><option value="page">One sheet per page</option><option value="one">All pages in one sheet</option></select>
+<label class="ck"><input type="checkbox" id="ocr"><span>Always run OCR on PDF pages (for scanned PDFs, slower). Otherwise OCR runs only on pages without selectable text.</span></label>
+<label class="ck"><input type="checkbox" id="num" checked><span>Turn numbers in PDF tables into real Excel numbers</span></label>
+<label class="ck"><input type="checkbox" id="mrg" checked><span>Merge all images into one PDF</span></label>
+</details>
+<div class="btns"><button class="p" id="go" disabled>Convert</button><button id="clr">Clear</button></div>
+<div id="bar" hidden><i></i></div>
+<p id="st" role="status" aria-live="polite">Choose one or more files to begin.</p>
+<ul id="log"></ul>
+</div>
 
-        <section class="hero">
-            <span class="pill">FREE ONLINE TOOL · NO SIGN-UP</span>
-            <h1>File Converter</h1>
-            <p>Convert PDFs, images, and Office documents directly in your browser. Smart table extraction, structured PDF→Word, A4 or original page sizes, and OCR for scanned files.</p>
-        </section>
+<p class="note"><b>Accuracy:</b> Image, DOCX, XLSX and CSV conversions are exact. PDF → Excel/Word rebuilds tables and paragraphs from text positions, and OCR depends on scan quality, so check totals before official use. Exact-layout DOCX/PPTX → PDF needs a server and is not offered. DOCX → PDF and Excel → PDF keep text only; non-Latin characters show as "?".</p>
+</div>
 
-        <section class="grid">
-            <div class="panel">
-                <h2>Upload files</h2>
-                <p class="intro">Choose one or more files. Everything runs locally in your browser using JavaScript libraries — nothing is uploaded to a ToolNest server.</p>
+<script>
+const J='https://cdn.jsdelivr.net/npm/',CM=J+'pdfjs-dist@3.11.174/cmaps/',SF=J+'pdfjs-dist@3.11.174/standard_fonts/';
+const LIBS={
+pdfjs:[J+'pdfjs-dist@3.11.174/build/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'],
+pdflib:[J+'pdf-lib@1.17.1/dist/pdf-lib.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'],
+xlsx:[J+'xlsx@0.18.5/dist/xlsx.full.min.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'],
+mammoth:[J+'mammoth@1.6.0/mammoth.browser.min.js','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'],
+docx:[J+'docx@8.5.0/build/index.js'],
+jszip:[J+'jszip@3.10.1/dist/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],
+tess:[J+'tesseract.js@5.0.5/dist/tesseract.min.js','https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js']};
+const GL={pdfjs:'pdfjsLib',pdflib:'PDFLib',xlsx:'XLSX',mammoth:'mammoth',docx:'docx',jszip:'JSZip',tess:'Tesseract'};
+const loaded={};let wk;
+const ld=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+async function lib(n){
+ if(!window[GL[n]]){
+  if(!loaded[n])loaded[n]=(async()=>{for(const u of LIBS[n]){try{await ld(u);if(window[GL[n]])return}catch(e){}}delete loaded[n];throw new Error('Could not load the "'+n+'" component. Check your internet connection and try again.')})();
+  await loaded[n]}
+ if(n==='pdfjs'&&!wk)wk=(async()=>{const u=J+'pdfjs-dist@3.11.174/build/pdf.worker.min.js';try{const t=await (await fetch(u)).text();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([t],{type:'text/javascript'}))}catch(e){pdfjsLib.GlobalWorkerOptions.workerSrc=u}})();
+ if(wk)await wk}
 
-                <label class="drop" id="drop">
-                    <div class="symbol">📁</div>
-                    <strong>Drag &amp; drop files here</strong>
-                    <small>or select files from your device</small>
-                    <span class="browse">Choose files</span>
-                    <input id="files" type="file" multiple
-                        accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.txt,.csv,.docx,.xlsx,.xls,.pptx">
-                </label>
+const base=f=>f.name.replace(/\.[^.]+$/,'');
+const ext=f=>(f.name.split('.').pop()||'').toLowerCase();
+const B=(p,t)=>new Blob(p,{type:t||'application/octet-stream'});
+const RTL=/[\u0590-\u08FF]/;
+const q=s=>/[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+const csv=rows=>'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+const num=s=>{const t=String(s).trim();return /^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/.test(t)&&!/^-?0\d/.test(t)&&t.replace(/\D/g,'').length<16?+t.replace(/,/g,''):s};
+const QS={High:{s:2.5,j:.92},Balanced:{s:2,j:.85},Smaller:{s:1.5,j:.7}};
 
-                <div class="files" id="fileList"></div>
+/* ---------- PDF reading ---------- */
+async function openPdf(f){await lib('pdfjs');try{return await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),cMapUrl:CM,cMapPacked:true,standardFontDataUrl:SF}).promise}catch(e){throw new Error(e.name==='PasswordException'?'This PDF is password-protected.':e.name==='InvalidPDFException'?'This is not a valid PDF file.':e.message)}}
+async function pageItems(p){const vp=p.getViewport({scale:1}),tc=await p.getTextContent(),o=[];
+ for(const it of tc.items){if(!it.str||!it.str.trim())continue;const t=it.transform,[x,y]=vp.convertToViewportPoint(t[4],t[5]);o.push({s:it.str,x,y,w:it.width||0,h:Math.hypot(t[2],t[3])||it.height||10})}return o}
+async function render(p,sc){const v1=p.getViewport({scale:1});sc=Math.min(sc,Math.sqrt(16e6/(v1.width*v1.height)));const vp=p.getViewport({scale:sc}),cv=document.createElement('canvas');cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);await p.render({canvasContext:c,viewport:vp}).promise;cv.sc=sc;return cv}
+let ow,ol;
+async function ocr(cv,lang,x){await lib('tess');if(!ow||ol!==lang){if(ow)await ow.terminate();ol=lang;x.say('Loading OCR engine…');ow=await Tesseract.createWorker(lang,1)}return (await ow.recognize(cv)).data}
+async function ocrDone(){if(ow){await ow.terminate();ow=null}}
+async function pageData(p,x){let it=x.ocr?[]:await pageItems(p);
+ if(it.map(i=>i.s).join('').trim().length<3){const cv=await render(p,2.5),sc=cv.sc,d=await ocr(cv,x.lang,x);it=(d.words||[]).filter(w=>w.text.trim()).map(w=>({s:w.text,x:w.bbox.x0/sc,y:w.bbox.y1/sc,w:(w.bbox.x1-w.bbox.x0)/sc,h:(w.bbox.y1-w.bbox.y0)/sc}))}
+ return it}
+function lines(items){items=items.slice().sort((a,b)=>a.y-b.y||a.x-b.x);const L=[];
+ for(const i of items){const l=L[L.length-1];if(l&&Math.abs(i.y-l.y)<=Math.max(2,Math.min(l.h,i.h)*.5)){l.it.push(i);l.y=(l.y*(l.it.length-1)+i.y)/l.it.length;l.h=Math.max(l.h,i.h)}else L.push({y:i.y,h:i.h,it:[i]})}
+ L.forEach(l=>l.it.sort((a,b)=>a.x-b.x));return L}
+function cells(l){const c=[];for(const i of l.it){const p=c[c.length-1];
+ if(p&&i.x-p.x1<Math.max(l.h*.9,4)){p.s+=(i.x-p.x1>l.h*.15&&!/\s$/.test(p.s)&&!/^\s/.test(i.s)?' ':'')+i.s;p.x1=i.x+i.w}else c.push({s:i.s,x0:i.x,x1:i.x+i.w})}
+ c.forEach(k=>k.s=k.s.trim());return c}
+function table(items){const R=lines(items).map(cells),iv=[];
+ for(const r of R)if(r.length>1)for(const c of r)iv.push([c.x0,c.x1]);
+ iv.sort((a,b)=>a[0]-b[0]);const cols=[];
+ for(const v of iv){const l=cols[cols.length-1];if(l&&v[0]<=l[1]+2)l[1]=Math.max(l[1],v[1]);else cols.push([v[0],v[1]])}
+ if(!cols.length)cols.push([0,1e9]);
+ return R.map(r=>{const row=Array(cols.length).fill('');
+  for(const c of r){let k=cols.findIndex(v=>c.x0>=v[0]-2&&c.x0<=v[1]+2);if(k<0){k=0;let d=1e9;cols.forEach((v,i)=>{const e=Math.abs(c.x0-v[0]);if(e<d){d=e;k=i}})}row[k]=row[k]?row[k]+' '+c.s:c.s}
+  return row})}
+function lineText(l){const c=cells(l),r=RTL.test(c.map(k=>k.s).join(''));return (r?c.reverse():c).map(k=>k.s).join(' ')}
+function paras(items){const o=[];let cur=null;
+ for(const l of lines(items)){const t=lineText(l);if(!t)continue;
+  if(cur&&l.y-cur.y<l.h*1.7&&Math.abs(l.h-cur.h)<l.h*.25){cur.t+=' '+t;cur.y=l.y}else{cur={t,y:l.y,h:l.h};o.push(cur)}}return o}
+async function eachPage(f,x,fn){const pdf=await openPdf(f),o=[];for(let i=1;i<=pdf.numPages;i++){x.say(`Page ${i} of ${pdf.numPages}`,(i-1)/pdf.numPages);o.push(await fn(await pdf.getPage(i),i,pdf.numPages))}return o}
 
-                <div class="controls">
-                    <div class="field">
-                        <label for="conversion">CONVERSION</label>
-                        <select id="conversion">
-                            <option value="pdf-xlsx">PDF → Excel (smart table)</option>
-                            <option value="pdf-csv">PDF → CSV (smart table)</option>
-                            <option value="pdf-jpg">PDF → JPG images</option>
-                            <option value="pdf-text">PDF → Text (OCR fallback)</option>
-                            <option value="pdf-docx">PDF → Word (structured)</option>
-                            <option value="images-pdf">JPG / PNG / WEBP → PDF</option>
-                            <option value="image-text">Image → Text (OCR)</option>
-                            <option value="docx-txt">Word DOCX → TXT</option>
-                            <option value="docx-pdf">Word DOCX → PDF (text)</option>
-                            <option value="txt-docx">TXT → Word DOCX</option>
-                            <option value="xlsx-csv">Excel XLSX / XLS → CSV</option>
-                            <option value="csv-xlsx">CSV → Excel XLSX</option>
-                            <option value="xlsx-pdf">Excel → PDF (formatted table)</option>
-                            <option value="pptx-text">PowerPoint PPTX → Text</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="quality">IMAGE QUALITY</label>
-                        <select id="quality">
-                            <option value="0.95">High</option>
-                            <option value="0.82" selected>Balanced</option>
-                            <option value="0.65">Smaller</option>
-                        </select>
-                    </div>
-                </div>
+/* ---------- Converters ---------- */
+async function pdfRows(f,x){return eachPage(f,x,async p=>table(await pageData(p,x)))}
+async function pdfXlsx(f,x){const pg=await pdfRows(f,x);await lib('xlsx');const wb=XLSX.utils.book_new(),cv=r=>x.num?r.map(num):r;
+ if(x.sheets==='one'||pg.length>200)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(pg.flat().map(cv)),'Data');
+ else pg.forEach((r,i)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(r.map(cv)),'Page '+(i+1)));
+ return [{name:base(f)+'.xlsx',blob:B([XLSX.write(wb,{bookType:'xlsx',type:'array'})])}]}
+async function pdfCsv(f,x){const pg=await pdfRows(f,x);return [{name:base(f)+'.csv',blob:B([csv(pg.flat())],'text/csv')}]}
+async function pdfTxt(f,x){const t=await eachPage(f,x,async p=>lines(await pageData(p,x)).map(lineText).join('\n'));return [{name:base(f)+'.txt',blob:B(['\ufeff'+t.join('\n\n')],'text/plain')}]}
+async function pdfJpg(f,x){const o=[];await eachPage(f,x,async(p,i,n)=>{const cv=await render(p,x.q.s),b=await new Promise(r=>cv.toBlob(r,'image/jpeg',x.q.j));o.push({name:`${base(f)}-page-${String(i).padStart(String(n).length,'0')}.jpg`,blob:b})});return o}
+async function pdfDocx(f,x){const pg=await eachPage(f,x,async p=>paras(await pageData(p,x)));await lib('docx');const D=docx,ch=[];
+ pg.forEach((P,i)=>{const md=P.map(p=>p.h).sort((a,b)=>a-b)[P.length>>1]||10;
+  if(!P.length&&i)ch.push(new D.Paragraph({pageBreakBefore:true}));
+  P.forEach((p,j)=>{const r=RTL.test(p.t);ch.push(new D.Paragraph({bidirectional:r,pageBreakBefore:i>0&&j===0,spacing:{after:120},children:[new D.TextRun({text:p.t,rightToLeft:r,bold:p.h>md*1.25,size:Math.round(Math.min(Math.max(p.h,8),40)*2)})]}))})});
+ return [{name:base(f)+'.docx',blob:await D.Packer.toBlob(new D.Document({sections:[{children:ch.length?ch:[new D.Paragraph('')]}]}))}]}
+async function bmp(f){const b=await createImageBitmap(f,{imageOrientation:'from-image'}),cv=document.createElement('canvas');cv.width=b.width;cv.height=b.height;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.drawImage(b,0,0);return cv}
+async function imgPdf(files,x){await lib('pdflib');const groups=x.mrg?[files]:files.map(f=>[f]),o=[];let k=0;
+ for(const g of groups){const d=await PDFLib.PDFDocument.create();
+  for(const f of g){x.say(`Adding ${f.name}`,k++/files.length);let cv;try{cv=await bmp(f)}catch(e){throw new Error(f.name+': this image format cannot be read by your browser.')}
+   const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',x.q.j)),im=await d.embedJpg(new Uint8Array(await jb.arrayBuffer())),s=Math.min(.75,1000/Math.max(im.width,im.height)),pg=d.addPage([im.width*s,im.height*s]);pg.drawImage(im,{x:0,y:0,width:im.width*s,height:im.height*s})}
+  o.push({name:(g.length===1?base(g[0]):'images')+'.pdf',blob:B([await d.save()],'application/pdf')})}
+ return o}
+async function imgTxt(f,x){x.say('Recognizing text…');const d=await ocr(await bmp(f),x.lang,x);return [{name:base(f)+'.txt',blob:B(['\ufeff'+d.text],'text/plain')}]}
+async function docxTxt(f){await lib('mammoth');const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return [{name:base(f)+'.txt',blob:B(['\ufeff'+r.value],'text/plain')}]}
+async function txtDocx(f){await lib('docx');const D=docx,t=(await f.text()).replace(/^\ufeff/,'');return [{name:base(f)+'.docx',blob:await D.Packer.toBlob(new D.Document({sections:[{children:t.split(/\r?\n/).map(l=>new D.Paragraph({bidirectional:RTL.test(l),children:[new D.TextRun({text:l,rightToLeft:RTL.test(l)})]}))}]}))}]}
+async function pdfFonts(){await lib('pdflib');const d=await PDFLib.PDFDocument.create(),R=await d.embedFont(PDFLib.StandardFonts.Helvetica),Bd=await d.embedFont(PDFLib.StandardFonts.HelveticaBold),ok=new Map(),bad={n:0};
+ const safe=s=>[...String(s).replace(/\t/g,'    ').replace(/[\r\n]+/g,' ')].map(c=>{if(!ok.has(c)){try{R.widthOfTextAtSize(c,10);ok.set(c,1)}catch(e){ok.set(c,0)}}if(ok.get(c))return c;bad.n++;return '?'}).join('');
+ return {d,R,Bd,safe,bad}}
+async function docxPdf(f,x){await lib('mammoth');const h=(await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()})).value,doc=new DOMParser().parseFromString(h,'text/html'),bl=[];
+ for(const e of doc.body.children){const t=e.tagName.toLowerCase(),tx=e.textContent.trim();
+  if(/^h[1-6]$/.test(t))bl.push({t:tx,b:1,s:20-t[1]*1.5});
+  else if(t==='ul'||t==='ol')e.querySelectorAll('li').forEach((l,i)=>bl.push({t:(t==='ul'?'•':(i+1)+'.')+' '+l.textContent.trim(),i:14}));
+  else if(t==='table')e.querySelectorAll('tr').forEach(r=>bl.push({t:[...r.children].map(c=>c.textContent.trim()).join('  |  ')}));
+  else if(tx)bl.push({t:tx})}
+ const {d,R,Bd,safe,bad}=await pdfFonts(),W=595,H=842,M=56;let pg,y;const np=()=>{pg=d.addPage([W,H]);y=H-M};np();
+ for(const b of bl){const fo=b.b?Bd:R,sz=b.s||11,ln=sz*1.4,mw=W-2*M-(b.i||0),ls=[];let cur='';
+  for(const w of safe(b.t).split(/\s+/)){const t=cur?cur+' '+w:w;if(fo.widthOfTextAtSize(t,sz)<=mw)cur=t;else{if(cur)ls.push(cur);cur=w;while(fo.widthOfTextAtSize(cur,sz)>mw){let k=cur.length;while(k>1&&fo.widthOfTextAtSize(cur.slice(0,k),sz)>mw)k--;ls.push(cur.slice(0,k));cur=cur.slice(k)}}}
+  if(cur)ls.push(cur);
+  for(const l of ls){if(y-ln<M)np();y-=ln;pg.drawText(l,{x:M+(b.i||0),y,size:sz,font:fo})}y-=sz*.5}
+ if(bad.n)x.warn(f.name+': '+bad.n+' unsupported character(s) replaced with "?".');
+ return [{name:base(f)+'.pdf',blob:B([await d.save()],'application/pdf')}]}
+async function xlsxCsv(f){await lib('xlsx');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+ return wb.SheetNames.map(n=>({name:base(f)+(wb.SheetNames.length>1?'-'+n.replace(/[\\/:*?"<>|]/g,'_'):'')+'.csv',blob:B(['\ufeff'+XLSX.utils.sheet_to_csv(wb.Sheets[n])],'text/csv')}))}
+async function csvXlsx(f){await lib('xlsx');const wb=XLSX.read((await f.text()).replace(/^\ufeff/,''),{type:'string'});return [{name:base(f)+'.xlsx',blob:B([XLSX.write(wb,{bookType:'xlsx',type:'array'})])}]}
+async function xlsxPdf(f,x){await lib('xlsx');const wb=ext(f)==='csv'?XLSX.read((await f.text()).replace(/^\ufeff/,''),{type:'string'}):XLSX.read(await f.arrayBuffer(),{type:'array'}),
+ rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''}),
+ {d,R,Bd,safe,bad}=await pdfFonts(),W=842,H=595,M=30,n=Math.min(Math.max(0,...rows.map(r=>r.length)),60)||1,
+ cw=Array(n).fill(0);let sz=8;
+ rows.forEach(r=>{for(let j=0;j<n;j++)cw[j]=Math.min(160,Math.max(cw[j],R.widthOfTextAtSize(safe(r[j]??''),sz)+8))});
+ const tot=cw.reduce((a,b)=>a+b,0),av=W-2*M;if(tot>av){const k=Math.max(av/tot,.5);sz=Math.max(4,sz*k);cw.forEach((v,j)=>cw[j]=v*k)}
+ const rh=sz*1.8;let pg,y;const np=()=>{pg=d.addPage([W,H]);y=H-M};np();
+ rows.forEach((r,i)=>{if(y-rh<M)np();let cx=M;
+  for(let j=0;j<n;j++){let t=safe(r[j]??''),fo=i?R:Bd;while(t.length>1&&fo.widthOfTextAtSize(t,sz)>cw[j]-4)t=t.slice(0,-2)+'…';if(t)pg.drawText(t,{x:cx+2,y:y-rh+sz*.6,size:sz,font:fo});cx+=cw[j]}
+  pg.drawLine({start:{x:M,y:y-rh},end:{x:Math.min(cx,W-M),y:y-rh},thickness:.3,color:PDFLib.rgb(.7,.7,.7)});y-=rh});
+ if(bad.n)x.warn(f.name+': '+bad.n+' unsupported character(s) replaced with "?".');
+ if(wb.SheetNames.length>1)x.warn(f.name+': only the first sheet was converted.');
+ return [{name:base(f)+'.pdf',blob:B([await d.save()],'application/pdf')}]}
+async function pptxTxt(f){await lib('jszip');const z=await JSZip.loadAsync(await f.arrayBuffer()),fs=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>a.match(/\d+/)[0]-b.match(/\d+/)[0]),o=[];
+ if(!fs.length)throw new Error('No slides found. Only .pptx files are supported.');
+ for(let i=0;i<fs.length;i++){const xm=new DOMParser().parseFromString(await z.files[fs[i]].async('string'),'application/xml');
+  o.push('--- Slide '+(i+1)+' ---\n'+[...xm.getElementsByTagName('a:p')].map(p=>[...p.getElementsByTagName('a:t')].map(t=>t.textContent).join('')).filter(Boolean).join('\n'))}
+ return [{name:base(f)+'.txt',blob:B(['\ufeff'+o.join('\n\n')],'text/plain')}]}
 
-                <div class="controls" id="imgOptions" style="display:none;">
-                    <div class="field">
-                        <label for="pageSize">IMAGES → PDF PAGE SIZE</label>
-                        <select id="pageSize">
-                            <option value="original" selected>Match image dimensions</option>
-                            <option value="a4">A4 (fit image, auto orientation)</option>
-                        </select>
-                    </div>
-                </div>
+const IM='jpg jpeg png webp bmp gif';
+const C=[
+{id:'pdf-xlsx',l:'PDF → Excel (table extraction)',a:'pdf',f:pdfXlsx},
+{id:'pdf-csv',l:'PDF → CSV (table extraction)',a:'pdf',f:pdfCsv},
+{id:'pdf-jpg',l:'PDF → JPG images',a:'pdf',f:pdfJpg},
+{id:'pdf-txt',l:'PDF → Text (OCR fallback)',a:'pdf',f:pdfTxt},
+{id:'pdf-docx',l:'PDF → Word (editable text)',a:'pdf',f:pdfDocx},
+{id:'img-pdf',l:'JPG / PNG / WEBP → PDF',a:IM,f:imgPdf,batch:1},
+{id:'img-txt',l:'Image → Text (OCR)',a:IM,f:imgTxt},
+{id:'docx-txt',l:'Word DOCX → TXT',a:'docx',f:docxTxt},
+{id:'docx-pdf',l:'Word DOCX → PDF (text)',a:'docx',f:docxPdf},
+{id:'txt-docx',l:'TXT → Word DOCX',a:'txt',f:txtDocx},
+{id:'xlsx-csv',l:'Excel XLSX / XLS → CSV',a:'xlsx xls',f:xlsxCsv},
+{id:'csv-xlsx',l:'CSV → Excel XLSX',a:'csv',f:csvXlsx},
+{id:'xlsx-pdf',l:'Excel / CSV → PDF (first sheet)',a:'xlsx xls csv',f:xlsxPdf},
+{id:'pptx-txt',l:'PowerPoint PPTX → Text',a:'pptx',f:pptxTxt}];
 
-                <label class="checkrow">
-                    <input id="ocrAlways" type="checkbox">
-                    <span>Always run OCR for PDF pages (scanned PDFs; slower). If unchecked, OCR runs automatically when a page has no selectable text.</span>
-                </label>
-
-                <div class="actions">
-                    <button class="btn" id="convert">Convert files</button>
-                    <button class="btn secondary" id="clear">Clear</button>
-                </div>
-
-                <div class="progress-wrap" id="progressWrap">
-                    <div class="progress"><div class="bar" id="bar"></div></div>
-                    <div class="progress-label" id="pctLabel">0%</div>
-                </div>
-
-                <div class="status" id="status" role="status" aria-live="polite">
-                    Ready. Upload a file and select a conversion.
-                </div>
-
-                <p style="font-size:12px;color:var(--muted);margin-top:12px;">
-                    🔒 <strong>Privacy note:</strong> Your files are processed on your device. Do not convert sensitive or confidential documents on shared computers.
-                </p>
-            </div>
-
-            <aside class="panel side">
-                <h2>Supported formats</h2>
-                <p class="intro">Popular document types</p>
-                <div class="options">
-                    <div class="option"><b>📕 PDF</b><small>Tables, text, page images</small></div>
-                    <div class="option"><b>🖼️ Images</b><small>JPG, PNG, WEBP, BMP</small></div>
-                    <div class="option"><b>📝 Word</b><small>DOCX, TXT</small></div>
-                    <div class="option"><b>📊 Excel</b><small>XLSX, XLS, CSV</small></div>
-                    <div class="option"><b>📽️ PowerPoint</b><small>PPTX text extraction</small></div>
-                    <div class="option"><b>🔎 OCR</b><small>Scanned page recognition</small></div>
-                </div>
-                <div class="notice">
-                    <b>Accuracy note:</b> No general-purpose converter can guarantee 100% accuracy for every PDF. This tool uses adaptive geometry-based table reconstruction and OCR for scanned pages. Review extracted columns and totals before using the spreadsheet in official or financial work.
-                </div>
-            </aside>
-        </section>
-
-        <section class="how">
-            <h2>How to use File Converter</h2>
-            <div class="steps">
-                <div class="step"><b>1. Upload</b><p>Select one or more PDF, image, or Office files, or drag and drop them into the box.</p></div>
-                <div class="step"><b>2. Select conversion</b><p>Choose the output format from the list and adjust image quality or page size if needed.</p></div>
-                <div class="step"><b>3. Convert &amp; download</b><p>Click Convert files. Your converted output downloads directly to your device.</p></div>
-            </div>
-        </section>
-
-        <article class="article">
-            <p><strong>Last updated:</strong> 19 December 2026</p>
-
-            <h2>About This File Converter</h2>
-            <p>ToolNest File Converter is a free, browser-based utility for converting common document and image formats without installing desktop software. It uses modern JavaScript libraries (PDF.js, SheetJS, jsPDF, Mammoth, Tesseract.js, and JSZip) to process files locally in your browser.</p>
-
-            <h2>Supported Conversions</h2>
-            <ul>
-                <li><strong>PDF → Excel (XLSX) or CSV:</strong> Smart table extraction using adaptive row/column clustering, with OCR fallback for scanned pages.</li>
-                <li><strong>PDF → JPG:</strong> Renders each PDF page as a JPG image. Multi-page PDFs download as a ZIP file.</li>
-                <li><strong>PDF → Text or Word (DOCX):</strong> Extracts selectable text while preserving headings and paragraph structure; supports OCR when needed.</li>
-                <li><strong>Images → PDF:</strong> Combines one or multiple JPG, PNG, WEBP, or BMP images into a single PDF with original or A4 page sizing.</li>
-                <li><strong>Image → Text (OCR):</strong> Recognizes text from images using Tesseract.js.</li>
-                <li><strong>Word DOCX → TXT or PDF:</strong> Extracts plain text from DOCX files or creates a simple text-based PDF.</li>
-                <li><strong>TXT → Word DOCX:</strong> Wraps plain text lines into a Word document.</li>
-                <li><strong>Excel XLSX/XLS → CSV or PDF:</strong> Converts the first worksheet to CSV or a formatted table PDF with headers and pagination.</li>
-                <li><strong>CSV → Excel XLSX:</strong> Converts comma-separated files into Excel workbooks.</li>
-                <li><strong>PowerPoint PPTX → Text:</strong> Extracts slide text into a plain text file.</li>
-            </ul>
-
-            <h2>Important Limitations</h2>
-            <p>File conversion is never perfect for every document. Complex layouts, merged cells, unusual fonts, password-protected PDFs, and low-quality scans can reduce accuracy. Smart table extraction works best on clearly structured tables with consistent column alignment. Always review converted files before relying on them.</p>
-
-            <h2>Frequently Asked Questions</h2>
-            <div class="faq">
-                <h3>Are my files uploaded to a server?</h3>
-                <p>No. Supported conversions run locally inside your browser using JavaScript libraries. Your files are not uploaded to a ToolNest server.</p>
-            </div>
-            <div class="faq">
-                <h3>How accurate is PDF table extraction to Excel?</h3>
-                <p>The tool uses adaptive row and column clustering from PDF text coordinates and can use OCR for scanned pages. Accuracy depends on the original PDF layout. Always verify extracted rows and totals before using the spreadsheet for financial or official work.</p>
-            </div>
-            <div class="faq">
-                <h3>Which file formats are supported?</h3>
-                <p>PDF, JPG, PNG, WEBP, BMP, TXT, CSV, DOCX, XLSX, XLS, and PPTX files are supported for various conversions.</p>
-            </div>
-            <div class="faq">
-                <h3>How does OCR work for scanned PDFs and images?</h3>
-                <p>When a PDF page has no selectable text or you enable "Always run OCR", the page is rendered as an image and processed by Tesseract.js in your browser. OCR is slower and works best on clear, high-contrast scans.</p>
-            </div>
-            <div class="faq">
-                <h3>Is this File Converter free to use?</h3>
-                <p>Yes. ToolNest File Converter is completely free, requires no account, and works on modern desktop and mobile browsers.</p>
-            </div>
-
-            <h2>Disclaimer</h2>
-            <p>This tool is provided for general informational and convenience purposes. Converted files may contain formatting errors or omissions. Always verify important documents and spreadsheets against the original source.</p>
-
-            <h2>Explore More Tools</h2>
-            <p><a href="../../index.html#tools">Browse all free online tools on ToolNest →</a></p>
-        </article>
-    </main>
-
-    <footer class="site-footer">
-        <div class="wrap footer-main">
-            <div class="footer-brand">
-                <img src="../../assets/logo.svg" alt="ToolNest">
-                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Explore</h4>
-                <a href="../../index.html#tools">All tools</a>
-                <a href="../../index.html#categories">Categories</a>
-                <a href="../../index.html#techfix">TechFixHub</a>
-            </div>
-            <div class="footer-col">
-                <h4>Tool categories</h4>
-                <a href="../../index.html#tools">PDF tools</a>
-                <a href="../../index.html#tools">Image tools</a>
-                <a href="../../index.html#tools">Developer tools</a>
-            </div>
-            <div class="footer-col">
-                <h4>Company</h4>
-                <a href="../../pages/about.html">About</a>
-                <a href="../../pages/contact.html">Contact</a>
-                <a href="../../pages/privacy.html">Privacy</a>
-                <a href="../../pages/terms.html">Terms</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="shell wrap">
-                <span>© <span class="year" id="year"></span> ToolNest. All rights reserved.</span>
-                <span>Made to make digital tasks simpler.</span>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
-    <script src="tool.js" defer></script>
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+let F=[],busy=false;
+const sel=$('conv'),go=$('go');
+function refresh(){const e=F.length?ext(F[0]):'',cur=sel.value,ok=C.filter(c=>!e||c.a.split(' ').includes(e));
+ sel.innerHTML=ok.map(c=>`<option value="${c.id}">${c.l}</option>`).join('');if(ok.some(c=>c.id===cur))sel.value=cur;
+ $('files').innerHTML=F.map(f=>`<li></li>`).join('');[...$('files').children].forEach((li,i)=>li.textContent=F[i].name+' ('+(F[i].size/1024<1024?Math.round(F[i].size/1024)+' KB':(F[i].size/1048576).toFixed(1)+' MB')+')');
+ go.disabled=busy||!F.length||!ok.length;
+ $('st').textContent=!F.length?'Choose one or more files to begin.':ok.length?'Ready. Pick a conversion and press Convert.':'No conversion available for .'+e+' files.'}
+function add(l){F=[...l];$('log').innerHTML='';$('bar').hidden=true;refresh()}
+const dz=$('drop'),inp=$('inp');
+dz.onclick=()=>inp.click();dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
+inp.onchange=()=>{add(inp.files);inp.value=''};
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');add(e.dataTransfer.files)};
+$('clr').onclick=()=>add([]);
+function log(m,bad){const li=document.createElement('li');if(bad)li.className='e';li.textContent=m;$('log').appendChild(li)}
+function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+go.onclick=async()=>{
+ const c=C.find(k=>k.id===sel.value),ok=c.a.split(' '),files=F.filter(f=>ok.includes(ext(f)));
+ $('log').innerHTML='';F.filter(f=>!files.includes(f)).forEach(f=>log(f.name+': skipped, not a supported type for this conversion.',1));
+ if(!files.length)return;busy=true;go.disabled=true;const bar=$('bar');bar.hidden=false;
+ const x={q:QS[$('qual').value],lang:$('lang').value,ocr:$('ocr').checked,num:$('num').checked,mrg:$('mrg').checked,sheets:$('sheets').value,b:0,sp:1,
+  say:(m,p)=>{$('st').textContent=m;bar.firstChild.style.width=((x.b+(p||0)*x.sp)*100)+'%'},warn:m=>log(m)};
+ const out=[];
+ try{
+  if(c.batch){try{out.push(...await c.f(files,x))}catch(e){log(e.message||String(e),1)}}
+  else for(let i=0;i<files.length;i++){x.b=i/files.length;x.sp=1/files.length;x.say('Converting '+files[i].name+'…');
+   try{out.push(...await c.f(files[i],x))}catch(e){console.error(e);log(files[i].name+': '+(e.message||String(e)),1)}}
+  if(out.length){let b=out[0].blob,n=out[0].name;
+   if(out.length>1){await lib('jszip');const z=new JSZip(),seen={};out.forEach(o=>{let m=o.name;while(seen[m])m='1-'+m;seen[m]=1;z.file(m,o.blob)});b=await z.generateAsync({type:'blob'});n='toolnest-converted.zip'}
+   dl(b,n);bar.firstChild.style.width='100%';$('st').textContent='Done. Your file '+(out.length>1?'(ZIP with '+out.length+' files) ':'')+'was downloaded.';
+   const li=document.createElement('li'),a=document.createElement('a');a.href='#';a.textContent='Download again: '+n;a.onclick=e=>{e.preventDefault();dl(b,n)};li.appendChild(a);$('log').appendChild(li)}
+  else $('st').textContent='Conversion failed. See the details below.';
+ }catch(e){console.error(e);$('st').textContent='Conversion failed.';log(e.message||String(e),1)}
+ finally{await ocrDone().catch(()=>{});busy=false;refresh()}};
+refresh();
+</script>
 </body>
-
 </html>
