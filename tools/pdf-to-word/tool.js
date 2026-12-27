@@ -429,7 +429,7 @@
         }
 
         // Splits everything that is drawn on the layer into separate blocks (gaps separate them)
-        function findBlocks(canvas) {
+        function findBlocks(canvas, anyColour) {
             var cell = 4, w = canvas.width, h = canvas.height;
             var data = canvas.getContext("2d").getImageData(0, 0, w, h).data;
             var cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
@@ -437,7 +437,7 @@
             for (var y = 0; y < h; y++) {
                 for (var x = 0; x < w; x++) {
                     var i = (y * w + x) * 4;
-                    if (data[i + 3] > 20 && (data[i] < 250 || data[i + 1] < 250 || data[i + 2] < 250)) {
+                    if (data[i + 3] > 20 && (anyColour || data[i] < 250 || data[i + 1] < 250 || data[i + 2] < 250)) {
                         mask[Math.floor(y / cell) * cols + Math.floor(x / cell)] = 1;
                     }
                 }
@@ -468,7 +468,7 @@
             return blocks;
         }
 
-        async function pictureRun(source, box, scale) {
+        async function pictureRun(source, box, scale, z) {
             var c = makeCanvas(box.w, box.h);
             c.getContext("2d").drawImage(source, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
             var png = await new Promise(function (resolve) { c.toBlob(resolve, "image/png"); });
@@ -479,7 +479,8 @@
                     horizontalPosition: { relative: "page", offset: Math.round(box.x / scale * 12700) },
                     verticalPosition: { relative: "page", offset: Math.round(box.y / scale * 12700) },
                     behindDocument: true,
-                    allowOverlap: true
+                    allowOverlap: true,
+                    zIndex: z || 2
                 }
             });
         }
@@ -501,7 +502,120 @@
             return colour;
         }
 
+        /* -------- Screenshot / scanned pages: OCR + separate picture blocks -------- */
+
+        function hex(c) {
+            return c.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join("");
+        }
+
+        function distance(d, i, c) {
+            return Math.abs(d[i] - c[0]) + Math.abs(d[i + 1] - c[1]) + Math.abs(d[i + 2] - c[2]);
+        }
+
+        // Most frequent colour among the given pixel offsets
+        function mainColour(d, offsets) {
+            var seen = {}, best = null;
+            offsets.forEach(function (i) {
+                var key = (d[i] >> 3) + "," + (d[i + 1] >> 3) + "," + (d[i + 2] >> 3);
+                var e = seen[key] || (seen[key] = { n: 0, c: [d[i], d[i + 1], d[i + 2]] });
+                if (!best || ++e.n > best.n) best = e;
+            });
+            return best ? best.c : [255, 255, 255];
+        }
+
+        async function ocrLayout(worker, page, size) {
+            var scale = Math.min(200 / 72, 3000 / Math.max(size.width, size.height));
+            var viewport = page.getViewport({ scale: scale });
+            var W = Math.ceil(viewport.width), H = Math.ceil(viewport.height);
+            var canvas = makeCanvas(W, H);
+            var ctx = canvas.getContext("2d");
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+            var result = await worker.recognize(canvas);
+            var segments = [];
+            (result.data.lines || []).forEach(function (line) {
+                var last = null;
+                line.words.forEach(function (w) {
+                    // Low-confidence results are usually icons: leave them in the picture
+                    if (w.confidence < 60 || !/[A-Za-z0-9]/.test(w.text)) { last = null; return; }
+                    var b = w.bbox, h = line.bbox.y1 - line.bbox.y0;
+                    if (last && b.x0 - last.x1 < h) {
+                        last.str += " " + w.text;
+                        last.x1 = b.x1; last.y0 = Math.min(last.y0, b.y0); last.y1 = Math.max(last.y1, b.y1);
+                    } else {
+                        last = { str: w.text, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, h: h };
+                        segments.push(last);
+                    }
+                });
+            });
+
+            // Read the colours, then erase the text from the picture
+            segments.forEach(function (s) {
+                var x = Math.max(0, s.x0 - 3), y = Math.max(0, s.y0 - 3);
+                var w = Math.min(W, s.x1 + 3) - x, h = Math.min(H, s.y1 + 3) - y;
+                var d = ctx.getImageData(x, y, w, h).data;
+                var edge = [];
+                for (var i = 0; i < w; i++) edge.push(i * 4, ((h - 1) * w + i) * 4);
+                for (var j = 0; j < h; j++) edge.push(j * w * 4, (j * w + w - 1) * 4);
+                var bg = mainColour(d, edge), far = 0, fg = [0, 0, 0];
+                for (var k = 0; k < d.length; k += 4) {
+                    var diff = distance(d, k, bg);
+                    if (diff > far) { far = diff; fg = [d[k], d[k + 1], d[k + 2]]; }
+                }
+                s.colour = hex(fg);
+                ctx.fillStyle = "#" + hex(bg);
+                ctx.fillRect(x, y, w, h);
+            });
+
+            // Make the page background transparent so every object becomes its own block
+            var image = ctx.getImageData(0, 0, W, H), data = image.data, sample = [];
+            for (var n = 0; n < data.length; n += 4 * 97) sample.push(n);
+            var pageBg = mainColour(data, sample);
+            for (var m = 0; m < data.length; m += 4) {
+                if (distance(data, m, pageBg) < 14) data[m + 3] = 0;
+            }
+            ctx.putImageData(image, 0, 0);
+
+            var pictures = [];
+            if (pageBg[0] + pageBg[1] + pageBg[2] < 750) {
+                var back = makeCanvas(W, H), bctx = back.getContext("2d");
+                bctx.fillStyle = "#" + hex(pageBg);
+                bctx.fillRect(0, 0, W, H);
+                pictures.push(await pictureRun(back, { x: 0, y: 0, w: W, h: H }, scale, 1));
+            }
+            var blocks = findBlocks(canvas, true);
+            for (var q = 0; q < blocks.length; q++) pictures.push(await pictureRun(canvas, blocks[q], scale, q + 2));
+
+            var frames = segments.map(function (s) {
+                var pt = s.h / scale * 1.05;
+                return textFrame({
+                    x: s.x0 / scale, y: s.y0 / scale, w: (s.x1 - s.x0) / scale, pt: pt,
+                    text: s.str, font: "Arial", colour: s.colour
+                });
+            });
+            return [new window.docx.Paragraph({ children: pictures })].concat(frames);
+        }
+
+        // One editable piece of text at an exact position (all values in points)
+        function textFrame(t) {
+            var docx = window.docx;
+            return new docx.Paragraph({
+                frame: {
+                    position: { x: Math.max(0, Math.round(t.x * 20)), y: Math.max(0, Math.round(t.y * 20)) },
+                    width: Math.round((t.w * 1.12 + 4) * 20),
+                    height: Math.round(t.pt * 1.25 * 20),
+                    anchor: { horizontal: "page", vertical: "page" }
+                },
+                spacing: { before: 0, after: 0 },
+                children: [new docx.TextRun({
+                    text: t.text, font: t.font, bold: t.bold, italics: t.italics,
+                    size: Math.max(2, Math.round(t.pt * 2)), color: t.colour
+                })]
+            });
+        }
+
         async function buildLayoutDocx(pdf) {
+            var ocrWorker = null;
             var docx = window.docx;
             var sections = [];
 
@@ -510,6 +624,22 @@
 
                 var page = await pdf.getPage(p);
                 var size = page.getViewport({ scale: 1 });
+                var pageProps = {
+                    page: {
+                        size: { width: Math.round(size.width * 20), height: Math.round(size.height * 20) },
+                        margin: { top: 0, right: 0, bottom: 0, left: 0, header: 0, footer: 0 }
+                    }
+                };
+
+                var check = await page.getTextContent();
+                if (countNonSpace(check.items.map(function (x) { return x.str; }).join("")) < MIN_TEXT_CHARS) {
+                    if (!window.Tesseract) throw new Error("OCR library failed to load. Refresh the page and try again.");
+                    setProgress(5 + ((p - 1) / pdf.numPages) * 85, "Reading text from picture, page " + p + "…");
+                    if (!ocrWorker) ocrWorker = await Tesseract.createWorker("eng");
+                    sections.push({ properties: pageProps, children: await ocrLayout(ocrWorker, page, size) });
+                    continue;
+                }
+
                 var scale = Math.min(150 / 72, 3000 / Math.max(size.width, size.height));
                 var viewport = page.getViewport({ scale: scale });
                 var W = Math.ceil(viewport.width), H = Math.ceil(viewport.height);
@@ -601,6 +731,7 @@
                 });
             }
 
+            if (ocrWorker) await ocrWorker.terminate();
             return await docx.Packer.toBlob(new docx.Document({ sections: sections }));
         }
 
