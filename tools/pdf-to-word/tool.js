@@ -373,6 +373,53 @@
             return await docx.Packer.toBlob(doc);
         }
 
+        /* -------- Exact copy: each page as a full-page picture -------- */
+
+        async function buildExactDocx(pdf) {
+            var docx = window.docx;
+            var sections = [];
+
+            for (var p = 1; p <= pdf.numPages; p++) {
+                setProgress(5 + ((p - 1) / pdf.numPages) * 85, "Copying page " + p + " of " + pdf.numPages + "…");
+
+                var page = await pdf.getPage(p);
+                var size = page.getViewport({ scale: 1 });           // points
+                var scale = Math.min(200 / 72, 4000 / Math.max(size.width, size.height)); // about 200 DPI
+                var viewport = page.getViewport({ scale: scale });
+
+                var canvas = document.createElement("canvas");
+                canvas.width = Math.ceil(viewport.width);
+                canvas.height = Math.ceil(viewport.height);
+                await page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise;
+
+                var png = await new Promise(function (resolve) { canvas.toBlob(resolve, "image/png"); });
+                if (!png) throw new Error("Page " + p + " is too large for this device.");
+
+                sections.push({
+                    properties: {
+                        page: {
+                            size: { width: Math.round(size.width * 20), height: Math.round(size.height * 20) },
+                            margin: { top: 0, right: 0, bottom: 0, left: 0, header: 0, footer: 0 }
+                        }
+                    },
+                    children: [new docx.Paragraph({
+                        children: [new docx.ImageRun({
+                            data: await png.arrayBuffer(),
+                            transformation: { width: size.width * 96 / 72, height: size.height * 96 / 72 },
+                            floating: {
+                                horizontalPosition: { relative: "page", offset: 0 },
+                                verticalPosition: { relative: "page", offset: 0 }
+                            }
+                        })]
+                    })]
+                });
+
+                canvas.width = canvas.height = 0; // free memory
+            }
+
+            return await docx.Packer.toBlob(new docx.Document({ sections: sections }));
+        }
+
         /* -------- Main conversion -------- */
 
         async function convert() {
@@ -418,7 +465,12 @@
                 var arrayBuffer = await file.arrayBuffer();
 
                 try {
-                    pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                    pdf = await pdfjsLib.getDocument({
+                        data: arrayBuffer,
+                        cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",
+                        cMapPacked: true,
+                        standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/"
+                    }).promise;
                 } catch (err) {
                     if (err && (err.name === "PasswordException" || /password/i.test(err.message || ""))) {
                         throw new Error("This PDF is password-protected. Please remove the password and try again.");
@@ -437,6 +489,21 @@
 
                 if (ocrEnabled && totalPages > MAX_OCR_PAGES) {
                     throw new Error("OCR is limited to " + MAX_OCR_PAGES + " pages per conversion. Disable OCR or split the PDF.");
+                }
+
+                var exactEl = document.getElementById("exactCopy");
+                if (exactEl && exactEl.checked) {
+                    if (!window.docx) throw new Error("Word library failed to load. Refresh the page and try again.");
+                    if (totalPages > 100) throw new Error("Exact copy supports up to 100 pages. Please split the PDF.");
+
+                    lastBlob = await buildExactDocx(pdf);
+                    lastFileName = file.name.replace(/\.pdf$/i, "") + ".docx";
+                    downloadBlob(lastBlob, lastFileName);
+                    setProgress(100, "Done");
+
+                    output.className = "output show success";
+                    output.innerHTML = "<strong>Exact copy created (" + totalPages + " pages). Each page is a picture, so the text is not editable.</strong>";
+                    return;
                 }
 
                 var paragraphs = [];
