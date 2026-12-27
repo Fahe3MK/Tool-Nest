@@ -1,4 +1,4 @@
-const CACHE_NAME = "toolnest-v3"; // version bump karein
+const CACHE_NAME = "toolnest-v4"; // version bump karein
 
 // Sirf core assets precache karein — saare tool pages nahi
 const CORE_ASSETS = [
@@ -7,7 +7,8 @@ const CORE_ASSETS = [
   "/offline.html",
   "/assets/home.css",
   "/assets/home.js",
-  "/favicon.svg"
+  "/favicon.svg",
+  "/assets/theme.js"
 ];
 
 self.addEventListener("install", (event) => {
