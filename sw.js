@@ -57,7 +57,7 @@ self.addEventListener("fetch", (event) => {
 
   // Static assets: network-first, taake naye fixes foran milen
   event.respondWith(
-    fetch(event.request).then((response) => {
+    fetch(event.request, { cache: "no-cache" }).then((response) => {
       if (response && response.status === 200) {
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
