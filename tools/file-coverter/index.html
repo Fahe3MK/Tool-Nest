@@ -54,11 +54,16 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px soli
 .note{font-size:.88rem;color:var(--mut)}
 @media(max-width:560px){.row{grid-template-columns:1fr}h1{font-size:1.6rem}}
 @media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+html[data-theme="light"]{color-scheme:light;--bg:#f5f8ff;--card:#fff;--line:#d6e0f0;--tx:#0f172a;--mut:#52607a;--ac:#0d9488;--bad:#dc2626}
+html[data-theme="light"] button.p{color:#fff}
+html[data-theme="dark"]{color-scheme:dark}
 </style>
+<script src="../../assets/theme.js"></script>
 </head>
 <body>
 <div class="w">
-<header><a href="https://www.toolnest.company/index.html" style="color:var(--tx);text-decoration:none;font-weight:700">ToolNest</a><a href="https://www.toolnest.company/index.html">All tools</a></header>
+<header><a href="https://www.toolnest.company/index.html" style="color:var(--tx);text-decoration:none;font-weight:700">ToolNest</a><a href="https://www.toolnest.company/index.html">All tools</a><button type="button" id="themeToggle" aria-label="Toggle theme">☾</button>
+</header>
 <h1>File Converter</h1>
 <p class="sub">Convert PDFs, images and Office files. Everything runs in your browser, so your files are never uploaded.</p>
 

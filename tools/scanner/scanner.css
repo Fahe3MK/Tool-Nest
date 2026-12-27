@@ -50,3 +50,10 @@ textarea{width:100%;min-height:180px;margin-top:10px;padding:10px;font:inherit;b
 #scroller.zoom #big{width:280%;max-width:none;height:auto;cursor:zoom-out}
 #compare{touch-action:none;user-select:none;-webkit-user-select:none}
 @media (max-height:700px){#filters img{height:44px}.overlay button{padding:8px 10px}}
+
+html[data-theme="dark"]{color-scheme:dark;--ink:#edf3ff;--muted:#a2b1c8;--line:#2a3b56;--bg:#0b1220;--brand:#14958a}
+html[data-theme="dark"] :is(button,.btn,select,input[type=text]):not(.primary){background:#17243a;color:var(--ink)}
+html[data-theme="dark"] .card{background:#111c2e}
+html[data-theme="dark"] .overlay{background:#050a14}
+html[data-theme="dark"] #filters button.on{background:#134e4a;border-color:#2dd4bf}
+html[data-theme="dark"] .primary{background:var(--brand);color:#fff}
