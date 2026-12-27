@@ -15,6 +15,12 @@
     var loadedUrl = null;
     var resultUrl = null;
 
+    // The result box is hidden by CSS until it gets the "show" class
+    function showResult(html) {
+        output.innerHTML = html;
+        output.className = "output show";
+    }
+
     fileInput.addEventListener("change", function () {
         var file = fileInput.files && fileInput.files[0];
         if (!file) return;
@@ -26,10 +32,10 @@
         img.onload = function () {
             widthInput.value = img.naturalWidth;
             heightInput.value = img.naturalHeight;
-            output.innerHTML = "<p>Image loaded: " + img.naturalWidth + " × " + img.naturalHeight + " px. Enter new dimensions and click Resize image.</p>";
+            showResult( "<p>Image loaded: " + img.naturalWidth + " × " + img.naturalHeight + " px. Enter new dimensions and click Resize image.</p>");
         };
         img.onerror = function () {
-            output.innerHTML = '<p style="color:#c00;"><strong>Could not read this image file. Try another image.</strong></p>';
+            showResult( '<p style="color:#c00;"><strong>Could not read this image file. Try another image.</strong></p>');
             img = null;
         };
         img.src = loadedUrl;
@@ -52,7 +58,7 @@
     runBtn.addEventListener("click", function () {
         var file = fileInput.files && fileInput.files[0];
         if (!file || !img) {
-            output.innerHTML = '<p style="color:#c00;"><strong>Please choose an image first.</strong></p>';
+            showResult( '<p style="color:#c00;"><strong>Please choose an image first.</strong></p>');
             return;
         }
 
@@ -60,12 +66,12 @@
         var h = Math.round(Number(heightInput.value));
 
         if (!w || !h || w < 1 || h < 1) {
-            output.innerHTML = '<p style="color:#c00;"><strong>Please enter valid width and height values.</strong></p>';
+            showResult( '<p style="color:#c00;"><strong>Please enter valid width and height values.</strong></p>');
             return;
         }
 
         if (w > 12000 || h > 12000) {
-            output.innerHTML = '<p style="color:#c00;"><strong>Dimensions are too large. Use values below 12000 px.</strong></p>';
+            showResult( '<p style="color:#c00;"><strong>Dimensions are too large. Use values below 12000 px.</strong></p>');
             return;
         }
 
@@ -82,7 +88,7 @@
 
         canvas.toBlob(function (blob) {
             if (!blob) {
-                output.innerHTML = '<p style="color:#c00;"><strong>Could not resize this image in your browser.</strong></p>';
+                showResult( '<p style="color:#c00;"><strong>Could not resize this image in your browser.</strong></p>');
                 return;
             }
             var base = file.name.replace(/\.[^.]+$/, "");
@@ -90,9 +96,9 @@
             if (resultUrl) URL.revokeObjectURL(resultUrl);
             var url = resultUrl = URL.createObjectURL(blob);
 
-            output.innerHTML =
+            showResult(
                 "<p><strong>Resized successfully:</strong> " + w + " × " + h + " px</p>" +
-                '<p><a class="btn" download="' + outName + '" href="' + url + '">Download resized image</a></p>';
+                '<p><a class="btn" download="' + outName + '" href="' + url + '">Download resized image</a></p>');
 
         }, mime, 0.92);
     });
