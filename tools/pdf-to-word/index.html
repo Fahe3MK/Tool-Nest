@@ -152,10 +152,14 @@
                     <small id="fileInfo" class="file-meta">Maximum recommended file size: 50 MB · Maximum 300 pages.</small>
                 </div>
 
-                <label class="checkbox-row">
-                    <input id="exactCopy" type="checkbox" checked>
-                    <span>Exact copy: keep images, icons and layout (text is not editable)</span>
-                </label>
+                <div class="control-group">
+                    <label for="mode">Conversion mode</label>
+                    <select class="control" id="mode">
+                        <option value="layout" selected>Editable layout (editable text, separate images and icons)</option>
+                        <option value="exact">Exact copy (each page as a picture)</option>
+                        <option value="text">Text only (OCR option applies here)</option>
+                    </select>
+                </div>
 
                 <label class="checkbox-row">
                     <input id="useOcr" type="checkbox">
