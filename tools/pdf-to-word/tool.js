@@ -420,6 +420,190 @@
             return await docx.Packer.toBlob(new docx.Document({ sections: sections }));
         }
 
+        /* -------- Editable layout: editable text + separate picture blocks -------- */
+
+        function makeCanvas(w, h) {
+            var c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            return c;
+        }
+
+        // Splits everything that is drawn on the layer into separate blocks (gaps separate them)
+        function findBlocks(canvas) {
+            var cell = 4, w = canvas.width, h = canvas.height;
+            var data = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+            var cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
+            var mask = new Uint8Array(cols * rows);
+            for (var y = 0; y < h; y++) {
+                for (var x = 0; x < w; x++) {
+                    var i = (y * w + x) * 4;
+                    if (data[i + 3] > 20 && (data[i] < 250 || data[i + 1] < 250 || data[i + 2] < 250)) {
+                        mask[Math.floor(y / cell) * cols + Math.floor(x / cell)] = 1;
+                    }
+                }
+            }
+            var blocks = [];
+            for (var s = 0; s < mask.length; s++) {
+                if (mask[s] !== 1) continue;
+                var stack = [s], x0 = cols, y0 = rows, x1 = 0, y1 = 0;
+                mask[s] = 2;
+                while (stack.length) {
+                    var n = stack.pop(), cx = n % cols, cy = (n - cx) / cols;
+                    x0 = Math.min(x0, cx); x1 = Math.max(x1, cx);
+                    y0 = Math.min(y0, cy); y1 = Math.max(y1, cy);
+                    for (var dy = -1; dy <= 1; dy++) {
+                        for (var dx = -1; dx <= 1; dx++) {
+                            var nx = cx + dx, ny = cy + dy, m = ny * cols + nx;
+                            if (nx >= 0 && ny >= 0 && nx < cols && ny < rows && mask[m] === 1) {
+                                mask[m] = 2;
+                                stack.push(m);
+                            }
+                        }
+                    }
+                }
+                blocks.push({ x: x0 * cell, y: y0 * cell,
+                    w: Math.min(w, (x1 + 1) * cell) - x0 * cell,
+                    h: Math.min(h, (y1 + 1) * cell) - y0 * cell });
+            }
+            return blocks;
+        }
+
+        async function pictureRun(source, box, scale) {
+            var c = makeCanvas(box.w, box.h);
+            c.getContext("2d").drawImage(source, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+            var png = await new Promise(function (resolve) { c.toBlob(resolve, "image/png"); });
+            return new window.docx.ImageRun({
+                data: await png.arrayBuffer(),
+                transformation: { width: box.w / scale * 96 / 72, height: box.h / scale * 96 / 72 },
+                floating: {
+                    horizontalPosition: { relative: "page", offset: Math.round(box.x / scale * 12700) },
+                    verticalPosition: { relative: "page", offset: Math.round(box.y / scale * 12700) },
+                    behindDocument: true,
+                    allowOverlap: true
+                }
+            });
+        }
+
+        function textColour(full, bare, box) {
+            var w = Math.max(1, Math.round(box.w)), h = Math.max(1, Math.round(box.h));
+            var a = full.getContext("2d").getImageData(box.x, box.y, w, h).data;
+            var b = bare.getContext("2d").getImageData(box.x, box.y, w, h).data;
+            var best = 0, colour = "000000";
+            for (var i = 0; i < a.length; i += 4) {
+                var alpha = b[i + 3] / 255;
+                var diff = 0, k;
+                for (k = 0; k < 3; k++) diff += Math.abs(a[i + k] - (b[i + k] * alpha + 255 * (1 - alpha)));
+                if (diff > best) {
+                    best = diff;
+                    colour = [a[i], a[i + 1], a[i + 2]].map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join("");
+                }
+            }
+            return colour;
+        }
+
+        async function buildLayoutDocx(pdf) {
+            var docx = window.docx;
+            var sections = [];
+
+            for (var p = 1; p <= pdf.numPages; p++) {
+                setProgress(5 + ((p - 1) / pdf.numPages) * 85, "Rebuilding page " + p + " of " + pdf.numPages + "…");
+
+                var page = await pdf.getPage(p);
+                var size = page.getViewport({ scale: 1 });
+                var scale = Math.min(150 / 72, 3000 / Math.max(size.width, size.height));
+                var viewport = page.getViewport({ scale: scale });
+                var W = Math.ceil(viewport.width), H = Math.ceil(viewport.height);
+
+                var full = makeCanvas(W, H);
+                await page.render({ canvasContext: full.getContext("2d"), viewport: viewport }).promise;
+
+                // Same page again, without any text
+                var bare = makeCanvas(W, H);
+                var bareCtx = bare.getContext("2d");
+                bareCtx.fillText = function () {};
+                bareCtx.strokeText = function () {};
+                await page.render({ canvasContext: bareCtx, viewport: viewport, background: "rgba(0,0,0,0)" }).promise;
+
+                var content = await page.getTextContent();
+                var texts = [], icons = [];
+
+                content.items.forEach(function (item) {
+                    if (!item.str || !item.str.trim()) return;
+                    var t = pdfjsLib.Util.transform(viewport.transform, item.transform);
+                    var fs = Math.hypot(t[2], t[3]);
+                    var box = { x: t[4], y: t[5] - fs * 0.9, w: item.width * scale, h: fs * 1.2 };
+                    // Icon-font glyphs, symbols and rotated text stay as pictures
+                    var isIcon = /^[\s\uE000-\uF8FF\u2190-\u2BFF\uFFFD\u0000-\u001F]+$/.test(item.str) || Math.abs(t[1]) > 0.01;
+                    if (isIcon) { icons.push(box); return; }
+
+                    var name = "";
+                    try { name = page.commonObjs.get(item.fontName).name || ""; } catch (e) {}
+                    var family = (content.styles[item.fontName] || {}).fontFamily;
+                    texts.push({
+                        str: item.str, box: box, base: t[5], fs: fs,
+                        bold: /bold|black|heavy/i.test(name), italics: /italic|oblique/i.test(name),
+                        font: family === "serif" ? "Times New Roman" : family === "monospace" ? "Courier New" : "Arial"
+                    });
+                });
+
+                // Join pieces on one line; a wide gap or a style change starts a new block
+                texts.sort(function (a, b) { return Math.abs(a.base - b.base) > 2 ? a.base - b.base : a.box.x - b.box.x; });
+                var lines = [];
+                texts.forEach(function (t) {
+                    var last = lines[lines.length - 1];
+                    var gap = last ? t.box.x - (last.box.x + last.box.w) : 0;
+                    if (last && Math.abs(last.base - t.base) <= 2 && gap < t.fs && gap > -t.fs &&
+                        Math.abs(last.fs - t.fs) < 1 && last.bold === t.bold && last.italics === t.italics) {
+                        last.str += (gap > t.fs * 0.18 && !/\s$/.test(last.str) ? " " : "") + t.str;
+                        last.box.w = t.box.x + t.box.w - last.box.x;
+                    } else {
+                        lines.push(t);
+                    }
+                });
+
+                var pictures = [];
+                var blocks = findBlocks(bare);
+                for (var i = 0; i < blocks.length; i++) pictures.push(await pictureRun(bare, blocks[i], scale));
+                for (var j = 0; j < icons.length; j++) {
+                    var b = icons[j];
+                    var box = { x: Math.max(0, Math.floor(b.x)), y: Math.max(0, Math.floor(b.y)), w: Math.ceil(b.w) + 2, h: Math.ceil(b.h) };
+                    pictures.push(await pictureRun(full, box, scale));
+                }
+
+                var children = [new docx.Paragraph({ children: pictures })];
+
+                lines.forEach(function (l) {
+                    var pt = l.fs / scale;
+                    children.push(new docx.Paragraph({
+                        frame: {
+                            position: { x: Math.max(0, Math.round(l.box.x / scale * 20)), y: Math.max(0, Math.round(l.box.y / scale * 20)) },
+                            width: Math.round((l.box.w / scale * 1.12 + 4) * 20),
+                            height: Math.round(pt * 1.25 * 20),
+                            anchor: { horizontal: "page", vertical: "page" }
+                        },
+                        spacing: { before: 0, after: 0 },
+                        children: [new docx.TextRun({
+                            text: l.str, font: l.font, bold: l.bold, italics: l.italics,
+                            size: Math.max(2, Math.round(pt * 2)),
+                            color: textColour(full, bare, l.box)
+                        })]
+                    }));
+                });
+
+                sections.push({
+                    properties: {
+                        page: {
+                            size: { width: Math.round(size.width * 20), height: Math.round(size.height * 20) },
+                            margin: { top: 0, right: 0, bottom: 0, left: 0, header: 0, footer: 0 }
+                        }
+                    },
+                    children: children
+                });
+            }
+
+            return await docx.Packer.toBlob(new docx.Document({ sections: sections }));
+        }
+
         /* -------- Main conversion -------- */
 
         async function convert() {
@@ -491,18 +675,19 @@
                     throw new Error("OCR is limited to " + MAX_OCR_PAGES + " pages per conversion. Disable OCR or split the PDF.");
                 }
 
-                var exactEl = document.getElementById("exactCopy");
-                if (exactEl && exactEl.checked) {
+                var modeEl = document.getElementById("mode");
+                var mode = modeEl ? modeEl.value : "text";
+                if (mode !== "text") {
                     if (!window.docx) throw new Error("Word library failed to load. Refresh the page and try again.");
-                    if (totalPages > 100) throw new Error("Exact copy supports up to 100 pages. Please split the PDF.");
+                    if (totalPages > 100) throw new Error("This mode supports up to 100 pages. Please split the PDF.");
 
-                    lastBlob = await buildExactDocx(pdf);
+                    lastBlob = mode === "exact" ? await buildExactDocx(pdf) : await buildLayoutDocx(pdf);
                     lastFileName = file.name.replace(/\.pdf$/i, "") + ".docx";
                     downloadBlob(lastBlob, lastFileName);
                     setProgress(100, "Done");
 
                     output.className = "output show success";
-                    output.innerHTML = "<strong>Exact copy created (" + totalPages + " pages). Each page is a picture, so the text is not editable.</strong>";
+                    output.innerHTML = "<strong>Word file created (" + totalPages + " pages).</strong>";
                     return;
                 }
 
