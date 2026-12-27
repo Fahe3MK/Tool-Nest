@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+  <title id="title">ToolNest.company logo</title>
+  <desc id="desc">A stylized gradient letter T with an orbital swoosh and pixel accents, beside the ToolNest wordmark.</desc>
+  <defs>
+    <linearGradient id="tn-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12D9F5"/>
+      <stop offset="0.48" stop-color="#176BFF"/>
+      <stop offset="1" stop-color="#A323F4"/>
+    </linearGradient>
+    <linearGradient id="tn-swoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#12D9F5"/>
+      <stop offset="0.55" stop-color="#176BFF"/>
+      <stop offset="1" stop-color="#A323F4"/>
+    </linearGradient>
+  </defs>
+  <!-- Icon -->
+  <g transform="translate(24 18)">
+    <!-- Custom folded T -->
+    <path d="M35 52 Q42 30 66 30 H176 L159 70 H101 Q91 70 87 82 L60 190 H18 L48 78 H20 Z" fill="url(#tn-gradient)"/>
+    <path d="M48 78 H159 L144 108 H91 Q83 108 80 119 L60 190 H18 L48 78Z" fill="#172C9A" opacity=".28"/>
+    <!-- Orbit -->
+    <path d="M13 147 C46 190 145 185 190 125 C211 97 204 75 185 67 C217 72 231 102 211 133 C170 199 57 222 0 174 C-10 165 -9 154 13 147Z" fill="url(#tn-swoosh)"/>
+    <!-- Pixel accents -->
+    <rect x="168" y="9" width="22" height="22" rx="2" fill="#16CFF2" transform="rotate(12 179 20)"/>
+    <rect x="198" y="-2" width="17" height="17" rx="2" fill="#236BFF" transform="rotate(12 206 6)"/>
+    <rect x="200" y="31" width="14" height="14" rx="2" fill="#A323F4" transform="rotate(12 207 38)"/>
+  </g>
+  <!-- Wordmark -->
+  <g font-family="Inter, Arial, Helvetica, sans-serif" font-weight="750">
+    <text x="278" y="151" font-size="104" letter-spacing="-5" fill="#101B3A">Tool</text>
+    <text x="468" y="151" font-size="104" letter-spacing="-5" fill="url(#tn-gradient)">Nest</text>
+  </g>
+  <g fill="#263451" font-family="Inter, Arial, Helvetica, sans-serif" font-size="25" font-weight="600" letter-spacing="12">
+    <text x="477" y="197" text-anchor="middle">.COMPANY</text>
+  </g>
+  <path d="M280 188 H365 M590 188 H675" stroke="url(#tn-swoosh)" stroke-width="3" stroke-linecap="round"/>
+</svg>
