@@ -18,9 +18,11 @@
 <meta property="og:image" content="https://www.toolnest.company/assets/logo.svg">
 <meta property="og:site_name" content="ToolNest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "All Tools - ToolNest", "url": "https://www.toolnest.company/tools/", "description": "Browse all free ToolNest online tools: PDF, image, developer, text, calculators, security, network and generators.", "mainEntity": {"@type": "ItemList", "numberOfItems": 26, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PDF Merger", "url": "https://www.toolnest.company/tools/pdf-merge/"}, {"@type": "ListItem", "position": 2, "name": "PDF Splitter", "url": "https://www.toolnest.company/tools/pdf-split/"}, {"@type": "ListItem", "position": 3, "name": "PDF Compressor", "url": "https://www.toolnest.company/tools/pdf-compressor/"}, {"@type": "ListItem", "position": 4, "name": "PDF to Word Converter", "url": "https://www.toolnest.company/tools/pdf-to-word/"}, {"@type": "ListItem", "position": 5, "name": "Image to PDF Converter", "url": "https://www.toolnest.company/tools/image-to-pdf/"}, {"@type": "ListItem", "position": 6, "name": "Document Scanner", "url": "https://www.toolnest.company/tools/scanner/"}, {"@type": "ListItem", "position": 7, "name": "File Converter", "url": "https://www.toolnest.company/tools/file-coverter/"}, {"@type": "ListItem", "position": 8, "name": "Image Compressor", "url": "https://www.toolnest.company/tools/image-compressor/"}, {"@type": "ListItem", "position": 9, "name": "Image Resizer", "url": "https://www.toolnest.company/tools/image-resizer/"}, {"@type": "ListItem", "position": 10, "name": "JPG to PNG Converter", "url": "https://www.toolnest.company/tools/jpg-to-png/"}, {"@type": "ListItem", "position": 11, "name": "PNG to JPG Converter", "url": "https://www.toolnest.company/tools/png-to-jpg/"}, {"@type": "ListItem", "position": 12, "name": "JSON Formatter", "url": "https://www.toolnest.company/tools/json-formatter/"}, {"@type": "ListItem", "position": 13, "name": "Base64 Encoder", "url": "https://www.toolnest.company/tools/base64-encoder/"}, {"@type": "ListItem", "position": 14, "name": "URL Encoder", "url": "https://www.toolnest.company/tools/url-encoder/"}, {"@type": "ListItem", "position": 15, "name": "UUID Generator", "url": "https://www.toolnest.company/tools/uuid-generator/"}, {"@type": "ListItem", "position": 16, "name": "Word Counter", "url": "https://www.toolnest.company/tools/word-counter/"}, {"@type": "ListItem", "position": 17, "name": "Remove Duplicate Lines", "url": "https://www.toolnest.company/tools/duplicate-line-remover/"}, {"@type": "ListItem", "position": 18, "name": "Percentage Calculator", "url": "https://www.toolnest.company/tools/percentage-calculator/"}, {"@type": "ListItem", "position": 19, "name": "Age Calculator", "url": "https://www.toolnest.company/tools/age-calculator/"}, {"@type": "ListItem", "position": 20, "name": "Discount Calculator", "url": "https://www.toolnest.company/tools/discount-calculator/"}, {"@type": "ListItem", "position": 21, "name": "Unit Converter", "url": "https://www.toolnest.company/tools/unit-converter/"}, {"@type": "ListItem", "position": 22, "name": "BMI Calculator", "url": "https://www.toolnest.company/tools/bmi-calculator/"}, {"@type": "ListItem", "position": 23, "name": "Loan Calculator", "url": "https://www.toolnest.company/tools/loan-calculator/"}, {"@type": "ListItem", "position": 24, "name": "Password Generator", "url": "https://www.toolnest.company/tools/password-generator/"}, {"@type": "ListItem", "position": 25, "name": "Subnet Calculator", "url": "https://www.toolnest.company/tools/subnet-calculator/"}, {"@type": "ListItem", "position": 26, "name": "QR Code Generator", "url": "https://www.toolnest.company/tools/qr-code-generator/"}]}}</script>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}})()</script>
 <style>
 :root{--bg:#0b1220;--card:#121a2c;--line:#25314b;--tx:#e8edf7;--mut:#93a0ba;--ac:#4cc9a8;--ac2:#7aa7ff}
-@media(prefers-color-scheme:light){:root{--bg:#f5f7fb;--card:#fff;--line:#dbe2ef;--tx:#101828;--mut:#5b6882;--ac:#0b8f73;--ac2:#2f5fd0}}
+:root[data-theme=light]{--bg:#f5f7fb;--card:#fff;--line:#dbe2ef;--tx:#101828;--mut:#5b6882;--ac:#0b8f73;--ac2:#2f5fd0;color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit;text-decoration:none}
@@ -29,6 +31,10 @@ header{border-bottom:1px solid var(--line);position:sticky;top:0;background:colo
 header .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.1rem}
 .logo img{height:28px;width:auto}
+.r{display:flex;align-items:center;gap:16px}
+.th{font:inherit;font-size:1.1rem;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;line-height:1}
+.th:hover{border-color:var(--ac)}
+.th:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
 nav{display:flex;gap:18px;font-size:.95rem;color:var(--mut)}
 nav a:hover,nav a[aria-current]{color:var(--tx)}
 .hero{padding:44px 0 18px}
@@ -67,13 +73,13 @@ footer .ft a:not(.logo){display:block;padding:3px 0}
 footer .ft a:not(.logo):hover{color:var(--tx)}
 .copy{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem}
 @media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
-@media(max-width:620px){nav{display:none}}
+@media(max-width:620px){header nav{display:none}}
 @media(prefers-reduced-motion:reduce){.tool{transition:none}.tool:hover{transform:none}}
 </style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="/index.html"><img src="/assets/logo.svg" alt="ToolNest"></a>
-<nav aria-label="Main"><a href="/tools/" aria-current="page">All tools</a><a href="/index.html#categories">Categories</a><a href="/index.html#techfix">TechFixHub</a><a href="/pages/about.html">About</a></nav></div></header>
+<div class="r"><nav aria-label="Main"><a href="/tools/" aria-current="page">All tools</a><a href="/index.html#categories">Categories</a><a href="/index.html#techfix">TechFixHub</a><a href="/pages/about.html">About</a></nav><button id="th" class="th" type="button" aria-label="Switch to light theme" title="Toggle theme">☾</button></div></div></header>
 <main class="w">
 <section class="hero">
 <div class="eyebrow">26 FREE TOOLS · NO SIGN-UP · 100% PRIVATE</div>
@@ -134,7 +140,10 @@ chips.forEach(function(b){b.onclick=function(){cat=b.dataset.cat;chips.forEach(f
 inp.addEventListener('input',run);
 document.getElementById('rst').onclick=function(e){e.preventDefault();inp.value='';chips[0].click()};
 document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==inp&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();inp.focus()}});
-run()})();
+var th=document.getElementById('th'),root=document.documentElement,mt=document.querySelector('meta[name=theme-color]');
+function paint(){var l=root.getAttribute('data-theme')==='light';th.textContent=l?'☀':'☾';th.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme');if(mt)mt.setAttribute('content',l?'#f5f7fb':'#0b1220')}
+th.onclick=function(){var n=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}paint()};
+paint();run()})();
 </script>
 </body>
 </html>
