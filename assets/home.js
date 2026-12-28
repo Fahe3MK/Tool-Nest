@@ -51,6 +51,29 @@
         });
     })();
 
+
+   let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+document.addEventListener('click', async e => {
+  if (!e.target.closest('.install-btn, #installBtn')) return;
+  if (!deferredPrompt) {
+    alert('Install prompt abhi available nahi. Browser menu se "Install app" ya "Add to Home Screen" dabayein.');
+    return;
+  }
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(err => console.error('SW error:', err));
+}
+
     /* ---------- 4. Tool Search + Category Filter ---------- */
     (function initToolFilter() {
         var grid = document.getElementById("toolGrid");
