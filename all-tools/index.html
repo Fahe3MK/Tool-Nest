@@ -59,9 +59,14 @@ h1{font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.15;margin:.3em 0 .3em;lett
 #none{text-align:center;color:var(--mut);padding:40px 0}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;border-top:1px solid var(--line);padding:34px 0}
 .why div b{display:block;margin-bottom:4px}.why div span{color:var(--mut);font-size:.92rem}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:.9rem}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer nav{gap:16px}
+footer{border-top:1px solid var(--line);padding:34px 0 22px;color:var(--mut);font-size:.92rem;margin-top:10px}
+.ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+.fb p{margin:10px 0 0;max-width:34ch}
+footer h4{margin:0 0 10px;color:var(--tx);font-size:.95rem}
+footer .ft a:not(.logo){display:block;padding:3px 0}
+footer .ft a:not(.logo):hover{color:var(--tx)}
+.copy{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
 @media(max-width:620px){nav{display:none}}
 @media(prefers-reduced-motion:reduce){.tool{transition:none}.tool:hover{transform:none}}
 </style>
@@ -113,8 +118,12 @@ footer nav{gap:16px}
 <div><b>📱 Works on any device</b><span>Responsive on phones, tablets and desktop. No app needed.</span></div>
 </section>
 </main>
-<footer><div class="w"><span>© ToolNest. Made to make digital tasks simpler.</span>
-<nav aria-label="Footer"><a href="/pages/about.html">About</a><a href="/pages/contact.html">Contact</a><a href="/pages/privacy.html">Privacy</a><a href="/pages/terms.html">Terms</a></nav></div></footer>
+<footer><div class="w ft">
+<div class="fb"><a class="logo" href="/index.html"><img src="/assets/logo.svg" alt="ToolNest"></a><p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p></div>
+<div><h4>Explore</h4><a href="/index.html#tools">All tools</a><a href="/index.html#categories">Categories</a><a href="/index.html#techfix">TechFixHub</a><a href="/index.html#faq">FAQ</a></div>
+<div><h4>Tool categories</h4><a href="/index.html#tools">PDF tools</a><a href="/index.html#tools">Image tools</a><a href="/index.html#tools">Developer tools</a><a href="/index.html#tools">Calculators</a></div>
+<div><h4>Company</h4><a href="/pages/about.html">About</a><a href="/pages/contact.html">Contact</a><a href="/pages/privacy.html">Privacy</a><a href="/pages/terms.html">Terms</a></div>
+</div><div class="w copy">© ToolNest. All rights reserved. Made to make digital tasks simpler.</div></footer>
 <script>
 (function(){
 var cards=[].slice.call(document.querySelectorAll('.tool')),chips=[].slice.call(document.querySelectorAll('.chip')),inp=document.getElementById('q'),cnt=document.getElementById('cnt'),none=document.getElementById('none'),cat='all';
