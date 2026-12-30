@@ -14,6 +14,7 @@
     <link rel="canonical" href="https://www.toolnest.company/pages/contact.html">
     <link rel="stylesheet" href="page.css">
 <script src="../assets/theme.js"></script>
+<script src="/assets/common.js" defer></script>
 </head>
 
 <body>
@@ -136,7 +137,7 @@
     (function () {
         // ⚠️ APNA WHATSAPP NUMBER YAHAN DALEIN (country code ke saath, bina + ya space ke)
         // Misal: Pakistan = 923001234567,
-        var WHATSAPP_NUMBER = "03166563864";
+        var WHATSAPP_NUMBER = "923166563864";
 
         var form = document.getElementById("waContactForm");
         if (!form) return;
@@ -162,7 +163,7 @@
             text += "\n*Message:*\n" + message;
 
             // URL encode
-            var url = "https://wa.me/" + 923166563864 + "?text=" + encodeURIComponent(text);
+            var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 
             // Naye tab mein WhatsApp kholein
             window.open(url, "_blank");

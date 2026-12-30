@@ -52,28 +52,6 @@
     })();
 
 
-   let deferredPrompt = null;
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-});
-
-document.addEventListener('click', async e => {
-  if (!e.target.closest('.install-btn, #installBtn')) return;
-  if (!deferredPrompt) {
-    alert('Install prompt abhi available nahi. Browser menu se "Install app" ya "Add to Home Screen" dabayein.');
-    return;
-  }
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-});
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(err => console.error('SW error:', err));
-}
-
     /* ---------- 4. Tool Search + Category Filter ---------- */
     (function initToolFilter() {
         var grid = document.getElementById("toolGrid");
@@ -194,45 +172,6 @@ if ('serviceWorker' in navigator) {
 
         // Initial state
         applyFilter();
-    })();
-
-    /* ---------- 5. PWA: Service Worker Registration ---------- */
-    if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function () {
-            navigator.serviceWorker.register("/sw.js").catch(function (err) {
-                console.warn("Service Worker registration failed:", err);
-            });
-        });
-    }
-
-    /* ---------- 6. PWA: Custom Install Prompt ---------- */
-    (function initInstallPrompt() {
-        var deferredPrompt = null;
-        var installBtn = document.getElementById("installBtn");
-
-        window.addEventListener("beforeinstallprompt", function (event) {
-            event.preventDefault();
-            deferredPrompt = event;
-            if (installBtn) installBtn.hidden = false;
-        });
-
-        if (installBtn) {
-            installBtn.addEventListener("click", async function () {
-                if (!deferredPrompt) return;
-                deferredPrompt.prompt();
-                try {
-                    var result = await deferredPrompt.userChoice;
-                    if (result && result.outcome === "accepted") {
-                        installBtn.hidden = true;
-                    }
-                } catch (e) {}
-                deferredPrompt = null;
-            });
-        }
-
-        window.addEventListener("appinstalled", function () {
-            if (installBtn) installBtn.hidden = true;
-        });
     })();
 
 })();

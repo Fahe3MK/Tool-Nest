@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Background Remover: Remove Photo Background Online | ToolNest</title>
+<meta name="description" content="Remove image backgrounds in your browser. Transparent PNG, color or blurred background, filters and manual brush. No upload.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b1220">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="/assets/newtools.css">
+<link rel="canonical" href="https://www.toolnest.company/tools/background-remover/">
+<meta property="og:title" content="Free Background Remover: Remove Photo Background Online | ToolNest">
+<meta property="og:description" content="Remove image backgrounds in your browser. Transparent PNG, color or blurred background, filters and manual brush. No upload.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolnest.company/tools/background-remover/">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Background Remover", "url": "https://www.toolnest.company/tools/background-remover/", "description": "Remove image backgrounds in your browser. Transparent PNG, color or blurred background, filters and manual brush. No upload.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kya photo upload hoti hai?", "acceptedAnswer": {"@type": "Answer", "text": "Nahi. AI model aap ke device par chalta hai."}}, {"@type": "Question", "name": "Pehli dafa dair kyun lagti hai?", "acceptedAnswer": {"@type": "Answer", "text": "Model aur engine (~20 MB) ek dafa download hote hain."}}, {"@type": "Question", "name": "Edges bilkul saaf nahi?", "acceptedAnswer": {"@type": "Answer", "text": "Baal ya uljhe background par brush aur Edge sakhti use karein."}}]}]</script>
+<script src="/assets/theme.js"></script>
+<script src="/assets/common.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+        <div class="shell nav">
+            <a class="brand" href="/index.html">
+                <img src="/assets/logo.svg" alt="ToolNest logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="/index.html#tools">All tools</a>
+                <a href="/index.html#categories">Categories</a>
+                <a href="/index.html#techfix">TechFixHub</a>
+                <a href="/pages/about.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+            </div>
+        </div>
+    </header>
+<main class="shell">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/all-tools/">Tools</a> / Background Remover</div>
+<section class="page-hero"><span class="eyebrow">IMAGES TOOL · FREE</span><h1>Background Remover</h1><p>Remove image backgrounds in your browser. Transparent PNG, color or blurred background, filters and manual brush. No upload.</p></section>
+<section class="tool-panel"><div id="toolApp"><div class="tn-row"><label class="tn-f">Photo mein kya hai?<select id="mode"><option value="portrait">Insaan / portrait</option><option value="object">Cheez / product</option></select></label></div><div class="tn-row"><label class="tn-f">Photos chunein (ek ya zyada)<input id="file" type="file" accept="image/*" multiple></label></div><p id="status" class="tn-res" style="font-size:14px" aria-live="polite"></p><div id="editor" hidden><div class="tn-thumbs" id="thumbs"></div><canvas id="stage" class="tn-stage"></canvas><div class="tn-row"><label class="tn-f">Background<select id="bg"><option value="none">Transparent</option><option value="color">Color</option><option value="image">Apni image</option><option value="blur">Blur (original)</option></select></label><span id="colorWrap" hidden><input type="color" id="color" value="#2f6fd6" aria-label="Color"></span><span id="bgWrap" hidden><input type="file" id="bgfile" accept="image/*" aria-label="Background image"></span><label class="tn-f">Filter<select id="filter"><option value="none">None</option><option value="bw">Black &amp; White</option><option value="sepia">Sepia</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="vivid">Vivid</option></select></label></div><div class="tn-row"><label class="tn-f">Edge sakhti<input id="edge" type="range" min="0" max="100" step="1" value="0"></label><label class="tn-f">Brightness<input id="brightness" type="range" min="50" max="150" step="1" value="100"></label><label class="tn-f">Contrast<input id="contrast" type="range" min="50" max="150" step="1" value="100"></label><label class="tn-f">Saturation<input id="saturation" type="range" min="0" max="200" step="1" value="100"></label></div><div class="tn-row"><label class="tn-f">Manual brush<select id="brush"><option value="off">Band</option><option value="erase">Mitayein</option><option value="restore">Wapas layein</option></select></label><label class="tn-f">Brush size<input id="brushSize" type="range" min="5" max="60" step="1" value="20"></label><button type="button" class="tn-btn " id="undo">↶ Undo</button></div><label class="tn-note"><input type="checkbox" id="all"> Sab photos export karein</label><div class="tn-row"><button type="button" class="tn-btn p" id="png">⬇ PNG</button><button type="button" class="tn-btn p" id="jpg">⬇ JPG</button><button type="button" class="tn-btn p" id="pdf">⬇ PDF</button><button type="button" class="tn-btn " id="share">Share photo</button></div></div></div></section>
+<article class="article">
+<h2>Kaise istemal karein</h2><ol><li>Insaan ya cheez chunein, phir photos select karein.</li><li>Background, filter aur edges set karein. Brush se ghalti theek karein.</li><li>PNG, JPG ya PDF download karein.</li></ol>
+<h2>Frequently Asked Questions</h2><div class="faq"><h3>Kya photo upload hoti hai?</h3><p>Nahi. AI model aap ke device par chalta hai.</p></div><div class="faq"><h3>Pehli dafa dair kyun lagti hai?</h3><p>Model aur engine (~20 MB) ek dafa download hote hain.</p></div><div class="faq"><h3>Edges bilkul saaf nahi?</h3><p>Baal ya uljhe background par brush aur Edge sakhti use karein.</p></div>
+</article>
+</main>
+<footer class="site-footer">
+        <div class="shell footer-main">
+            <div class="footer-brand">
+                <img src="/assets/logo.svg" alt="ToolNest">
+                <p>Thoughtful little tools for everyday digital work. Fast, straightforward and accessible on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="/index.html#tools">All tools</a>
+                <a href="/index.html#categories">Categories</a>
+                <a href="/index.html#techfix">TechFixHub</a>
+            </div>
+            <div class="footer-col">
+                <h4>Tool categories</h4>
+                <a href="/index.html#tools">PDF tools</a>
+                <a href="/index.html#tools">Image tools</a>
+                <a href="/index.html#tools">Developer tools</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/pages/about.html">About</a>
+                <a href="/pages/contact.html">Contact</a>
+                <a href="/pages/privacy.html">Privacy</a>
+                <a href="/pages/terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="shell">
+                <span>© <span class="year"></span> ToolNest. All rights reserved.</span>
+                <span>Made to make digital tasks simpler.</span>
+            </div>
+        </div>
+    </footer>
+<script src="/assets/imaging.js" defer></script>
+<script src="tool.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+onnxruntime-web (MIT) - Microsoft
+face-api.js, @vladmandic/face-api (MIT) - Vladimir Mandic; tiny face detector model
+pdf-lib (MIT) - Andrew Dillon
+MODNet model (Apache-2.0) - ZHKKKe/MODNet; ONNX copy from npm package @newbiecheng/no996-models-vision
+U2-Net (u2netp) model (Apache-2.0) - xuebinqin/U-2-Net; ONNX copy from npm package @rmbg/model-u2netp
