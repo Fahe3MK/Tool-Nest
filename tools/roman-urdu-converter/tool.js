@@ -10,7 +10,7 @@
     btn.disabled = true; status("Convert ho raha hai…");
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 45000);
     try {
-      var r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text, target: $("#target").value }), signal: ctl.signal });
+      var r = await fetch(url, { method: "POST", body: JSON.stringify({ text: text, target: $("#target").value }), signal: ctl.signal });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok || !j.result) throw new Error(j.error || "Service se jawab nahi mila (" + r.status + ").");
       $("#out").value = j.result; status("Ho gaya. Zaroorat ho to text edit karein.");
